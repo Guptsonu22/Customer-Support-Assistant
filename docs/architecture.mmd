@@ -1,23 +1,23 @@
 flowchart TB
-    subgraph Offline["1. Offline Document Ingestion Pipeline"]
+    subgraph Offline["1. Offline Document Ingestion Pipeline (v2)"]
         PDFs["6 FinBase Source PDFs<br/>(sample_1..sample_6.pdf)"] --> Loader["PyMuPDF Document Loader<br/>(Span Font Inspection + Page Tracking)"]
         Loader --> Tables["Table Extractor<br/>(PyMuPDF + pdfplumber Fallback + Cross-Page Headers)"]
         Loader --> Prep["Preprocessing<br/>(ZapfDingbats Rupee Repair, TOC Strip, SHA-256 Hash)"]
-        Tables --> Chunk["Section-Aware Chunker<br/>(700 chars / 100 overlap, Atomic FAQs & Tables)"]
+        Tables --> Chunk["Section-Aware Chunker<br/>(700/100 Split + Section Intro on Tables + Atomic FAQs)"]
         Prep --> Chunk
         Chunk --> Embed["Sentence Transformers<br/>(all-MiniLM-L6-v2, L2 Normalized)"]
-        Embed --> Chroma[("ChromaDB Vector Store<br/>(Cosine HNSW + Hash Manifest)")]
+        Embed --> Chroma[("ChromaDB Vector Store<br/>(Cosine HNSW + v2 Manifest, 1059 Chunks)")]
     end
 
-    subgraph Online["2. Real-Time Query & Grounded RAG Pipeline"]
-        UI["React + Vite + Tailwind UI<br/>(FinBase Customer Support Desk)"] -->|POST /api/chat| API["FastAPI Backend<br/>(Pydantic Validation + CORS + Error Handlers)"]
-        API --> Memory["Conversation Memory<br/>(Bounded History + Follow-Up Query Rewriting)"]
-        Memory --> Retriever["Hybrid Retriever<br/>(Dense Cosine + Pre-Tokenized Lexical + Dedup)"]
+    subgraph Online["2. Hardened Query, Security & Grounded RAG Pipeline"]
+        UI["React + Vite + Tailwind UI<br/>(FinBase Support Desk + Auto-Resize Input)"] -->|POST /api/chat| Security["Security Layer<br/>(Sliding-Window Rate Limit + Trusted Proxy IP + X-Admin-Token)"]
+        Security --> Memory["Conversation Memory<br/>(Bounded History + Follow-Up Query Rewriting)"]
+        Memory --> Retriever["Hybrid BM25 Retriever (Top-K=6)<br/>(0.72 Exact Cosine + 0.28 Okapi BM25 + Synonyms + Dedup)"]
         Chroma --> Retriever
-        Retriever --> Gate{"Relevance & Product<br/>Coverage Gate"}
+        Retriever --> Gate{"Relevance (0.52) &<br/>Product Coverage Gate"}
         Gate -->|Insufficient Context| Fallback["Safe Abstention Response<br/>(grounded: false, sources: empty)"]
-        Gate -->|Sufficient Context| Context["Grounded Context Builder<br/>(Source + Page + Policy Code Tags)"]
-        Context --> LLM["Configurable LLM Service<br/>(Google Gemini SDK, temp=0.1, strict rules)"]
+        Gate -->|Sufficient Context| Context["Grounded Context Builder<br/>(XML Isolation + Source/Page/Policy Tags)"]
+        Context --> LLM["Configurable Gemini Provider<br/>(gemini-3.5-flash-lite, 429/503 Jitter Backoff)"]
         LLM --> CiteCheck{"LLM Abstained?"}
         CiteCheck -->|Yes| Fallback
         CiteCheck -->|No| Citations["Backend Citation Mapper<br/>(Exact PDF, Page, Section, Policy Ref, Excerpt)"]

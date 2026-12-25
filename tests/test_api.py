@@ -1,11 +1,18 @@
 """FastAPI endpoint tests covering health, chat, documents, reset, evaluation, and error handling."""
 
 from fastapi.testclient import TestClient
+from starlette.requests import Request
 
-from app.config import get_settings
+from app.config import Settings, get_settings
 from app.dependencies import build_service_container, set_container
 from app.main import app
-from app.services.llm_service import BaseLLMProvider, LLMConfigurationError, LLMTimeoutError
+from app.security import resolve_client_ip
+from app.services.llm_service import (
+    BaseLLMProvider,
+    LLMConfigurationError,
+    LLMRateLimitError,
+    LLMTimeoutError,
+)
 from app.services.rag_pipeline import RAGPipeline
 
 
@@ -42,8 +49,19 @@ class StubUnconfiguredLLM(BaseLLMProvider):
         raise LLMConfigurationError("GEMINI_API_KEY is not configured.")
 
 
-def _install_stub_llm(stub_llm: BaseLLMProvider) -> None:
-    cfg = get_settings()
+class StubRateLimitedLLM(BaseLLMProvider):
+    provider_name = "gemini"
+    model_name = "gemini-3.5-flash-lite"
+
+    def is_configured(self) -> bool:
+        return True
+
+    def generate_grounded_answer(self, system_prompt: str, user_prompt: str) -> str:
+        raise LLMRateLimitError("Rate limited", retry_after_seconds=7)
+
+
+def _install_stub_llm(stub_llm: BaseLLMProvider, settings_override: Settings | None = None) -> None:
+    cfg = settings_override or get_settings()
     container = build_service_container(cfg)
     container.llm_provider = stub_llm
     container.rag_pipeline = RAGPipeline(
@@ -119,3 +137,99 @@ def test_evaluation_endpoint_returns_saved_report():
         data = eval_res.json()
         assert "retrieval_evaluation" in data
         assert "operational_metrics" in data
+
+
+def test_admin_endpoints_enforce_x_admin_token_consistently(monkeypatch):
+    with TestClient(app) as client:
+        # 1. Disabled (403) when ADMIN_INGEST_TOKEN is empty even in development
+        _install_stub_llm(StubHealthyLLM(), Settings(environment="development", admin_ingest_token=""))
+        assert client.post("/api/evaluation/run", json={"run_llm_eval": False}).status_code == 403
+        assert client.post("/api/ingest", json={"force_reindex": False}).status_code == 403
+
+        # 2. Enforces 401 on missing/wrong token and allows valid token cleanly without leaking token
+        secret = "audit-super-secret-admin-token"
+        _install_stub_llm(StubHealthyLLM(), Settings(environment="production", admin_ingest_token=secret))
+
+        # Customer chat & GET /api/evaluation still work without admin token
+        assert client.post("/api/chat", json={"question": "What is the minimum fixed deposit amount?"}).status_code == 200
+        assert client.get("/api/evaluation").status_code == 200
+
+        # Unauthorized attempts
+        assert client.post("/api/evaluation/run", json={"run_llm_eval": False}).status_code == 401
+        assert client.post("/api/ingest", json={"force_reindex": False}).status_code == 401
+        assert client.post(
+            "/api/evaluation/run",
+            json={"run_llm_eval": False},
+            headers={"X-Admin-Token": "wrong-token"},
+        ).status_code == 401
+        assert client.post(
+            "/api/ingest",
+            json={"force_reindex": False},
+            headers={"X-Admin-Token": "wrong-token"},
+        ).status_code == 401
+
+        # Authorized requests succeed cleanly without touching saved report file
+        monkeypatch.setattr("app.routes.evaluation.run_evaluation", lambda **_: {"status": "ok", "answer_evaluation_status": "skipped_retrieval_only"})
+        monkeypatch.setattr("app.routes.documents.run_ingestion", lambda **_: {"status": "completed", "processed_documents": 0, "skipped_documents": 6, "total_chunks_indexed": 970, "details": []})
+
+        eval_ok = client.post(
+            "/api/evaluation/run",
+            json={"run_llm_eval": False},
+            headers={"X-Admin-Token": secret},
+        )
+        assert eval_ok.status_code == 200
+        assert secret not in eval_ok.text
+
+        ingest_ok = client.post(
+            "/api/ingest",
+            json={"force_reindex": False},
+            headers={"X-Admin-Token": secret},
+        )
+        assert ingest_ok.status_code == 200
+        assert secret not in ingest_ok.text
+
+
+def test_chat_rate_limiting_and_proxy_header_spoof_resistance():
+    with TestClient(app) as client:
+        # Upstream 429 propagates cleanly with Retry-After
+        _install_stub_llm(StubRateLimitedLLM())
+        up_res = client.post("/api/chat", json={"question": "What is the minimum fixed deposit amount?"})
+        assert up_res.status_code == 429
+        assert up_res.headers.get("Retry-After") == "7"
+        assert up_res.json()["error"] == "llm_rate_limited"
+
+        # Per-client API rate limit (2 req / 60s) ignores spoofed X-Forwarded-For when trust_proxy_headers=False
+        cfg_rl = Settings(
+            chat_rate_limit_enabled=True,
+            chat_rate_limit_requests=2,
+            chat_rate_limit_window_seconds=60,
+            trust_proxy_headers=False,
+        )
+        _install_stub_llm(StubHealthyLLM(), cfg_rl)
+
+        assert client.post("/api/chat", json={"question": "Minimum FD amount?"}).status_code == 200
+        assert client.post(
+            "/api/chat",
+            json={"question": "Minimum FD amount?"},
+            headers={"X-Forwarded-For": "198.51.100.10"},
+        ).status_code == 200
+
+        blocked = client.post(
+            "/api/chat",
+            json={"question": "Minimum FD amount?"},
+            headers={"X-Forwarded-For": "203.0.113.99"},
+        )
+        assert blocked.status_code == 429
+        assert int(blocked.headers["Retry-After"]) >= 1
+
+    # Verify trusted proxy header resolution ignores client-spoofed left-most IP cleanly
+    scope = {
+        "type": "http",
+        "method": "POST",
+        "path": "/api/chat",
+        "headers": [(b"x-forwarded-for", b"1.1.1.1, 198.51.100.42, 10.0.0.5")],
+        "client": ("10.0.0.2", 50000),
+    }
+    req = Request(scope)
+    assert resolve_client_ip(req, trust_proxy_headers=False) == "10.0.0.2"
+    assert resolve_client_ip(req, trust_proxy_headers=True, trusted_proxy_cidrs=["10.0.0.0/8"]) == "198.51.100.42"

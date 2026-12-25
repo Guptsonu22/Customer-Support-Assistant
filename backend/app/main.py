@@ -18,7 +18,12 @@ if str(BACKEND_ROOT) not in sys.path:
 from app.config import get_settings
 from app.dependencies import build_service_container, set_container
 from app.routes import chat, documents, evaluation, health
-from app.services.llm_service import LLMConfigurationError, LLMProviderError, LLMTimeoutError
+from app.services.llm_service import (
+    LLMConfigurationError,
+    LLMProviderError,
+    LLMRateLimitError,
+    LLMTimeoutError,
+)
 from app.services.vector_store import VectorStoreError
 from scripts.ingest import run_ingestion
 
@@ -43,7 +48,7 @@ async def lifespan(_: FastAPI):
             summary = run_ingestion(settings=settings, force_reindex=False)
             container.retriever.invalidate_cache()
             logger.info("Initial startup ingestion completed: %s chunks indexed.", summary["total_chunks_indexed"])
-        except Exception as exc:
+        except (OSError, RuntimeError, ValueError, VectorStoreError) as exc:
             logger.error("Startup auto-ingestion failed: %s", exc)
     else:
         logger.info(
@@ -87,6 +92,16 @@ async def _handle_llm_timeout(_: Request, exc: LLMTimeoutError) -> JSONResponse:
     return JSONResponse(
         status_code=status.HTTP_504_GATEWAY_TIMEOUT,
         content={"error": "llm_timeout", "detail": str(exc)},
+    )
+
+
+@app.exception_handler(LLMRateLimitError)
+async def _handle_llm_rate_limit(_: Request, exc: LLMRateLimitError) -> JSONResponse:
+    headers = {"Retry-After": str(exc.retry_after_seconds)} if exc.retry_after_seconds else {}
+    return JSONResponse(
+        status_code=status.HTTP_429_TOO_MANY_REQUESTS,
+        content={"error": "llm_rate_limited", "detail": str(exc)},
+        headers=headers,
     )
 
 

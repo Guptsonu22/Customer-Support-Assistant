@@ -1,15 +1,21 @@
 """Chat and conversation session management API routes."""
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
 from app.dependencies import get_container
 from app.schemas.chat_schema import ChatRequest, ConversationResetRequest
 from app.schemas.response_schema import ChatResponse, ConversationResetResponse
+from app.security import enforce_chat_rate_limit
 
 router = APIRouter(prefix="/api", tags=["Chat"])
 
 
-@router.post("/chat", response_model=ChatResponse, summary="Ask a grounded financial support question")
+@router.post(
+    "/chat",
+    response_model=ChatResponse,
+    summary="Ask a grounded financial support question",
+    dependencies=[Depends(enforce_chat_rate_limit)],
+)
 def chat(request: ChatRequest) -> ChatResponse:
     """Run the full RAG pipeline for a customer question and optional conversation session."""
     container = get_container()

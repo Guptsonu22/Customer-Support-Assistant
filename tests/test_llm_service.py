@@ -10,6 +10,7 @@ from app.services.llm_service import (
     GeminiLLMProvider,
     LLMConfigurationError,
     LLMProviderError,
+    LLMRateLimitError,
     LLMTimeoutError,
     create_llm_provider,
 )
@@ -131,3 +132,86 @@ def test_gemini_provider_handles_timeout_auth_and_empty_errors(monkeypatch):
     p_empty = GeminiLLMProvider(api_key="dummy")
     with pytest.raises(LLMProviderError):
         p_empty.generate_grounded_answer("sys", "usr")
+
+
+def test_gemini_provider_handles_429_retries_backoff_and_exhaustion(monkeypatch):
+    sleeps = []
+    monkeypatch.setattr("app.services.llm_service.time.sleep", lambda s: sleeps.append(s))
+    monkeypatch.setattr("app.services.llm_service.random.uniform", lambda a, b: (a + b) / 2.0)
+
+    class Flaky429Models:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        def generate_content(self, **_):
+            self.calls += 1
+            if self.calls == 1:
+                raise genai_errors.APIError(
+                    429,
+                    {"error": {"message": "Quota exceeded. Please retry in 2.5s.", "status": "RESOURCE_EXHAUSTED"}},
+                )
+            return SimpleNamespace(text="Recovered after backoff: ₹1,000.")
+
+    flaky_models = Flaky429Models()
+    monkeypatch.setattr("app.services.llm_service.genai.Client", lambda **_: SimpleNamespace(models=flaky_models))
+    p_retry = GeminiLLMProvider(
+        api_key="dummy-secret-key",
+        max_retries=2,
+        retry_base_seconds=1.0,
+        retry_max_seconds=5.0,
+    )
+    ans = p_retry.generate_grounded_answer("sys", "usr")
+    assert ans == "Recovered after backoff: ₹1,000."
+    assert flaky_models.calls == 2
+    assert len(sleeps) == 1
+    assert 2.5 <= sleeps[0] <= 5.0
+
+    # Persistent quota exhaustion stops cleanly at max_retries + 1 calls without exposing credentials
+    sleeps.clear()
+    exhaust_calls = 0
+
+    class Always429Models:
+        def generate_content(self, **_):
+            nonlocal exhaust_calls
+            exhaust_calls += 1
+            raise genai_errors.APIError(
+                429,
+                {"error": {"message": "Quota exceeded. Please retry in 4s.", "status": "RESOURCE_EXHAUSTED"}},
+            )
+
+    monkeypatch.setattr("app.services.llm_service.genai.Client", lambda **_: SimpleNamespace(models=Always429Models()))
+    p_fail = GeminiLLMProvider(
+        api_key="super-secret-xyz",
+        max_retries=2,
+        retry_base_seconds=0.5,
+        retry_max_seconds=6.0,
+    )
+    with pytest.raises(LLMRateLimitError) as exc_info:
+        p_fail.generate_grounded_answer("sys", "usr")
+    assert exhaust_calls == 3
+    assert len(sleeps) == 2
+    assert exc_info.value.retry_after_seconds == 4
+    assert "super-secret-xyz" not in str(exc_info.value)
+
+    # Transient 503 UNAVAILABLE errors also retry cleanly with backoff before succeeding or wrapping
+    sleeps.clear()
+
+    class Flaky503Models:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        def generate_content(self, **_):
+            self.calls += 1
+            if self.calls == 1:
+                raise genai_errors.APIError(
+                    503,
+                    {"error": {"message": "This model is currently experiencing high demand.", "status": "UNAVAILABLE"}},
+                )
+            return SimpleNamespace(text="Recovered after 503: 7.50% p.a.")
+
+    flaky_503 = Flaky503Models()
+    monkeypatch.setattr("app.services.llm_service.genai.Client", lambda **_: SimpleNamespace(models=flaky_503))
+    p_503 = GeminiLLMProvider(api_key="dummy-key", max_retries=2, retry_base_seconds=0.5, retry_max_seconds=4.0)
+    assert p_503.generate_grounded_answer("sys", "usr") == "Recovered after 503: 7.50% p.a."
+    assert flaky_503.calls == 2
+    assert len(sleeps) == 1

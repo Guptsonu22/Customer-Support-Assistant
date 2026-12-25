@@ -86,3 +86,37 @@ def test_live_retriever_retrieves_all_six_categories_and_rejects_unsupported():
     ]:
         res = retriever.retrieve(oos)
         assert res.sufficient_context is False, f"Expected abstention for: {oos}"
+
+
+def test_bm25_synonym_stolen_card_and_table_intro_context(tmp_path: Path):
+    settings = get_settings()
+    emb = get_embedding_service(settings.embedding_model_name)
+    store = ChromaVectorStore(persist_dir=tmp_path / "chroma_bm25", collection_name="bm25_test")
+
+    for filename in ("sample_3.pdf", "sample_6.pdf"):
+        doc = load_pdf_document(settings.data_dir / filename)
+        chunks = chunk_document(doc, chunk_size=500, chunk_overlap=75)
+        vecs = emb.embed_documents([c.text for c in chunks])
+        store.upsert_document_chunks(doc.metadata, chunks, vecs, chunk_size=500, chunk_overlap=75)
+
+    retriever = KnowledgeRetriever(
+        vector_store=store,
+        embedding_service=emb,
+        top_k=4,
+        fetch_k=20,
+        min_relevance_score=settings.min_relevance_score,
+        enable_hybrid_search=True,
+        enable_deduplication=True,
+    )
+
+    stolen = retriever.retrieve("My card is stolen. How can I stop it?")
+    assert stolen.sufficient_context is True
+    assert stolen.chunks[0].metadata["source_filename"] == "sample_6.pdf"
+    assert any(term in stolen.chunks[0].text.lower() for term in ("freeze", "block", "lost", "stolen"))
+
+    table_res = retriever.retrieve("Credit Card Operations Standard FB-CCO-004 tokenization fraud scoring chargeback rules")
+    assert table_res.sufficient_context is True
+    assert table_res.chunks[0].metadata["source_filename"] == "sample_3.pdf"
+    combined = "\n".join(c.text for c in table_res.chunks)
+    assert "[Structured Table |" in combined
+    assert "Context:" in combined

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import threading
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
 
 from app.config import Settings, get_settings
 from app.services.conversation_service import ConversationService
@@ -12,6 +13,9 @@ from app.services.llm_service import BaseLLMProvider, create_llm_provider
 from app.services.rag_pipeline import RAGPipeline
 from app.services.retriever import KnowledgeRetriever
 from app.services.vector_store import ChromaVectorStore
+
+if TYPE_CHECKING:
+    from app.security import SlidingWindowRateLimiter
 
 
 @dataclass
@@ -25,6 +29,7 @@ class ServiceContainer:
     conversation_service: ConversationService
     llm_provider: BaseLLMProvider
     rag_pipeline: RAGPipeline
+    chat_rate_limiter: "SlidingWindowRateLimiter"
 
 
 _CONTAINER_LOCK = threading.Lock()
@@ -33,6 +38,8 @@ _CONTAINER: ServiceContainer | None = None
 
 def build_service_container(settings: Settings | None = None) -> ServiceContainer:
     """Construct a ServiceContainer from settings (used by app startup and tests)."""
+    from app.security import SlidingWindowRateLimiter
+
     cfg = settings or get_settings()
     embedding_service = get_embedding_service(cfg.embedding_model_name)
     vector_store = ChromaVectorStore(
@@ -56,6 +63,11 @@ def build_service_container(settings: Settings | None = None) -> ServiceContaine
         llm_provider=llm_provider,
         conversation_service=conversation_service,
     )
+    chat_rate_limiter = SlidingWindowRateLimiter(
+        max_requests=cfg.chat_rate_limit_requests,
+        window_seconds=cfg.chat_rate_limit_window_seconds,
+        enabled=cfg.chat_rate_limit_enabled,
+    )
     return ServiceContainer(
         settings=cfg,
         embedding_service=embedding_service,
@@ -64,6 +76,7 @@ def build_service_container(settings: Settings | None = None) -> ServiceContaine
         conversation_service=conversation_service,
         llm_provider=llm_provider,
         rag_pipeline=rag_pipeline,
+        chat_rate_limiter=chat_rate_limiter,
     )
 
 

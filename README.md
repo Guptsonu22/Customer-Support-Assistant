@@ -19,10 +19,11 @@ Standard LLM chatbots cannot be trusted for financial customer support because p
 
 ## 2. Key Features
 
-- **Six-Document Financial Ingestion**: Parses `sample_1.pdf` through `sample_6.pdf` (151 pages total) with SHA-256 change tracking and zero duplicate indexing.
-- **Currency & Table Fidelity**: Repairs PDF `ZapfDingbats`-encoded Rupee glyphs (`I1,000` -> `₹1,000`) via font-span inspection, merges cross-page split tables, and serializes rows with column headers bound to every value.
-- **Section-Aware & FAQ-Atomic Chunking**: Keeps tables row-grouped, keeps FAQ Q&A pairs intact, preserves metadata, and computes canonical signatures to suppress cloned template repeats during retrieval.
-- **Hybrid Retrieval + Canonical Deduplication**: Combines normalized cosine similarity (`0.78`) with a pre-tokenized lexical matcher (`0.22`) and deduplicates repetitive FAQ clones so authoritative policy sections surface reliably.
+- **Six-Document Financial Ingestion**: Parses `sample_1.pdf` through `sample_6.pdf` (152 pages total) with SHA-256 + `v2` schema version tracking and zero duplicate indexing.
+- **Currency & Table Fidelity**: Repairs PDF `ZapfDingbats`-encoded Rupee glyphs (`I1,000` -> `₹1,000`) via font-span inspection, merges cross-page split tables, serializes rows with column headers bound to every value, and injects preceding section introduction context (`Context: ...`) into table chunks.
+- **Section-Aware & FAQ-Atomic Chunking**: Keeps tables row-grouped, keeps FAQ Q&A pairs intact, preserves metadata, and computes canonical signatures to suppress cloned template repeats during retrieval (`1,059` chunks at `700/100`).
+- **Hybrid Exact-Cosine + Okapi BM25 Retrieval**: Combines normalized exact cosine similarity (`0.72`) with corpus-wide Okapi BM25 (`0.28` + corroboration boost), expands abbreviations & FinTech synonyms (`FD`, `OVD`, `MAD`, `stolen`/`stop card -> freeze/block`), and deduplicates cloned FAQs across `TOP_K=6`.
+- **Security Hardening & Resilience**: Enforces constant-time `X-Admin-Token` auth on both `POST /api/ingest` and `POST /api/evaluation/run`, proxy-safe sliding-window rate limiting on `POST /api/chat` (`20 req/60s` + `Retry-After`), and Gemini `429`/`503` bounded exponential backoff with jitter.
 - **Hallucination Prevention & Abstention**: Dual relevance threshold (`MIN_RELEVANCE_SCORE=0.52`) + product-coverage verification + strict grounded Gemini prompt + citation suppression on abstained answers.
 - **Conversation Memory**: Bounded multi-turn session history with context-aware follow-up query rewriting.
 - **FinTech Customer Support UI**: Responsive React + Tailwind CSS dashboard featuring domain filters, suggested financial queries, expandable source citation cards, and a live Knowledge Base & Evaluation inspector.
@@ -51,25 +52,25 @@ See [docs/architecture.md](docs/architecture.md) and [docs/architecture.mmd](doc
 
 ```mermaid
 flowchart TB
-    subgraph Offline["1. Offline Document Ingestion Pipeline"]
+    subgraph Offline["1. Offline Document Ingestion Pipeline (v2)"]
         PDFs["6 FinBase Source PDFs<br/>(sample_1..sample_6.pdf)"] --> Loader["PyMuPDF Document Loader<br/>(Span Font Inspection + Page Tracking)"]
         Loader --> Tables["Table Extractor<br/>(PyMuPDF + pdfplumber Fallback + Cross-Page Headers)"]
         Loader --> Prep["Preprocessing<br/>(ZapfDingbats Rupee Repair, TOC Strip, SHA-256 Hash)"]
-        Tables --> Chunk["Section-Aware Chunker<br/>(700 chars / 100 overlap, Atomic FAQs & Tables)"]
+        Tables --> Chunk["Section-Aware Chunker<br/>(700/100 Split + Section Intro on Tables + Atomic FAQs)"]
         Prep --> Chunk
         Chunk --> Embed["Sentence Transformers<br/>(all-MiniLM-L6-v2, L2 Normalized)"]
-        Embed --> Chroma[("ChromaDB Vector Store<br/>(Cosine HNSW + Hash Manifest)")]
+        Embed --> Chroma[("ChromaDB Vector Store<br/>(Cosine HNSW + v2 Manifest, 1059 Chunks)")]
     end
 
-    subgraph Online["2. Real-Time Query & Grounded RAG Pipeline"]
-        UI["React + Vite + Tailwind UI<br/>(FinBase Customer Support Desk)"] -->|POST /api/chat| API["FastAPI Backend<br/>(Pydantic Validation + CORS + Error Handlers)"]
-        API --> Memory["Conversation Memory<br/>(Bounded History + Follow-Up Query Rewriting)"]
-        Memory --> Retriever["Hybrid Retriever<br/>(Dense Cosine + Pre-Tokenized Lexical + Dedup)"]
+    subgraph Online["2. Hardened Query, Security & Grounded RAG Pipeline"]
+        UI["React + Vite + Tailwind UI<br/>(FinBase Support Desk + Auto-Resize Input)"] -->|POST /api/chat| Security["Security Layer<br/>(Sliding-Window Rate Limit + Trusted Proxy IP + X-Admin-Token)"]
+        Security --> Memory["Conversation Memory<br/>(Bounded History + Follow-Up Query Rewriting)"]
+        Memory --> Retriever["Hybrid BM25 Retriever (Top-K=6)<br/>(0.72 Exact Cosine + 0.28 Okapi BM25 + Synonyms + Dedup)"]
         Chroma --> Retriever
-        Retriever --> Gate{"Relevance & Product<br/>Coverage Gate"}
+        Retriever --> Gate{"Relevance (0.52) &<br/>Product Coverage Gate"}
         Gate -->|Insufficient Context| Fallback["Safe Abstention Response<br/>(grounded: false, sources: empty)"]
-        Gate -->|Sufficient Context| Context["Grounded Context Builder<br/>(Source + Page + Policy Code Tags)"]
-        Context --> LLM["Configurable LLM Service<br/>(Google Gemini SDK, temp=0.1, strict rules)"]
+        Gate -->|Sufficient Context| Context["Grounded Context Builder<br/>(XML Isolation + Source/Page/Policy Tags)"]
+        Context --> LLM["Configurable Gemini Provider<br/>(gemini-3.5-flash-lite, 429/503 Jitter Backoff)"]
         LLM --> CiteCheck{"LLM Abstained?"}
         CiteCheck -->|Yes| Fallback
         CiteCheck -->|No| Citations["Backend Citation Mapper<br/>(Exact PDF, Page, Section, Policy Ref, Excerpt)"]
@@ -83,25 +84,25 @@ flowchart TB
 
 ## 5. Dataset Details (Single Source of Truth)
 
-| Filename | Category | Document Code | Effective Date | Pages | Indexed Chunks |
+| Filename | Category | Document Code | Effective Date | Pages | Indexed Chunks (`v2`) |
 |---|---|---|---|---:|---:|
-| `sample_1.pdf` | Fixed Deposits & Wealth | `FB-POL-FDW-2026-V3` | October 1, 2026 | 25 | 159 |
-| `sample_2.pdf` | UPI & Payments | `FB-SOP-PAY-2026-V4` | October 1, 2026 | 25 | 162 |
-| `sample_3.pdf` | Credit Cards | `FB-POL-CC-2026-V5` | October 1, 2026 | 26 | 167 |
-| `sample_4.pdf` | Savings Accounts | `FB-POL-SAV-2026-V3` | October 1, 2026 | 25 | 163 |
-| `sample_5.pdf` | Personal Loans | `FB-POL-PL-2026-V4` | October 1, 2026 | 26 | 164 |
-| `sample_6.pdf` | KYC & Security | `FB-POL-KYC-SEC-2026-V5` | October 1, 2026 | 25 | 155 |
-| **Total** | **6 Financial Domains** | — | **October 1, 2026** | **152** | **970** |
+| `sample_1.pdf` | Fixed Deposits & Wealth | `FB-POL-FDW-2026-V3` | October 1, 2026 | 25 | 174 |
+| `sample_2.pdf` | UPI & Payments | `FB-SOP-PAY-2026-V4` | October 1, 2026 | 25 | 177 |
+| `sample_3.pdf` | Credit Cards | `FB-POL-CC-2026-V5` | October 1, 2026 | 26 | 182 |
+| `sample_4.pdf` | Savings Accounts | `FB-POL-SAV-2026-V3` | October 1, 2026 | 25 | 179 |
+| `sample_5.pdf` | Personal Loans | `FB-POL-PL-2026-V4` | October 1, 2026 | 26 | 179 |
+| `sample_6.pdf` | KYC & Security | `FB-POL-KYC-SEC-2026-V5` | October 1, 2026 | 25 | 168 |
+| **Total** | **6 Financial Domains** | — | **October 1, 2026** | **152** | **1,059** |
 
 ---
 
 ## 6. RAG Pipeline Deep Dive
 
-- **Document Ingestion & Preprocessing**: `backend/app/services/document_loader.py` and `preprocessing.py` detect `ZapfDingbats` currency glyphs (`121 + 49 + 145 + 235 + 88 + 48 = 686` exact `₹` markers across the 6 PDFs), remove TOC anchor clutter, and preserve percentages, GST clauses, effective dates, and business-day vs calendar-day distinctions.
+- **Document Ingestion & Preprocessing**: `backend/app/services/document_loader.py` and `preprocessing.py` detect `ZapfDingbats` currency glyphs across the 6 PDFs, remove TOC anchor clutter, and preserve percentages, GST clauses, effective dates, and business-day vs calendar-day distinctions.
 - **Table Extraction**: `table_extractor.py` runs PyMuPDF `find_tables()` with `pdfplumber` fallback, propagates column headers across page splits, and formats rows as `Header: Value` records so numbers are never detached from column headings.
-- **Chunking Approach**: `chunking.py` preserves structured tables and FAQ items atomically while splitting narrative clauses using `RecursiveCharacterTextSplitter(chunk_size=700, chunk_overlap=100)`.
-- **Embedding & Vector Storage**: `embeddings.py` loads `all-MiniLM-L6-v2` once per process. `vector_store.py` persists chunks into ChromaDB using cosine distance (`hnsw:space="cosine"`) alongside `ingestion_manifest.json` for hash-verified incremental indexing (`0.25s` when unchanged).
-- **Retrieval & Grounding**: `retriever.py` fetches `fetch_k=24` candidates, merges pre-tokenized lexical matches, deduplicates cloned FAQ signatures, verifies explicit product coverage, and formats context for `llm_service.py` (`GeminiLLMProvider` via `google-genai`, `temperature=0.1`). `citation_service.py` maps citations solely from retrieved chunk metadata.
+- **Chunking Approach**: `chunking.py` attaches section introductory context (`Context: ...`) to structured tables, keeps FAQ items atomic, and splits narrative clauses via `RecursiveCharacterTextSplitter(chunk_size=700, chunk_overlap=100)`.
+- **Embedding & Vector Storage**: `embeddings.py` loads `all-MiniLM-L6-v2` once per process. `vector_store.py` persists `1,059` chunks into ChromaDB (`hnsw:space="cosine"`) alongside `ingestion_manifest.json` tracking `index_schema_version="2"`, file hashes, and chunk parameters.
+- **Retrieval & Grounding**: `retriever.py` combines exact normalized cosine similarity (`0.72`) and corpus Okapi BM25 (`0.28`), expands banking acronyms and emergency synonyms, deduplicates cloned FAQ signatures, verifies explicit product coverage, and calls `llm_service.py` (`gemini-3.5-flash-lite`, `temperature=0.1`, bounded `429`/`503` backoff with jitter). `citation_service.py` maps citations solely from retrieved chunk metadata.
 
 ---
 
@@ -110,12 +111,12 @@ flowchart TB
 | Method | Endpoint | Description |
 |---|---|---|
 | `GET` | `/health` | Service readiness, indexed documents/chunks count, and LLM key status |
-| `POST` | `/api/chat` | Grounded RAG query with optional `conversation_id`, `category_filter`, and `top_k` |
+| `POST` | `/api/chat` | Rate-limited grounded RAG query (`20 req / 60s / IP` default, `HTTP 429` + `Retry-After`) |
 | `POST` | `/api/chat/reset` | Clear session conversation history for a `conversation_id` |
 | `GET` | `/api/documents` | Metadata and chunk counts for all 6 FinBase PDFs |
 | `GET` | `/api/evaluation` | Fetch the latest saved RAG evaluation report JSON |
-| `POST` | `/api/evaluation/run` | Re-run retrieval (and optional LLM) evaluation benchmark |
-| `POST` | `/api/ingest` | Incremental or forced re-indexing (protected via `X-Admin-Token` header) |
+| `POST` | `/api/evaluation/run` | Re-run retrieval/LLM evaluation benchmark (protected via constant-time `X-Admin-Token`) |
+| `POST` | `/api/ingest` | Incremental or forced re-indexing (protected via constant-time `X-Admin-Token`) |
 
 Interactive OpenAPI documentation is automatically served at `http://localhost:8000/docs`.
 
@@ -151,7 +152,8 @@ Interactive OpenAPI documentation is automatically served at `http://localhost:8
 │   ├── package.json
 │   ├── vercel.json
 │   └── .env.example
-├── tests/                   # Backend pytest suite (7 test modules)
+├── tests/                   # Backend pytest suite (10 test modules, 36 tests)
+├── pyproject.toml           # Pytest & Ruff lint configuration
 ├── docs/                    # PRD.md, TRD.md, APP_FLOW.md, UI_UX_BRIEF.md, BACKEND_SCHEMA.md,
 │                            # IMPLEMENTATION_PLAN.md, architecture.md, architecture.mmd, evaluation.md, demo-script.md
 ├── render.yaml
@@ -224,11 +226,16 @@ Open `http://localhost:5173` in your browser.
 | `EMBEDDING_MODEL_NAME` | `all-MiniLM-L6-v2` | Local Sentence Transformers embedding model |
 | `CHUNK_SIZE` | `700` | Target character chunk size |
 | `CHUNK_OVERLAP` | `100` | Character overlap between narrative sub-chunks |
-| `TOP_K` | `4` | Number of deduplicated chunks returned per query |
+| `TOP_K` | `6` | Number of deduplicated chunks returned per query |
 | `MIN_RELEVANCE_SCORE` | `0.52` | Minimum hybrid relevance threshold for answering |
+| `LLM_MAX_RETRIES` | `3` | Maximum exponential backoff retries for `429` / `503` Gemini spikes |
+| `CHAT_RATE_LIMIT_ENABLED` | `true` | Enable per-client sliding-window rate limiting on `POST /api/chat` |
+| `CHAT_RATE_LIMIT_REQUESTS` | `20` | Max requests per IP per window on `POST /api/chat` |
+| `CHAT_RATE_LIMIT_WINDOW_SECONDS` | `60` | Sliding window size in seconds for chat rate limiting |
+| `TRUST_PROXY_HEADERS` | `false` | Trust `X-Forwarded-For`/`X-Real-IP` only from `TRUSTED_PROXY_CIDRS` |
 | `AUTO_INGEST_ON_STARTUP` | `true` | Automatically builds ChromaDB on startup if empty (useful for ephemeral hosts) |
 | `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Comma-separated allowed frontend origins |
-| `ADMIN_INGEST_TOKEN` | `""` | Protects `POST /api/ingest` via `X-Admin-Token` in production |
+| `ADMIN_INGEST_TOKEN` | `""` | Protects `POST /api/ingest` and `POST /api/evaluation/run` via `X-Admin-Token` |
 
 ### Frontend (`frontend/.env`)
 | Variable | Default | Description |
@@ -245,29 +252,30 @@ Run the reproducible evaluation benchmark:
 # Retrieval & configuration comparison (no API key required)
 python backend/app/evaluation/evaluate.py
 
-# Full retrieval + live Gemini answer evaluation (requires GEMINI_API_KEY)
-python backend/app/evaluation/evaluate.py --with-llm
+# Full retrieval + live Gemini answer evaluation (requires GEMINI_API_KEY; paced to respect 15 RPM)
+python backend/app/evaluation/evaluate.py --with-llm --delay-seconds 4.5
 ```
 
-### Measured Retrieval Benchmark (`29` Questions: `25` Answerable + `4` Unanswerable)
+### Measured Benchmark Results (`29` Questions: `25` Answerable + `4` Unanswerable, Config D: `700/100`, `Top-K=6`)
 
-| Configuration | Precision@K | Recall@K | MRR | Section Hit Rate | Abstention Gate Accuracy | Avg Latency |
-|---|---:|---:|---:|---:|---:|---:|
-| `dense_only_top4_no_dedup` | 0.970 | 1.000 | 1.000 | 0.960 | 0.931 | 25.53 ms |
-| `dense_dedup_top4` | 0.880 | 1.000 | 1.000 | 0.960 | 0.9655 | 25.58 ms |
-| **`hybrid_dedup_top4_default`** | **0.880** | **1.000** | **1.000** | **1.000** | **1.000** | **48.39 ms** |
-| `hybrid_dedup_top6` | 0.8253 | 1.000 | 1.000 | 1.000 | 1.000 | 42.03 ms |
+| Metric Category | Measured Value |
+|---|---|
+| **Indexed Corpus (`v2`)** | `1,059` chunks across `6` PDFs |
+| **Retrieval (`Top-K=6`, Okapi BM25 Hybrid)** | `Precision@6 = 0.872` · `Recall@6 = 1.000` · `MRR = 1.000` · `NDCG@6 = 0.9773` · `Context Recall = 0.9867` · `Section Hit Rate = 1.000` · `Abstention Gate = 1.000` |
+| **Live Gemini (`gemini-3.5-flash-lite`)** | `Answer Correctness = 0.8705` · `Groundedness = 1.000` · `Citation Accuracy = 1.000` · `Completeness = 0.9272` · `Abstention Accuracy = 1.000` · `Hallucination Rate = 0.0%` |
+| **Latency** | `58.28 ms` avg retrieval (`69.28 ms` p95) · `1389.53 ms` avg end-to-end total |
 
-See [docs/evaluation.md](docs/evaluation.md) for full methodology, metric breakdowns, and why deduplication intentionally trades cloned-FAQ precision for 100% Section Hit Rate.
+Controlled `A/B/C/D` sweep (`500`/`700` × `Top-K 4/6`) proved `chunk=700, top_k=6` outperforms `500/4` on end-to-end Citation Accuracy (`1.000` vs `0.9655`), Abstention Accuracy (`1.000` vs `0.9655`), and Context Recall (`0.9867` vs `0.9533`). An independent 30-question live audit across categories `A`–`J` scored `29/30` clean passes (`0` unsupported numbers; `30/30` citation accuracy). See [docs/evaluation.md](docs/evaluation.md) for full comparison tables and analysis.
 
-### Running Tests
+### Running Tests & Lint Checks
 
 ```bash
-# Backend test suite (verified: 20 passed)
+# Backend lint + full test suite (verified: Ruff clean, 36 passed)
+ruff check backend tests --no-cache
 backend/.venv/Scripts/python.exe -m pytest tests -v
 
-# Frontend test suite & production build (verified: 4 passed, dist/ built)
-cd frontend && npm test && npm run build
+# Frontend test suite, production build & runtime audit (verified: 5 passed, 0 prod vulns)
+cd frontend && npm test -- --run && npm run build && npm audit --omit=dev
 ```
 
 ---
@@ -298,13 +306,14 @@ cd frontend && npm test && npm run build
 ## 13. Limitations & Future Improvements
 
 - **Known Limitations**:
-  - End-to-end LLM evaluation metrics require configuring `GEMINI_API_KEY` (`answer_evaluation_status` reports `skipped_retrieval_only` without a key).
-  - Conversation history uses bounded in-memory storage per process rather than distributed Redis storage.
+  - Compound multi-intent queries combining 3+ sub-questions into one prompt (`audit_phase2` case `B1`) can leave one sub-topic outside `Top-K=6` when no query decomposition or cross-encoder reranker is present; FinBase abstains honestly on the unretrieved sub-topic rather than hallucinating.
+  - Conversation history uses bounded per-worker process memory (`deque(maxlen=6)`) rather than distributed Redis storage.
+  - `npm audit --omit=dev` shows `0` runtime vulnerabilities; full `npm audit` reports `8` dev-only advisories inside transitive `vitest@2.x` / `jsdom@25.x` test packages whose fixes require semver-major upgrades (`vitest@5.x`, `jsdom@31.x`).
   - Two table cells in the original source PDFs (`sample_4.pdf` row `SAV-OPS-403`: `₹5,00,0` and `sample_5.pdf` Section 21: `₹1,00,0`) contain formatting typos in the source PDFs themselves; FinBase preserves exact source digits rather than guessing.
 - **Future Improvements**:
-  - Cross-encoder reranker (`BAAI/bge-reranker-base`) for multi-hop financial policy synthesis.
+  - Cross-encoder reranker (`BAAI/bge-reranker-base`) and multi-intent sub-query decomposition.
   - Redis-backed session memory for multi-worker horizontal scaling.
-  - Token-by-token SSE streaming responses and automated CI evaluation runs with Gemini.
+  - Token-by-token SSE streaming responses and Docker Compose container orchestration.
 
 ---
 

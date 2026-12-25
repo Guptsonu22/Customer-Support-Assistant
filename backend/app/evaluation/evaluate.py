@@ -16,7 +16,11 @@ if str(BACKEND_DIR) not in sys.path:
 
 from app.config import Settings, get_settings
 from app.evaluation.metrics import (
+    context_precision_at_k,
+    context_recall_at_k,
+    hit_rate_at_k,
     keyword_coverage,
+    ndcg_at_k,
     numeric_groundedness,
     percentile,
     precision_at_k,
@@ -26,7 +30,7 @@ from app.evaluation.metrics import (
 )
 from app.services.conversation_service import ConversationService
 from app.services.embeddings import get_embedding_service
-from app.services.llm_service import BaseLLMProvider, create_llm_provider
+from app.services.llm_service import BaseLLMProvider, LLMProviderError, LLMRateLimitError, create_llm_provider
 from app.services.rag_pipeline import RAGPipeline
 from app.services.retriever import KnowledgeRetriever
 from app.services.vector_store import ChromaVectorStore
@@ -53,7 +57,11 @@ def evaluate_retrieval_only(
     per_question: List[Dict[str, Any]] = []
     answerable_precisions: List[float] = []
     answerable_recalls: List[float] = []
+    answerable_hits: List[float] = []
     answerable_mrrs: List[float] = []
+    answerable_ndcgs: List[float] = []
+    answerable_cp: List[float] = []
+    answerable_cr: List[float] = []
     answerable_section_hits: List[float] = []
     latencies: List[float] = []
 
@@ -130,17 +138,48 @@ def evaluate_retrieval_only(
                 in_scope_allowed += 1
             p_k = precision_at_k(retrieved_docs, expected_sources, top_k)
             r_k = recall_at_k(retrieved_docs, expected_sources, top_k)
+            h_k = hit_rate_at_k(retrieved_docs, expected_sources, top_k)
             rr = reciprocal_rank(retrieved_docs, expected_sources, top_k)
             sec_hit = section_hit_at_k(retrieved_items, expected_sources, expected_sections, top_k)
 
+            binary_rels = [1 if d in expected_sources else 0 for d in retrieved_docs[:top_k]]
+            graded_rels: List[float] = []
+            for it in retrieved_items[:top_k]:
+                in_doc = it["document"] in expected_sources
+                sec_l = it["section"].lower()
+                txt_l = it["text"].lower()
+                has_sec = (not expected_sections) or any(
+                    es.lower() in sec_l or es.lower() in txt_l for es in expected_sections
+                )
+                if in_doc and has_sec:
+                    graded_rels.append(1.0)
+                elif in_doc:
+                    graded_rels.append(0.5)
+                else:
+                    graded_rels.append(0.0)
+            ideal_pool = list(graded_rels)
+            if not any(g == 1.0 for g in ideal_pool):
+                ideal_pool.append(1.0)
+            ndcg = ndcg_at_k(ideal_pool, top_k) if any(binary_rels) else 0.0
+            cp = context_precision_at_k(binary_rels, top_k)
+            cr = context_recall_at_k(retrieved_items, expected_sources, expected_sections, top_k)
+
             answerable_precisions.append(p_k)
             answerable_recalls.append(r_k)
+            answerable_hits.append(h_k)
             answerable_mrrs.append(rr)
+            answerable_ndcgs.append(ndcg)
+            answerable_cp.append(cp)
+            answerable_cr.append(cr)
             answerable_section_hits.append(sec_hit)
 
             row["precision_at_k"] = round(p_k, 4)
             row["recall_at_k"] = round(r_k, 4)
+            row["hit_rate_at_k"] = round(h_k, 4)
             row["reciprocal_rank"] = round(rr, 4)
+            row["ndcg_at_k"] = round(ndcg, 4)
+            row["context_precision"] = round(cp, 4)
+            row["context_recall"] = round(cr, 4)
             row["section_hit"] = round(sec_hit, 4)
             row["abstention_gate_correct"] = res.sufficient_context
 
@@ -159,7 +198,11 @@ def evaluate_retrieval_only(
         "unanswerable_count": out_of_scope_total,
         "precision_at_k": round(sum(answerable_precisions) / max(len(answerable_precisions), 1), 4),
         "recall_at_k": round(sum(answerable_recalls) / max(len(answerable_recalls), 1), 4),
+        "hit_rate_at_k": round(sum(answerable_hits) / max(len(answerable_hits), 1), 4),
         "mrr": round(sum(answerable_mrrs) / max(len(answerable_mrrs), 1), 4),
+        "ndcg_at_k": round(sum(answerable_ndcgs) / max(len(answerable_ndcgs), 1), 4),
+        "context_precision": round(sum(answerable_cp) / max(len(answerable_cp), 1), 4),
+        "context_recall": round(sum(answerable_cr) / max(len(answerable_cr), 1), 4),
         "section_hit_rate": round(sum(answerable_section_hits) / max(len(answerable_section_hits), 1), 4),
         "in_scope_gate_pass_rate": round(in_scope_allowed / max(in_scope_total, 1), 4),
         "out_of_scope_gate_rejection_rate": round(out_of_scope_rejected / max(out_of_scope_total, 1), 4),
@@ -176,8 +219,9 @@ def evaluate_end_to_end_llm(
     retriever: KnowledgeRetriever,
     llm_provider: BaseLLMProvider,
     top_k: int,
+    delay_seconds: float = 4.5,
 ) -> Dict[str, Any]:
-    """Run full RAG answer generation and automated correctness, groundedness, and citation checks."""
+    """Run full RAG answer generation with rate-limit pacing and automated accuracy/groundedness checks."""
     conv = ConversationService(max_turns=settings.max_conversation_turns)
     pipeline = RAGPipeline(
         settings=settings,
@@ -196,17 +240,39 @@ def evaluate_end_to_end_llm(
     hallucination_flags: List[float] = []
     abstention_correct = 0
     total_latencies: List[float] = []
+    llm_calls_made = 0
 
     for item in dataset:
         qid = item["id"]
         follow_up_of = item.get("follow_up_of")
         session_id = f"e2e_{follow_up_of or qid}"
 
-        response = pipeline.answer_question(
-            question=item["question"],
-            conversation_id=session_id,
-            top_k=top_k,
-        )
+        if llm_calls_made > 0 and delay_seconds > 0:
+            time.sleep(delay_seconds)
+
+        response = None
+        for retry_idx in range(3):
+            try:
+                response = pipeline.answer_question(
+                    question=item["question"],
+                    conversation_id=session_id,
+                    top_k=top_k,
+                )
+                break
+            except LLMRateLimitError as exc:
+                if retry_idx < 2:
+                    wait_s = float(exc.retry_after_seconds or 35)
+                    time.sleep(min(wait_s + 1.0, 45.0))
+                else:
+                    raise
+            except LLMProviderError:
+                if retry_idx < 2:
+                    time.sleep(15.0 * (retry_idx + 1))
+                else:
+                    raise
+        assert response is not None
+        if response.diagnostics and response.diagnostics.total_latency_ms > response.diagnostics.retrieval_latency_ms + 80:
+            llm_calls_made += 1
         total_ms = response.diagnostics.total_latency_ms if response.diagnostics else 0.0
         total_latencies.append(total_ms)
 
@@ -243,7 +309,7 @@ def evaluate_end_to_end_llm(
         # Semantic similarity between generated answer and verified expected answer
         ans_vec = retriever.embedding_service.embed_query(response.answer)
         exp_vec = retriever.embedding_service.embed_query(item["expected_answer"])
-        sem_sim = max(0.0, min(1.0, sum(a * b for a, b in zip(ans_vec, exp_vec))))
+        sem_sim = max(0.0, min(1.0, sum(a * b for a, b in zip(ans_vec, exp_vec, strict=False))))
         correctness = (0.5 * sem_sim + 0.5 * completeness) if not abstained else 0.0
 
         # Numeric groundedness against retrieved source chunks/excerpts (using rewritten query if follow-up)
@@ -254,7 +320,7 @@ def evaluate_end_to_end_llm(
         )
         retrieved_check = retriever.retrieve(ground_query, top_k=top_k)
         retrieved_texts = [c.text for c in retrieved_check.chunks]
-        ground_info = numeric_groundedness(response.answer, retrieved_texts)
+        ground_info = numeric_groundedness(response.answer, retrieved_texts, question=item["question"])
         has_unsupported = len(ground_info["unsupported_numbers"]) > 0
 
         cited_docs = {src.document for src in response.sources}
@@ -338,7 +404,11 @@ def compare_retrieval_configurations(
                 "deduplication": cfg["dedup"],
                 "precision_at_k": summary["precision_at_k"],
                 "recall_at_k": summary["recall_at_k"],
+                "hit_rate_at_k": summary["hit_rate_at_k"],
                 "mrr": summary["mrr"],
+                "ndcg_at_k": summary["ndcg_at_k"],
+                "context_precision": summary["context_precision"],
+                "context_recall": summary["context_recall"],
                 "section_hit_rate": summary["section_hit_rate"],
                 "abstention_gate_accuracy": summary["abstention_gate_accuracy"],
                 "avg_retrieval_latency_ms": summary["avg_retrieval_latency_ms"],
@@ -355,6 +425,7 @@ def run_evaluation(
     compare_configs: bool = True,
     top_k_override: Optional[int] = None,
     save_report: bool = True,
+    llm_delay_seconds: float = 4.5,
 ) -> Dict[str, Any]:
     """Run complete reproducible RAG evaluation and optionally save report JSON."""
     cfg = settings or get_settings()
@@ -397,6 +468,7 @@ def run_evaluation(
             retriever=active_retriever,
             llm_provider=provider,
             top_k=effective_k,
+            delay_seconds=llm_delay_seconds,
         )
         answer_status = "completed"
     elif run_llm_eval and not provider.is_configured():
@@ -448,6 +520,7 @@ def main() -> None:
     parser.add_argument("--with-llm", action="store_true", help="Include live Gemini answer evaluation.")
     parser.add_argument("--no-compare", action="store_true", help="Skip configuration comparison.")
     parser.add_argument("--top-k", type=int, default=None, help="Override top_k.")
+    parser.add_argument("--delay-seconds", type=float, default=4.5, help="Delay between live LLM calls for Free Tier pacing.")
     args = parser.parse_args()
 
     report = run_evaluation(
@@ -455,6 +528,7 @@ def main() -> None:
         compare_configs=not args.no_compare,
         top_k_override=args.top_k,
         save_report=True,
+        llm_delay_seconds=args.delay_seconds,
     )
     summary = {
         "operational_metrics": report["operational_metrics"],

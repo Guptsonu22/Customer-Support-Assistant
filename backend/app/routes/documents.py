@@ -1,13 +1,13 @@
 """Knowledge-base inventory and protected ingestion API routes."""
 
-import hmac
 from typing import Optional
 
-from fastapi import APIRouter, Header, HTTPException, status
+from fastapi import APIRouter, Depends
 
 from app.dependencies import get_container
 from app.schemas.chat_schema import IngestRequest
-from app.schemas.response_schema import DocumentSummary, DocumentsResponse, IngestResponse
+from app.schemas.response_schema import DocumentsResponse, DocumentSummary, IngestResponse
+from app.security import require_admin_token
 from app.services.document_loader import REQUIRED_PDF_FILENAMES
 from app.services.preprocessing import DOCUMENT_CATEGORY_MAP
 from scripts.ingest import run_ingestion
@@ -66,25 +66,11 @@ def list_documents() -> DocumentsResponse:
 @router.post("/ingest", response_model=IngestResponse, summary="Trigger incremental or forced document ingestion")
 def trigger_ingestion(
     request: Optional[IngestRequest] = None,
-    x_admin_token: Optional[str] = Header(default=None, alias="X-Admin-Token"),
+    _: None = Depends(require_admin_token),
 ) -> IngestResponse:
     """Administrative endpoint to re-index FinBase knowledge-base PDFs into ChromaDB."""
     container = get_container()
     cfg = container.settings
-
-    expected_token = cfg.admin_ingest_token.strip()
-    if cfg.environment.lower() != "development" and not expected_token:
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="Administrative ingestion requires ADMIN_INGEST_TOKEN in non-development environments.",
-        )
-    if expected_token:
-        provided = (x_admin_token or "").strip()
-        if not provided or not hmac.compare_digest(provided, expected_token):
-            raise HTTPException(
-                status_code=status.HTTP_401_UNAUTHORIZED,
-                detail="Invalid or missing X-Admin-Token header.",
-            )
 
     force_reindex = request.force_reindex if request else False
     summary = run_ingestion(settings=cfg, force_reindex=force_reindex)

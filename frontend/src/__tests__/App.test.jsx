@@ -96,6 +96,28 @@ describe('FinBase AI Customer Support Frontend', () => {
     expect(screen.getByText('Section 6.2: Foreclosure Charges & Rules')).toBeInTheDocument();
   });
 
+  it('renders numbered steps and inline bold formatting without raw markdown tokens', async () => {
+    api.sendChatMessage.mockResolvedValue({
+      answer: '1. Toggle **Freeze All Cards**\n2. Call 1800-FIN-BASE immediately.',
+      grounded: true,
+      confidence: 'high',
+      conversation_id: 'session_fmt',
+      sources: [],
+    });
+
+    render(<App />);
+    const input = screen.getByLabelText('Ask a FinBase support question');
+    expect(input).toHaveAttribute('placeholder', 'Ask a FinBase question...');
+    fireEvent.change(input, { target: { value: 'My card is stolen' } });
+    fireEvent.submit(input.closest('form'));
+
+    await waitFor(() => {
+      expect(screen.getByText('1.')).toBeInTheDocument();
+      expect(screen.getByText('Freeze All Cards')).toBeInTheDocument();
+      expect(screen.queryByText(/\*\*Freeze All Cards\*\*/)).not.toBeInTheDocument();
+    });
+  });
+
   it('renders unsupported-information state when grounded is false', async () => {
     api.sendChatMessage.mockResolvedValue({
       answer: "I couldn't find information about this service in the supplied FinBase knowledge base.",

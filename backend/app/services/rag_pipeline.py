@@ -43,8 +43,8 @@ Rules:
 Do not provide an unsupported answer merely to satisfy the customer."""
 
 _ABSTENTION_DETECTION_RE = re.compile(
-    r"(?:couldn['’]t find information|could not find information|not available in the supplied|"
-    r"unavailable in the supplied|don['’]t have sufficient information|do not have sufficient information|"
+    r"(?:couldn['\u2019]t find information|could not find information|not available in the supplied|"
+    r"unavailable in the supplied|don['\u2019]t have sufficient information|do not have sufficient information|"
     r"does not contain information|not covered in the supplied|not mentioned in the supplied|"
     r"no information (?:is )?available (?:about|regarding) this)",
     re.IGNORECASE,

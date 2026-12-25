@@ -1,8 +1,16 @@
 import { SendHorizonal } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 export default function ChatInput({ onSend, isLoading, selectedCategory }) {
   const [value, setValue] = useState('');
+  const textareaRef = useRef(null);
+
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 144)}px`;
+  }, [value]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -23,6 +31,7 @@ export default function ChatInput({ onSend, isLoading, selectedCategory }) {
       <form onSubmit={handleSubmit} className="mx-auto max-w-4xl">
         <div className="flex items-end gap-2 rounded-2xl border border-slate-300 bg-slate-50/70 p-2 transition focus-within:border-teal-600 focus-within:bg-white focus-within:ring-2 focus-within:ring-teal-600/15">
           <textarea
+            ref={textareaRef}
             rows={1}
             value={value}
             onChange={(e) => setValue(e.target.value)}
@@ -31,10 +40,10 @@ export default function ChatInput({ onSend, isLoading, selectedCategory }) {
             aria-label="Ask a FinBase support question"
             placeholder={
               selectedCategory === 'All Products'
-                ? 'Ask about FDs, UPI, credit cards, savings, loans, or KYC...'
-                : `Ask a question about ${selectedCategory}...`
+                ? 'Ask a FinBase question...'
+                : `Ask about ${selectedCategory.split('&')[0].trim()}...`
             }
-            className="max-h-36 min-h-[44px] flex-1 resize-none bg-transparent px-2 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none disabled:opacity-60"
+            className="max-h-36 min-h-[44px] flex-1 resize-none bg-transparent px-2 py-2.5 leading-5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none disabled:opacity-60"
           />
           <button
             type="submit"

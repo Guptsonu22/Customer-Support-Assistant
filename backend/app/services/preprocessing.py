@@ -83,7 +83,7 @@ def extract_document_metadata(
 
     title_lines = []
     for line in lines:
-        if line.startswith("Document Code:") or line.startswith("Effective Date:"):
+        if line.startswith(("Document Code:", "Effective Date:")):
             break
         title_lines.append(line)
     title = " ".join(title_lines) if title_lines else source_filename

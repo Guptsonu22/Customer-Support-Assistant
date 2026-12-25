@@ -1,0 +1,42 @@
+[tool.pytest.ini_options]
+pythonpath = ["backend"]
+testpaths = ["tests"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+src = ["backend"]
+exclude = [
+    ".git",
+    "backend/.venv",
+    "backend/vector_store",
+    "frontend/node_modules",
+    "frontend/dist",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "SIM", "PIE", "BLE", "RUF"]
+ignore = ["B008", "E501"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app", "scripts"]
+known-third-party = [
+    "chromadb",
+    "fastapi",
+    "google",
+    "httpx",
+    "langchain_text_splitters",
+    "numpy",
+    "pdfplumber",
+    "fitz",
+    "pydantic",
+    "pydantic_settings",
+    "pytest",
+    "sentence_transformers",
+    "starlette",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"backend/app/main.py" = ["E402"]
+"backend/app/evaluation/evaluate.py" = ["E402"]
+"backend/scripts/*.py" = ["E402"]

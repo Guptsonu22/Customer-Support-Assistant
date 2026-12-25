@@ -121,9 +121,10 @@ def _parse_logical_units(doc: LoadedDocument) -> List[_LogicalUnit]:
 
             # If buffer currently holds only a heading from the previous page and body starts on a new page,
             # point citation page_number to the page containing the actual body text.
-            if len(buffer) == 1 and _SECTION_HEADING_RE.match(buffer[0].strip()) and page.page_number > current_page:
-                current_page = page.page_number
-            elif not buffer:
+            if (
+                (len(buffer) == 1 and _SECTION_HEADING_RE.match(buffer[0].strip()) and page.page_number > current_page)
+                or not buffer
+            ):
                 current_page = page.page_number
             buffer.append(line)
             idx += 1
@@ -132,26 +133,53 @@ def _parse_logical_units(doc: LoadedDocument) -> List[_LogicalUnit]:
     return units
 
 
+def _extract_section_intro(unit_text: str, section_title: str, max_chars: int = 220) -> str:
+    """Extract concise non-heading intro line(s) preceding a structured table in the same section."""
+    lines = []
+    for raw in unit_text.splitlines():
+        stripped = raw.strip()
+        if not stripped or stripped == section_title or _SECTION_HEADING_RE.match(stripped):
+            continue
+        lines.append(stripped)
+        if sum(len(x) for x in lines) >= max_chars:
+            break
+    joined = " ".join(lines).strip()
+    if len(joined) > max_chars:
+        joined = joined[:max_chars].rsplit(" ", 1)[0].rstrip(",;:") + "..."
+    return joined
+
+
 def _split_structured_table(
     unit: _LogicalUnit,
     chunk_size: int,
+    doc_category: str = "",
+    intro_context: str = "",
 ) -> List[Tuple[str, int, str, str]]:
-    """Split oversized tables by rows while keeping the table banner on every piece."""
-    if len(unit.text) <= chunk_size + 150:
-        return [(unit.text, unit.page_number, unit.section_title, unit.content_type)]
-
+    """Split oversized tables by rows while preserving banner, product category, and section intro."""
     lines = unit.text.splitlines()
-    banner = lines[0]
+    raw_banner = lines[0]
     row_lines = lines[1:]
+
+    if doc_category and doc_category not in raw_banner:
+        banner = raw_banner.replace("[Structured Table |", f"[Structured Table | {doc_category} |", 1)
+    else:
+        banner = raw_banner
+
+    header_block = f"{banner}\nContext: {intro_context}" if intro_context else banner
+    full_text = header_block + ("\n" + "\n".join(row_lines) if row_lines else "")
+
+    if len(full_text) <= chunk_size + 180:
+        return [(full_text, unit.page_number, unit.section_title, unit.content_type)]
+
     pieces: List[Tuple[str, int, str, str]] = []
-    current_rows: List[str] = [banner]
-    current_len = len(banner)
+    current_rows: List[str] = [header_block]
+    current_len = len(header_block)
 
     for row in row_lines:
         if current_len + len(row) + 1 > chunk_size and len(current_rows) > 1:
             pieces.append(("\n".join(current_rows), unit.page_number, unit.section_title, unit.content_type))
-            current_rows = [banner, row]
-            current_len = len(banner) + len(row) + 1
+            current_rows = [header_block, row]
+            current_len = len(header_block) + len(row) + 1
         else:
             current_rows.append(row)
             current_len += len(row) + 1
@@ -184,9 +212,21 @@ def chunk_document(
 
     raw_chunks: List[Tuple[str, int, str, str]] = []
 
-    for unit in units:
+    for idx_u, unit in enumerate(units):
         if unit.content_type == "structured_table":
-            raw_chunks.extend(_split_structured_table(unit, chunk_size))
+            intro_ctx = ""
+            if idx_u > 0:
+                prev_unit = units[idx_u - 1]
+                if prev_unit.content_type == "policy_section" and prev_unit.section_title == unit.section_title:
+                    intro_ctx = _extract_section_intro(prev_unit.text, unit.section_title)
+            raw_chunks.extend(
+                _split_structured_table(
+                    unit,
+                    chunk_size,
+                    doc_category=doc_category,
+                    intro_context=intro_ctx,
+                )
+            )
         elif unit.content_type == "faq":
             # Keep FAQ Q&A atomic whenever within reasonable bound (<= chunk_size + 250)
             if len(unit.text) <= chunk_size + 250:

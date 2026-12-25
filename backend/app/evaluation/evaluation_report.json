@@ -1,36 +1,540 @@
 {
-  "generated_at_utc": "2026-12-25T07:39:37.802897+00:00",
+  "generated_at_utc": "2026-12-25T10:07:17.789271+00:00",
   "dataset_path": "test_questions.json",
   "operational_metrics": {
-    "indexed_chunks": 970,
+    "indexed_chunks": 1059,
     "indexed_documents": 6,
     "evaluation_question_count": 29,
-    "avg_retrieval_latency_ms": 92.99,
-    "p95_retrieval_latency_ms": 158.75,
-    "evaluation_runtime_seconds": 10.21
+    "avg_retrieval_latency_ms": 58.28,
+    "p95_retrieval_latency_ms": 69.28,
+    "evaluation_runtime_seconds": 174.19
   },
   "retrieval_evaluation": {
-    "top_k": 4,
+    "top_k": 6,
     "hybrid_search": true,
     "deduplication": true,
     "min_relevance_score": 0.52,
     "evaluation_question_count": 29,
     "answerable_count": 25,
     "unanswerable_count": 4,
-    "precision_at_k": 0.89,
+    "precision_at_k": 0.872,
     "recall_at_k": 1.0,
+    "hit_rate_at_k": 1.0,
     "mrr": 1.0,
-    "section_hit_rate": 0.96,
+    "ndcg_at_k": 0.9773,
+    "context_precision": 0.9813,
+    "context_recall": 0.9867,
+    "section_hit_rate": 1.0,
     "in_scope_gate_pass_rate": 1.0,
     "out_of_scope_gate_rejection_rate": 1.0,
     "abstention_gate_accuracy": 1.0,
-    "avg_retrieval_latency_ms": 92.99,
-    "p95_retrieval_latency_ms": 158.75
+    "avg_retrieval_latency_ms": 58.28,
+    "p95_retrieval_latency_ms": 69.28
   },
-  "answer_evaluation_status": "skipped_retrieval_only",
+  "answer_evaluation_status": "completed",
   "answer_evaluation": {
-    "status": "skipped_retrieval_only",
-    "reason": "Run with --with-llm and GEMINI_API_KEY configured to execute live Gemini answer evaluation."
+    "assessment_mode": "automated_similarity_and_rule_checks",
+    "llm_provider": "gemini",
+    "llm_model": "gemini-3.5-flash-lite",
+    "answer_correctness": 0.8705,
+    "groundedness": 1.0,
+    "citation_accuracy": 1.0,
+    "completeness": 0.9272,
+    "numeric_preservation_rate": 0.932,
+    "condition_preservation_rate": 0.92,
+    "abstention_accuracy": 1.0,
+    "hallucination_or_unsupported_rate": 0.0,
+    "avg_total_latency_ms": 1389.53,
+    "per_question": [
+      {
+        "id": "eval_01",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.827,
+        "semantic_answer_similarity": 0.954,
+        "completeness": 0.7,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 0.5,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_1.pdf"
+        ],
+        "answer": "The minimum deposit for a digital Fixed Deposit at FinBase is ₹1,000 per booking.",
+        "total_latency_ms": 1921.4
+      },
+      {
+        "id": "eval_02",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.9238,
+        "semantic_answer_similarity": 0.8476,
+        "completeness": 1.0,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 1.0,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_2.pdf"
+        ],
+        "answer": "Under RBI and NPCI Harmonization of TAT guidelines, failed UPI transactions where money is debited from your account must be automatically reversed and credited back within **T+2 business days** (where T is the transaction date). \n\nIf the auto-reversal takes longer than T+2 business days, FinBase compensates you ₹100 per calendar day of delay. This compensation is calculated from the expiry of the T+2 window until the exact credit date and is deposited directly into your account without requiring any manual claim submission.",
+        "total_latency_ms": 1161.01
+      },
+      {
+        "id": "eval_03",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.9707,
+        "semantic_answer_similarity": 0.9414,
+        "completeness": 1.0,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 1.0,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_3.pdf"
+        ],
+        "answer": "On the FinBase Neo Credit Card, you earn a flat 1.0% unlimited cashback on all eligible retail POS and online e-commerce transactions. \n\nPlease note the following exclusions: fuel purchases, wallet reload transactions, cash withdrawals, and government utility payments do not earn cashback.",
+        "total_latency_ms": 1356.67
+      },
+      {
+        "id": "eval_04",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.9861,
+        "semantic_answer_similarity": 0.9721,
+        "completeness": 1.0,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 1.0,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_4.pdf"
+        ],
+        "answer": "Yes, the FinBase Digital Savings Account operates on a 100% zero-balance structure. There is no Minimum Average Balance (MAB) requirement, and customers face zero penalty fees or account maintenance charges for maintaining a low or zero balance.",
+        "total_latency_ms": 669.11
+      },
+      {
+        "id": "eval_05",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.8515,
+        "semantic_answer_similarity": 0.703,
+        "completeness": 1.0,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 1.0,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_5.pdf"
+        ],
+        "answer": "Based on the FinBase Personal Loan Policy, the foreclosure charges and rules are as follows:\n\n* **Loans closed prior to completing 24 months** (such as an 18-month closure for retail borrowers under loan tier code PL-04): The applicable foreclosure charge is **3% of the outstanding principal balance** (plus 18% GST).\n* **Loans closed after completing 24 months** (such as after 26 months for retail borrowers under loan tier code PL-03): The applicable foreclosure charge is reduced to **1.5% of the outstanding principal** (plus 18% GST).\n* **Lock-in period / Restrictions:** Full foreclosure is strictly not permitted within the initial 6 months from loan disbursal under any circumstances.\n* **How to initiate:** Foreclosure requests can be initiated directly via the FinBase App under 'Loans -> Service Requests -> Foreclose Loan'.",
+        "total_latency_ms": 1877.75
+      },
+      {
+        "id": "eval_06",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.8817,
+        "semantic_answer_similarity": 0.7633,
+        "completeness": 1.0,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 1.0,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_6.pdf"
+        ],
+        "answer": "Under FinBase's KYC policy, the following 5 Officially Valid Documents (OVD) are accepted for identity and address verification:\n\n1. **Aadhaar Card** (Via UIDAI DigiLocker OTP or masked paper e-Aadhaar)\n2. **PAN Card** (Mandatory for credit cards, personal loans, and deposits exceeding ₹50,000)\n3. **Indian Passport** (Must be valid and unexpired)\n4. **Driving License** (Smart card or verifiable DigiLocker document)\n5. **Voter ID Card** (Issued by the Election Commission of India)",
+        "total_latency_ms": 937.02
+      },
+      {
+        "id": "eval_07",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.942,
+        "semantic_answer_similarity": 0.884,
+        "completeness": 1.0,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 1.0,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_1.pdf"
+        ],
+        "answer": "Based on the FinBase knowledge base, here are the details regarding TDS thresholds and the non-PAN TDS rate for fixed deposit interest:\n\n* **TDS Threshold:** TDS is deducted at 10% if the total annual interest income across all deposits exceeds ₹40,000 in a financial year (and ₹50,000 for senior citizens).\n* **Non-PAN Penalty Rate:** If a valid PAN is not linked to the customer account, TDS is statutorily deducted at 20%.",
+        "total_latency_ms": 3580.36
+      },
+      {
+        "id": "eval_08",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.8668,
+        "semantic_answer_similarity": 0.7335,
+        "completeness": 1.0,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 1.0,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_1.pdf"
+        ],
+        "answer": "Based on the FinBase knowledge base, the premature liquidation penalties for a Fixed Deposit are as follows:\n\n* **Within 7 days:** If a Fixed Deposit is closed prematurely within 7 days from the booking date, **zero interest** is payable under RBI regulations.\n* **After 7 days:** A penalty of **1.00%** is deducted from the contracted (or applicable) interest rate for the period the deposit actually remained open / actually ran.",
+        "total_latency_ms": 1945.49
+      },
+      {
+        "id": "eval_09",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.9415,
+        "semantic_answer_similarity": 0.8831,
+        "completeness": 1.0,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 1.0,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_1.pdf"
+        ],
+        "answer": "Based on the FinBase knowledge base:\n\n* **Minimum Mutual Fund SIP:** You can start a Mutual Fund Systematic Investment Plan (SIP) with as low as **₹100 per month** (with 0% distributor commission).\n* **Minimum 24K Digital Gold Purchase:** You can purchase 24K 99.9% pure digital gold starting from as low as **₹10**.",
+        "total_latency_ms": 875.14
+      },
+      {
+        "id": "eval_10",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.9549,
+        "semantic_answer_similarity": 0.9099,
+        "completeness": 1.0,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 1.0,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_1.pdf"
+        ],
+        "answer": "No, FinBase does not offer either of these services:\n\n* **Cryptocurrency Trading:** Under Section 22, FinBase explicitly does **NOT** provide cryptocurrency trading, Bitcoin/Ethereum wallets, or virtual digital asset exchange facilities.\n* **Agricultural Property Loans:** Under Section 22, FinBase does **NOT** offer loans against agricultural farmland or rural mortgage loans.",
+        "total_latency_ms": 921.25
+      },
+      {
+        "id": "eval_11",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.8111,
+        "semantic_answer_similarity": 0.8222,
+        "completeness": 0.8,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 0.6667,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_2.pdf"
+        ],
+        "answer": "During the first 24 hours after resetting your UPI PIN, a security cooling period is enforced which restricts outward UPI payments to a maximum cumulative limit of ₹5,000. The full daily limit automatically unlocks exactly 24 hours after the PIN registration.",
+        "total_latency_ms": 964.41
+      },
+      {
+        "id": "eval_12",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.9125,
+        "semantic_answer_similarity": 0.825,
+        "completeness": 1.0,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 1.0,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_2.pdf"
+        ],
+        "answer": "Based on the FinBase knowledge base:\n\n* **UPI Response Code U69:** Response code U69 indicates a temporary network timeout between the switch and the beneficiary bank (or an NPCI Timeout). If your account has been debited, an auto-reversal is initiated within T+2 days, with a dispute turnaround time of 48 business hours. \n* **IMPS Technical Reversal SLA:** The Regulatory SLA for IMPS Technical Reversal Failure is T + 1 Day, and the FinBase Standard SLA is T + 1 Business Day. If delayed, customer compensation is ₹100 per day beyond T+1.",
+        "total_latency_ms": 1202.56
+      },
+      {
+        "id": "eval_13",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.9109,
+        "semantic_answer_similarity": 0.8219,
+        "completeness": 1.0,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 1.0,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_3.pdf"
+        ],
+        "answer": "Here is a comparison of the annual fee, waiver threshold, and foreign currency markup for the FinBase Luxe and FinBase Metal credit cards based on the FinBase knowledge base:\n\n* **FinBase Luxe Credit Card:**\n  * **Annual Fee:** ₹999 + 18% GST (also referenced as ₹999 + GST in the master schedule).\n  * **Waiver Threshold:** The annual fee for subsequent years is 100% waived if the total annual card spend exceeds ₹1,20,000 in the preceding membership year (note: FAQ clause CC-RULE-062 alternatively states it is waived if total annual spends exceed ₹1,20,000 in the previous calendar year).\n  * **Foreign Currency Markup:** 1.50% on all international and foreign currency payments (also listed as 1.50% + GST).\n\n* **FinBase Metal Credit Card:**\n  * **Annual Fee:** ₹4,999 + 18% GST (also referenced as ₹4,999 + GST in the master schedule).\n  * **Waiver Threshold:** Waived upon crossing ₹5,00,000 in annual retail spending.\n  * **Foreign Currency Markup:** 1.00% on international transactions (also listed as 1.00% + GST).",
+        "total_latency_ms": 1272.55
+      },
+      {
+        "id": "eval_14",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.8524,
+        "semantic_answer_similarity": 0.7048,
+        "completeness": 1.0,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 1.0,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_3.pdf"
+        ],
+        "answer": "The Minimum Amount Due (MAD) for FinBase credit cards is calculated as 5% of the total outstanding balance, or ₹250 (whichever is higher/greater), plus all applicable taxes, EMI installments, and past overdue amounts from prior cycles. \n\nUnpaid statement balances attract finance charges (interest) at 3.49% per month (effective 41.88% per annum), calculated from the transaction date until full realization. Cash advances from ATMs also accrue interest from the timestamp of cash withdrawal at 3.49% per month without any grace period.",
+        "total_latency_ms": 992.46
+      },
+      {
+        "id": "eval_15",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.8107,
+        "semantic_answer_similarity": 0.6215,
+        "completeness": 1.0,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 1.0,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_4.pdf"
+        ],
+        "answer": "FinBase calculates interest on daily end-of-day balances, which is credited quarterly to the account on March 31, June 30, September 30, and December 31. The tiered savings account interest rate slabs are as follows:\n\n* **Up to ₹1,00,000:** 3.50% p.a. (Calculated on the daily ledger closing balance)\n* **Above ₹1,00,000 and up to ₹10,00,000:** 6.00% p.a. (Calculated on the incremental balance above ₹1 Lakh)\n* **Above ₹10,00,000:** 7.00% p.a. (Calculated on the incremental balance above ₹10 Lakhs)",
+        "total_latency_ms": 1029.77
+      },
+      {
+        "id": "eval_16",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.9592,
+        "semantic_answer_similarity": 0.9184,
+        "completeness": 1.0,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 1.0,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_3.pdf",
+          "sample_4.pdf"
+        ],
+        "answer": "Based on the FinBase Savings Account policy, the free ATM cash withdrawals and subsequent charges are as follows:\n\n* **FinBase Partner ATMs:** 5 free cash withdrawals per calendar month.\n* **Non-Partner ATMs:** 3 free withdrawals per month in metro cities, and 5 free withdrawals per month in non-metro locations.\n\n**Fee After Free Limit:**\nSubsequent ATM cash withdrawals beyond the free allowance incur a fee of ₹21 + 18% GST per transaction.",
+        "total_latency_ms": 1512.58
+      },
+      {
+        "id": "eval_17",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.6551,
+        "semantic_answer_similarity": 0.8303,
+        "completeness": 0.48,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 0.8,
+        "condition_preservation": 0.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_5.pdf"
+        ],
+        "answer": "Based on the FinBase knowledge base for Personal Loans, the eligibility rules for salaried applicants are as follows:\n\n* **Minimum Salary:** Salaried applicants must have a minimum net monthly in-hand salary of ₹25,000 credited directly to their bank account (applicable to retail borrowers under loan tier code PL-01). Any deviation requires approval from a Risk Level 1 Underwriting Manager.\n* **CIBIL Score:** A minimum bureau credit score (CIBIL or Experian) of 720 is required (applicable to retail borrowers under loan tier code PL-02). Any deviation requires approval from a Risk Level 3 Underwriting Manager.\n* **Age:** Applicants must be Indian citizens residing within Indian territorial boundaries at the time of application, with:\n  * A minimum age of 21 years completed at the date of loan application submission.\n  * A maximum age of 58 years at loan application (or 60 years at the scheduled loan maturity date, whichever is earlier).",
+        "total_latency_ms": 1238.13
+      },
+      {
+        "id": "eval_18",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.9312,
+        "semantic_answer_similarity": 0.8624,
+        "completeness": 1.0,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 1.0,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_5.pdf"
+        ],
+        "answer": "Based on the FinBase knowledge base, here are the details regarding personal loan processing fees and EMI bounce charges:\n\n**Personal Loan Processing Fee:**\n* **Standard Charge:** 1.5% of the sanctioned/gross loan amount (with a minimum of ₹1,000 and a maximum of ₹15,000). \n* **Tax Applicability:** 18% GST is applicable extra and is deducted upfront from the disbursed proceeds.\n* **Applicability:** Applies to retail borrowers under loan tier codes PL-01 and PL-02 (note: specific sections reference 1.5% + 18% GST with min ₹1,000 / max ₹15,000 across the fee schedule and FAQ directory).\n\n**EMI Bounce Charge:**\n* **Standard Charge:** ₹500 per bounce (along with a penal interest of 2% per month on the overdue EMI amount until paid).\n* **Tax Applicability:** 18% GST is extra for the bounce fee, while the penal overdue interest is exempt from tax. \n* **Applicability:** Incurred on payment failure for retail borrowers under loan tier code PL-02.",
+        "total_latency_ms": 1047.02
+      },
+      {
+        "id": "eval_19",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.8899,
+        "semantic_answer_similarity": 0.7799,
+        "completeness": 1.0,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 1.0,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_6.pdf"
+        ],
+        "answer": "Based on FinBase's Electronic Fraud & Zero Liability Policy, the customer liability is as follows:\n\n* **If reported within 3 calendar days:** Customers have Zero Liability (100% refund) for unauthorized electronic fraud in third-party breaches if they notify FinBase within 3 calendar days of receiving the transaction alert.\n* **If reported between 4 to 7 calendar days:** Customer liability is capped at ₹5,000 (or the transaction value, whichever is lower).",
+        "total_latency_ms": 1252.48
+      },
+      {
+        "id": "eval_20",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.907,
+        "semantic_answer_similarity": 0.814,
+        "completeness": 1.0,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 1.0,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_6.pdf"
+        ],
+        "answer": "Based on the FinBase knowledge base, here are the operating hours and required prerequisites for Video KYC:\n\n**Operating Hours:**\n* Video KYC agents are available **Monday through Saturday from 9:00 AM to 8:00 PM IST** (closed on national holidays).\n\n**Prerequisites for the Customer:**\n* **Original physical PAN card** in hand (laminated original card; screenshots, photocopies, or digital scans on screens are strictly rejected).\n* A **blank white sheet of paper** and a **black or blue pen** for live on-camera signature capture.\n* A high-speed internet connection and an active smartphone/laptop camera and microphone.\n* **Device geolocation (GPS)** must be enabled to verify your physical presence within India during the video session.",
+        "total_latency_ms": 1706.48
+      },
+      {
+        "id": "eval_21",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.969,
+        "semantic_answer_similarity": 0.9381,
+        "completeness": 1.0,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 1.0,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_6.pdf"
+        ],
+        "answer": "An account automatically transitions to dormant status after **24 continuous months** of no customer-initiated financial transactions (it becomes an inactive account after 12 continuous months).\n\nTo reactivate your dormant account:\n* Reactivation cannot be performed over phone support.\n* You must complete a 1-minute digital re-KYC self-declaration and video verification via the FinBase App.",
+        "total_latency_ms": 1106.69
+      },
+      {
+        "id": "eval_22",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.9498,
+        "semantic_answer_similarity": 0.8995,
+        "completeness": 1.0,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 1.0,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_6.pdf"
+        ],
+        "answer": "Based on FinBase's KYC & Security policy, the transaction limits for a Minimum KYC account are:\n* **Monthly credit transaction limit:** ₹10,000\n* **Annual cumulative limit:** ₹1,00,000\n*(Note: Minimum KYC is strictly valid for 12 months, within which Full Video KYC must be completed to prevent account restriction.)*\n\nTo unlock personal loans and credit cards, you must complete **Full KYC (Unrestricted)**, which is done via Video KYC (V-KYC) or in-person verification.",
+        "total_latency_ms": 1216.31
+      },
+      {
+        "id": "eval_23",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.4244,
+        "semantic_answer_similarity": 0.6488,
+        "completeness": 0.2,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 0.3333,
+        "condition_preservation": 0.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_1.pdf",
+          "sample_4.pdf"
+        ],
+        "answer": "Based on the supplied FinBase knowledge base, the regular customer interest rate for a Fixed Deposit with a tenure bucket of 1 year to less than 2 years is 7.50% p.a. \n\nHowever, the provided context does not contain the specific interest rates for the top FinBase Digital Savings Account interest slab (it only mentions that interest is compounded quarterly and calculated on daily end-of-day balances, but does not state the percentage rates for the slabs). \n\nTherefore, information regarding the direct comparison with the top Savings Account interest slab is unavailable in the supplied FinBase knowledge base. Please contact FinBase customer support for clarification.",
+        "total_latency_ms": 7739.15
+      },
+      {
+        "id": "eval_24a",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.855,
+        "semantic_answer_similarity": 0.71,
+        "completeness": 1.0,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 1.0,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_1.pdf"
+        ],
+        "answer": "For a 1-year Fixed Deposit (falling under the 1 year to less than 2 years tenure bucket), the interest rates are as follows:\n\n* **Regular Customer Rate:** 7.50% p.a.\n* **Senior Citizen Rate (60+ yrs):** 8.00% p.a. (Senior citizens receive an extra 0.50% p.a. over the regular rate of 7.50% p.a.).\n\nThe compounding frequency for this tenure is quarterly compounded.",
+        "total_latency_ms": 1317.29
+      },
+      {
+        "id": "eval_24b",
+        "expected_abstention": false,
+        "grounded": true,
+        "answer_correctness": 0.7783,
+        "semantic_answer_similarity": 0.5567,
+        "completeness": 1.0,
+        "groundedness": 1.0,
+        "unsupported_numbers": [],
+        "numeric_preservation": 1.0,
+        "condition_preservation": 1.0,
+        "citation_match": 1.0,
+        "cited_documents": [
+          "sample_1.pdf"
+        ],
+        "answer": "For senior citizens (aged 60 and above), FinBase offers an additional interest rate advantage of **0.50% p.a.** across all deposit tenures. \n\nSpecifically, for a 1-year Fixed Deposit (falling under the 1 year to less than 2 years tenure bucket), senior citizens receive an extra 0.50% p.a. over the regular rate of 7.50% p.a., earning an effective rate of **8.00% p.a.** (compounded quarterly).",
+        "total_latency_ms": 1317.51
+      },
+      {
+        "id": "eval_25",
+        "expected_abstention": true,
+        "abstained": true,
+        "sources_count": 0,
+        "correct": true,
+        "answer": "I couldn't find information about this service in the supplied FinBase knowledge base. Please contact FinBase customer support for clarification.",
+        "total_latency_ms": 30.07
+      },
+      {
+        "id": "eval_26",
+        "expected_abstention": true,
+        "abstained": true,
+        "sources_count": 0,
+        "correct": true,
+        "answer": "I couldn't find information about this service in the supplied FinBase knowledge base. Please contact FinBase customer support for clarification.",
+        "total_latency_ms": 40.27
+      },
+      {
+        "id": "eval_27",
+        "expected_abstention": true,
+        "abstained": true,
+        "sources_count": 0,
+        "correct": true,
+        "answer": "I couldn't find information about this service in the supplied FinBase knowledge base. Please contact FinBase customer support for clarification.",
+        "total_latency_ms": 33.65
+      },
+      {
+        "id": "eval_28",
+        "expected_abstention": true,
+        "abstained": true,
+        "sources_count": 0,
+        "correct": true,
+        "answer": "I couldn't find information about this service in the supplied FinBase knowledge base. Please contact FinBase customer support for clarification.",
+        "total_latency_ms": 31.88
+      }
+    ]
   },
   "configuration_comparison": [
     {
@@ -39,47 +543,63 @@
       "hybrid_search": false,
       "deduplication": false,
       "precision_at_k": 0.97,
-      "recall_at_k": 1.0,
+      "recall_at_k": 0.98,
+      "hit_rate_at_k": 1.0,
       "mrr": 1.0,
+      "ndcg_at_k": 0.9888,
+      "context_precision": 1.0,
+      "context_recall": 0.8733,
       "section_hit_rate": 0.96,
       "abstention_gate_accuracy": 0.931,
-      "avg_retrieval_latency_ms": 65.23
+      "avg_retrieval_latency_ms": 24.03
     },
     {
       "config_name": "dense_dedup_top4",
       "top_k": 4,
       "hybrid_search": false,
       "deduplication": true,
-      "precision_at_k": 0.88,
-      "recall_at_k": 1.0,
+      "precision_at_k": 0.9,
+      "recall_at_k": 0.98,
+      "hit_rate_at_k": 1.0,
       "mrr": 1.0,
-      "section_hit_rate": 0.96,
+      "ndcg_at_k": 0.9894,
+      "context_precision": 0.9933,
+      "context_recall": 0.9233,
+      "section_hit_rate": 1.0,
       "abstention_gate_accuracy": 0.9655,
-      "avg_retrieval_latency_ms": 56.32
+      "avg_retrieval_latency_ms": 21.74
     },
     {
       "config_name": "hybrid_dedup_top4_default",
       "top_k": 4,
       "hybrid_search": true,
       "deduplication": true,
-      "precision_at_k": 0.89,
+      "precision_at_k": 0.91,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "mrr": 1.0,
-      "section_hit_rate": 0.96,
+      "ndcg_at_k": 0.9817,
+      "context_precision": 0.9967,
+      "context_recall": 0.9733,
+      "section_hit_rate": 1.0,
       "abstention_gate_accuracy": 1.0,
-      "avg_retrieval_latency_ms": 62.71
+      "avg_retrieval_latency_ms": 47.5
     },
     {
       "config_name": "hybrid_dedup_top6",
       "top_k": 6,
       "hybrid_search": true,
       "deduplication": true,
-      "precision_at_k": 0.856,
+      "precision_at_k": 0.872,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "mrr": 1.0,
-      "section_hit_rate": 0.96,
+      "ndcg_at_k": 0.9773,
+      "context_precision": 0.9813,
+      "context_recall": 0.9867,
+      "section_hit_rate": 1.0,
       "abstention_gate_accuracy": 1.0,
-      "avg_retrieval_latency_ms": 72.89
+      "avg_retrieval_latency_ms": 46.68
     }
   ],
   "per_question_retrieval": [
@@ -91,41 +611,59 @@
       "expected_abstention": false,
       "sufficient_context_predicted": true,
       "top_semantic_score": 0.6689,
-      "top_relevance_score": 0.7268,
-      "retrieval_latency_ms": 58.26,
+      "top_relevance_score": 0.7627,
+      "retrieval_latency_ms": 476.16,
       "retrieved_sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.7627,
+          "semantic_score": 0.6525
+        },
         {
           "document": "sample_1.pdf",
           "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
           "page": 23,
-          "relevance_score": 0.7268,
+          "relevance_score": 0.7635,
           "semantic_score": 0.6689
         },
         {
           "document": "sample_1.pdf",
           "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
           "page": 1,
-          "relevance_score": 0.714,
-          "semantic_score": 0.6525
+          "relevance_score": 0.7301,
+          "semantic_score": 0.6471
         },
         {
           "document": "sample_1.pdf",
-          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
-          "page": 15,
-          "relevance_score": 0.665,
-          "semantic_score": 0.5192
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.687,
+          "semantic_score": 0.6179
         },
         {
           "document": "sample_1.pdf",
-          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
-          "page": 22,
-          "relevance_score": 0.6633,
-          "semantic_score": 0.5171
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.6856,
+          "semantic_score": 0.616
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 2: Premature Liquidation and Penalties",
+          "page": 2,
+          "relevance_score": 0.6774,
+          "semantic_score": 0.5842
         }
       ],
       "precision_at_k": 1.0,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -137,41 +675,59 @@
       "expected_abstention": false,
       "sufficient_context_predicted": true,
       "top_semantic_score": 0.5958,
-      "top_relevance_score": 0.667,
-      "retrieval_latency_ms": 82.4,
+      "top_relevance_score": 0.7049,
+      "retrieval_latency_ms": 32.39,
       "retrieved_sources": [
         {
           "document": "sample_2.pdf",
           "section": "Section 2: Failed Transactions and Auto-Reversal Turnaround Time (TAT)",
           "page": 2,
-          "relevance_score": 0.667,
-          "semantic_score": 0.5721
+          "relevance_score": 0.7049,
+          "semantic_score": 0.5958
         },
         {
           "document": "sample_2.pdf",
           "section": "Section 2: Failed Transactions and Auto-Reversal Turnaround Time (TAT)",
           "page": 2,
-          "relevance_score": 0.6062,
-          "semantic_score": 0.5958
+          "relevance_score": 0.7038,
+          "semantic_score": 0.5721
         },
         {
           "document": "sample_2.pdf",
           "section": "Section 23: Payments & UPI FAQ Directory (Items 1 - 100)",
           "page": 22,
-          "relevance_score": 0.5177,
+          "relevance_score": 0.5801,
           "semantic_score": 0.4824
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 21: Master Auto-Reversal SLA and Compensation Matrix",
+          "page": 8,
+          "relevance_score": 0.5022,
+          "semantic_score": 0.3974
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 23: Payments & UPI FAQ Directory (Items 1 - 100)",
+          "page": 19,
+          "relevance_score": 0.4787,
+          "semantic_score": 0.4833
         },
         {
           "document": "sample_2.pdf",
           "section": "Section 23: Payments & UPI FAQ Directory (Items 1 - 100)",
           "page": 11,
-          "relevance_score": 0.4772,
+          "relevance_score": 0.474,
           "semantic_score": 0.4809
         }
       ],
       "precision_at_k": 1.0,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -183,41 +739,59 @@
       "expected_abstention": false,
       "sufficient_context_predicted": true,
       "top_semantic_score": 0.6545,
-      "top_relevance_score": 0.7705,
-      "retrieval_latency_ms": 50.18,
+      "top_relevance_score": 0.8012,
+      "retrieval_latency_ms": 29.67,
       "retrieved_sources": [
         {
           "document": "sample_3.pdf",
           "section": "1.1 FinBase Neo Credit Card (Lifetime Free)",
           "page": 1,
-          "relevance_score": 0.7705,
+          "relevance_score": 0.8012,
           "semantic_score": 0.6545
         },
         {
           "document": "sample_3.pdf",
           "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
           "page": 23,
-          "relevance_score": 0.656,
+          "relevance_score": 0.5525,
           "semantic_score": 0.5782
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 21: Master Schedule of Credit Card Fees and Penalties",
+          "page": 9,
+          "relevance_score": 0.5118,
+          "semantic_score": 0.5099
         },
         {
           "document": "sample_3.pdf",
           "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
           "page": 12,
-          "relevance_score": 0.6446,
+          "relevance_score": 0.5067,
           "semantic_score": 0.5636
         },
         {
           "document": "sample_3.pdf",
-          "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
-          "page": 20,
-          "relevance_score": 0.5988,
-          "semantic_score": 0.5048
+          "section": "Section 21: Master Schedule of Credit Card Fees and Penalties",
+          "page": 9,
+          "relevance_score": 0.5015,
+          "semantic_score": 0.5192
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 21: Master Schedule of Credit Card Fees and Penalties",
+          "page": 9,
+          "relevance_score": 0.4874,
+          "semantic_score": 0.5022
         }
       ],
       "precision_at_k": 1.0,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -229,41 +803,59 @@
       "expected_abstention": false,
       "sufficient_context_predicted": true,
       "top_semantic_score": 0.7586,
-      "top_relevance_score": 0.8039,
-      "retrieval_latency_ms": 38.96,
+      "top_relevance_score": 0.7643,
+      "retrieval_latency_ms": 30.69,
       "retrieved_sources": [
         {
           "document": "sample_4.pdf",
           "section": "Section 1: Account Features and Minimum Balance Terms",
           "page": 1,
-          "relevance_score": 0.8039,
+          "relevance_score": 0.7643,
           "semantic_score": 0.7586
         },
         {
           "document": "sample_4.pdf",
           "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
-          "page": 20,
-          "relevance_score": 0.7274,
-          "semantic_score": 0.6606
+          "page": 9,
+          "relevance_score": 0.7086,
+          "semantic_score": 0.6605
         },
         {
           "document": "sample_1.pdf",
           "section": "Section 4: FinBase Wealth — Mutual Funds & SIP",
           "page": 2,
-          "relevance_score": 0.5964,
+          "relevance_score": 0.5024,
           "semantic_score": 0.5294
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
+          "page": 10,
+          "relevance_score": 0.4747,
+          "semantic_score": 0.5343
         },
         {
           "document": "sample_1.pdf",
           "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
           "page": 1,
-          "relevance_score": 0.4747,
+          "relevance_score": 0.4382,
           "semantic_score": 0.6086
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "1.1 FinBase Neo Credit Card (Lifetime Free)",
+          "page": 1,
+          "relevance_score": 0.4172,
+          "semantic_score": 0.5794
         }
       ],
       "precision_at_k": 0.5,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 0.9675,
+      "context_precision": 0.9167,
+      "context_recall": 0.8333,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -275,41 +867,59 @@
       "expected_abstention": false,
       "sufficient_context_predicted": true,
       "top_semantic_score": 0.6708,
-      "top_relevance_score": 0.7282,
-      "retrieval_latency_ms": 39.15,
+      "top_relevance_score": 0.7894,
+      "retrieval_latency_ms": 31.77,
       "retrieved_sources": [
-        {
-          "document": "sample_5.pdf",
-          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
-          "page": 16,
-          "relevance_score": 0.7282,
-          "semantic_score": 0.6708
-        },
         {
           "document": "sample_5.pdf",
           "section": "Section 6.2: Foreclosure Charges & Rules",
           "page": 3,
-          "relevance_score": 0.7247,
+          "relevance_score": 0.7894,
           "semantic_score": 0.6663
         },
         {
           "document": "sample_5.pdf",
           "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
           "page": 18,
-          "relevance_score": 0.7238,
+          "relevance_score": 0.7267,
           "semantic_score": 0.6651
         },
         {
           "document": "sample_5.pdf",
           "section": "Section 21: Master Schedule of Personal Loan Fees and Charges",
           "page": 9,
-          "relevance_score": 0.6792,
-          "semantic_score": 0.5374
+          "relevance_score": 0.7029,
+          "semantic_score": 0.5992
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 16,
+          "relevance_score": 0.7025,
+          "semantic_score": 0.6708
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 21: Master Schedule of Personal Loan Fees and Charges",
+          "page": 9,
+          "relevance_score": 0.6432,
+          "semantic_score": 0.5356
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 15,
+          "relevance_score": 0.6227,
+          "semantic_score": 0.5512
         }
       ],
       "precision_at_k": 1.0,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -321,41 +931,52 @@
       "expected_abstention": false,
       "sufficient_context_predicted": true,
       "top_semantic_score": 0.6193,
-      "top_relevance_score": 0.7379,
-      "retrieval_latency_ms": 35.29,
+      "top_relevance_score": 0.7185,
+      "retrieval_latency_ms": 27.18,
       "retrieved_sources": [
         {
           "document": "sample_6.pdf",
           "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
-          "page": 15,
-          "relevance_score": 0.7379,
-          "semantic_score": 0.6127
+          "page": 9,
+          "relevance_score": 0.7185,
+          "semantic_score": 0.612
         },
         {
           "document": "sample_6.pdf",
           "section": "Section 2: Officially Valid Documents (OVD) Accepted",
           "page": 2,
-          "relevance_score": 0.7018,
+          "relevance_score": 0.7031,
           "semantic_score": 0.5665
         },
         {
           "document": "sample_6.pdf",
           "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
           "page": 13,
-          "relevance_score": 0.6698,
+          "relevance_score": 0.5834,
           "semantic_score": 0.6193
         },
         {
           "document": "sample_6.pdf",
           "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
           "page": 8,
-          "relevance_score": 0.5246,
+          "relevance_score": 0.4777,
           "semantic_score": 0.5786
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 19,
+          "relevance_score": 0.4559,
+          "semantic_score": 0.5423
         }
       ],
       "precision_at_k": 1.0,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -367,41 +988,59 @@
       "expected_abstention": false,
       "sufficient_context_predicted": true,
       "top_semantic_score": 0.6638,
-      "top_relevance_score": 0.6509,
-      "retrieval_latency_ms": 49.96,
+      "top_relevance_score": 0.6093,
+      "retrieval_latency_ms": 37.14,
       "retrieved_sources": [
         {
           "document": "sample_1.pdf",
           "section": "Section 3: Tax Deducted at Source (TDS) & Form 15G / 15H",
           "page": 2,
-          "relevance_score": 0.6509,
+          "relevance_score": 0.6093,
           "semantic_score": 0.6638
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.5234,
+          "semantic_score": 0.5888
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.5187,
+          "semantic_score": 0.5822
         },
         {
           "document": "sample_1.pdf",
           "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
           "page": 23,
-          "relevance_score": 0.6462,
+          "relevance_score": 0.5195,
           "semantic_score": 0.5916
         },
         {
           "document": "sample_1.pdf",
-          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
-          "page": 13,
-          "relevance_score": 0.5398,
-          "semantic_score": 0.5436
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.5065,
+          "semantic_score": 0.5618
         },
         {
-          "document": "sample_4.pdf",
-          "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
-          "page": 16,
-          "relevance_score": 0.5268,
-          "semantic_score": 0.564
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.472,
+          "semantic_score": 0.505
         }
       ],
-      "precision_at_k": 0.75,
+      "precision_at_k": 1.0,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 0.9594,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -412,42 +1051,60 @@
       "rewritten_query": null,
       "expected_abstention": false,
       "sufficient_context_predicted": true,
-      "top_semantic_score": 0.6246,
-      "top_relevance_score": 0.6812,
-      "retrieval_latency_ms": 65.82,
+      "top_semantic_score": 0.6585,
+      "top_relevance_score": 0.7145,
+      "retrieval_latency_ms": 43.2,
       "retrieved_sources": [
         {
           "document": "sample_1.pdf",
           "section": "Section 2: Premature Liquidation and Penalties",
           "page": 2,
-          "relevance_score": 0.6812,
-          "semantic_score": 0.6246
+          "relevance_score": 0.7145,
+          "semantic_score": 0.6585
         },
         {
           "document": "sample_1.pdf",
           "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
           "page": 20,
-          "relevance_score": 0.6019,
-          "semantic_score": 0.6024
-        },
-        {
-          "document": "sample_2.pdf",
-          "section": "Section 2: Failed Transactions and Auto-Reversal Turnaround Time (TAT)",
-          "page": 2,
-          "relevance_score": 0.4077,
-          "semantic_score": 0.4663
+          "relevance_score": 0.5308,
+          "semantic_score": 0.585
         },
         {
           "document": "sample_6.pdf",
           "section": "Section 5: Electronic Fraud & Zero Liability Policy",
           "page": 2,
-          "relevance_score": 0.3704,
-          "semantic_score": 0.3903
+          "relevance_score": 0.3872,
+          "semantic_score": 0.4152
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 2: Failed Transactions and Auto-Reversal Turnaround Time (TAT)",
+          "page": 2,
+          "relevance_score": 0.3486,
+          "semantic_score": 0.4502
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 3: Merchant Disputes, Chargebacks, and Provisional Credit",
+          "page": 2,
+          "relevance_score": 0.3298,
+          "semantic_score": 0.4159
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 19,
+          "relevance_score": 0.3288,
+          "semantic_score": 0.3929
         }
       ],
       "precision_at_k": 0.5,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 0.9325,
+      "context_precision": 0.8333,
+      "context_recall": 1.0,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -459,41 +1116,59 @@
       "expected_abstention": false,
       "sufficient_context_predicted": true,
       "top_semantic_score": 0.6888,
-      "top_relevance_score": 0.6451,
-      "retrieval_latency_ms": 78.13,
+      "top_relevance_score": 0.6285,
+      "retrieval_latency_ms": 40.09,
       "retrieved_sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 5: FinBase Wealth — 24K Digital Gold and Silver",
+          "page": 2,
+          "relevance_score": 0.6285,
+          "semantic_score": 0.58
+        },
         {
           "document": "sample_1.pdf",
           "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
           "page": 19,
-          "relevance_score": 0.6451,
+          "relevance_score": 0.6075,
           "semantic_score": 0.6625
         },
         {
           "document": "sample_1.pdf",
           "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
           "page": 14,
-          "relevance_score": 0.629,
+          "relevance_score": 0.6073,
           "semantic_score": 0.6888
         },
         {
           "document": "sample_1.pdf",
           "section": "Section 4: FinBase Wealth — Mutual Funds & SIP",
           "page": 2,
-          "relevance_score": 0.5836,
+          "relevance_score": 0.5822,
           "semantic_score": 0.6307
         },
         {
           "document": "sample_1.pdf",
-          "section": "Section 5: FinBase Wealth — 24K Digital Gold and Silver",
-          "page": 2,
-          "relevance_score": 0.5807,
-          "semantic_score": 0.58
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.3971,
+          "semantic_score": 0.5082
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.3883,
+          "semantic_score": 0.5021
         }
       ],
       "precision_at_k": 1.0,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -505,41 +1180,59 @@
       "expected_abstention": false,
       "sufficient_context_predicted": true,
       "top_semantic_score": 0.6889,
-      "top_relevance_score": 0.7974,
-      "retrieval_latency_ms": 58.58,
+      "top_relevance_score": 0.8051,
+      "retrieval_latency_ms": 38.42,
       "retrieved_sources": [
         {
           "document": "sample_1.pdf",
           "section": "Section 22: Explicit Product Exclusions & Unsupported Services Policy",
           "page": 8,
-          "relevance_score": 0.7974,
+          "relevance_score": 0.8051,
           "semantic_score": 0.6889
         },
         {
           "document": "sample_1.pdf",
           "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
           "page": 12,
-          "relevance_score": 0.6274,
+          "relevance_score": 0.626,
           "semantic_score": 0.6633
         },
         {
           "document": "sample_1.pdf",
           "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
           "page": 19,
-          "relevance_score": 0.5702,
+          "relevance_score": 0.5465,
           "semantic_score": 0.59
         },
         {
           "document": "sample_5.pdf",
           "section": "Section 3: Loan Quantums, Slabs, and Tenure Options",
           "page": 2,
-          "relevance_score": 0.3951,
+          "relevance_score": 0.3857,
           "semantic_score": 0.4595
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 21,
+          "relevance_score": 0.3648,
+          "semantic_score": 0.4445
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 1: Executive Summary & Objective",
+          "page": 1,
+          "relevance_score": 0.336,
+          "semantic_score": 0.4444
         }
       ],
-      "precision_at_k": 0.75,
+      "precision_at_k": 0.6667,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 0.9829,
+      "context_precision": 0.95,
+      "context_recall": 1.0,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -551,41 +1244,45 @@
       "expected_abstention": false,
       "sufficient_context_predicted": true,
       "top_semantic_score": 0.7732,
-      "top_relevance_score": 0.8631,
-      "retrieval_latency_ms": 60.66,
+      "top_relevance_score": 0.8401,
+      "retrieval_latency_ms": 44.33,
       "retrieved_sources": [
         {
           "document": "sample_2.pdf",
           "section": "Section 23: Payments & UPI FAQ Directory (Items 1 - 100)",
           "page": 22,
-          "relevance_score": 0.8631,
+          "relevance_score": 0.8401,
           "semantic_score": 0.7732
         },
         {
           "document": "sample_2.pdf",
           "section": "Section 1: UPI Limits and 24-Hour Security Cooling Period",
           "page": 1,
-          "relevance_score": 0.7281,
+          "relevance_score": 0.6944,
           "semantic_score": 0.6533
         },
         {
           "document": "sample_2.pdf",
           "section": "Section 23: Payments & UPI FAQ Directory (Items 1 - 100)",
           "page": 12,
-          "relevance_score": 0.6005,
+          "relevance_score": 0.5299,
           "semantic_score": 0.6208
         },
         {
           "document": "sample_2.pdf",
           "section": "Section 23: Payments & UPI FAQ Directory (Items 1 - 100)",
           "page": 22,
-          "relevance_score": 0.5705,
+          "relevance_score": 0.5183,
           "semantic_score": 0.625
         }
       ],
       "precision_at_k": 1.0,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -597,41 +1294,59 @@
       "expected_abstention": false,
       "sufficient_context_predicted": true,
       "top_semantic_score": 0.5689,
-      "top_relevance_score": 0.5721,
-      "retrieval_latency_ms": 54.41,
+      "top_relevance_score": 0.5409,
+      "retrieval_latency_ms": 41.63,
       "retrieved_sources": [
         {
           "document": "sample_2.pdf",
           "section": "Section 23: Payments & UPI FAQ Directory (Items 1 - 100)",
           "page": 23,
-          "relevance_score": 0.5721,
+          "relevance_score": 0.5409,
           "semantic_score": 0.5689
         },
         {
           "document": "sample_2.pdf",
           "section": "Section 21: Master Auto-Reversal SLA and Compensation Matrix",
           "page": 8,
-          "relevance_score": 0.495,
-          "semantic_score": 0.5171
-        },
-        {
-          "document": "sample_2.pdf",
-          "section": "Section 13: Payment Gateway Mechanics & Settlement Standards 13",
-          "page": 6,
-          "relevance_score": 0.4445,
-          "semantic_score": 0.4348
+          "relevance_score": 0.5237,
+          "semantic_score": 0.5178
         },
         {
           "document": "sample_2.pdf",
           "section": "Section 21: Master Auto-Reversal SLA and Compensation Matrix",
           "page": 8,
-          "relevance_score": 0.4347,
+          "relevance_score": 0.4439,
           "semantic_score": 0.4985
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 6: Payment Gateway Mechanics & Settlement Standards 6",
+          "page": 3,
+          "relevance_score": 0.4256,
+          "semantic_score": 0.4861
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 5: Payment Gateway Mechanics & Settlement Standards 5",
+          "page": 3,
+          "relevance_score": 0.4211,
+          "semantic_score": 0.5151
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 9: Payment Gateway Mechanics & Settlement Standards 9",
+          "page": 4,
+          "relevance_score": 0.4172,
+          "semantic_score": 0.4744
         }
       ],
       "precision_at_k": 1.0,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 0.8333,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -643,35 +1358,60 @@
       "expected_abstention": false,
       "sufficient_context_predicted": true,
       "top_semantic_score": 0.782,
-      "top_relevance_score": 0.7966,
-      "retrieval_latency_ms": 158.89,
+      "top_relevance_score": 0.7679,
+      "retrieval_latency_ms": 50.95,
       "retrieved_sources": [
         {
           "document": "sample_3.pdf",
           "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
           "page": 9,
-          "relevance_score": 0.7966,
+          "relevance_score": 0.7679,
           "semantic_score": 0.782
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 21: Master Schedule of Credit Card Fees and Penalties",
+          "page": 9,
+          "relevance_score": 0.7609,
+          "semantic_score": 0.7425
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "1.2 FinBase Luxe Credit Card (Lifestyle & Travel)",
+          "page": 2,
+          "relevance_score": 0.7563,
+          "semantic_score": 0.7095
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "1.3 FinBase Metal Credit Card (Ultra-Premium)",
+          "page": 2,
+          "relevance_score": 0.7241,
+          "semantic_score": 0.6936
         },
         {
           "document": "sample_3.pdf",
           "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
           "page": 22,
-          "relevance_score": 0.774,
+          "relevance_score": 0.6939,
           "semantic_score": 0.753
         },
         {
           "document": "sample_3.pdf",
           "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
           "page": 20,
-          "relevance_score": 0.6735,
+          "relevance_score": 0.6179,
           "semantic_score": 0.7224
         }
       ],
       "precision_at_k": 1.0,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
-      "section_hit": 0.0,
+      "ndcg_at_k": 0.8953,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "section_hit": 1.0,
       "abstention_gate_correct": true
     },
     {
@@ -682,41 +1422,59 @@
       "expected_abstention": false,
       "sufficient_context_predicted": true,
       "top_semantic_score": 0.6885,
-      "top_relevance_score": 0.7151,
-      "retrieval_latency_ms": 126.9,
+      "top_relevance_score": 0.7257,
+      "retrieval_latency_ms": 41.35,
       "retrieved_sources": [
         {
           "document": "sample_3.pdf",
           "section": "3.2 Minimum Amount Due (MAD) Calculation",
           "page": 2,
-          "relevance_score": 0.7151,
+          "relevance_score": 0.7257,
           "semantic_score": 0.6399
         },
         {
           "document": "sample_3.pdf",
           "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
-          "page": 17,
-          "relevance_score": 0.669,
-          "semantic_score": 0.6885
+          "page": 20,
+          "relevance_score": 0.6022,
+          "semantic_score": 0.6879
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "3.3 Finance Charges and Annual Percentage Rate (APR)",
+          "page": 2,
+          "relevance_score": 0.5859,
+          "semantic_score": 0.521
         },
         {
           "document": "sample_3.pdf",
           "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
-          "page": 20,
-          "relevance_score": 0.6466,
-          "semantic_score": 0.6879
+          "page": 17,
+          "relevance_score": 0.5819,
+          "semantic_score": 0.6885
         },
         {
           "document": "sample_3.pdf",
           "section": "Section 3: Billing Cycle, Grace Period, and Minimum Amount Due (MAD) — 3.1 Interest-Free Grace Period",
           "page": 2,
-          "relevance_score": 0.5428,
+          "relevance_score": 0.5119,
           "semantic_score": 0.5549
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 21: Master Schedule of Credit Card Fees and Penalties",
+          "page": 9,
+          "relevance_score": 0.4103,
+          "semantic_score": 0.5306
         }
       ],
       "precision_at_k": 1.0,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 0.871,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -727,42 +1485,60 @@
       "rewritten_query": null,
       "expected_abstention": false,
       "sufficient_context_predicted": true,
-      "top_semantic_score": 0.7474,
-      "top_relevance_score": 0.786,
-      "retrieval_latency_ms": 142.96,
+      "top_semantic_score": 0.7409,
+      "top_relevance_score": 0.7991,
+      "retrieval_latency_ms": 49.37,
       "retrieved_sources": [
         {
           "document": "sample_4.pdf",
           "section": "Section 2: Tiered Savings Account Interest Rate Slabs",
           "page": 2,
-          "relevance_score": 0.786,
-          "semantic_score": 0.7474
+          "relevance_score": 0.7991,
+          "semantic_score": 0.723
         },
         {
           "document": "sample_4.pdf",
           "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
           "page": 16,
-          "relevance_score": 0.7575,
-          "semantic_score": 0.735
+          "relevance_score": 0.6686,
+          "semantic_score": 0.7409
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 2: Tiered Savings Account Interest Rate Slabs",
+          "page": 1,
+          "relevance_score": 0.6254,
+          "semantic_score": 0.5741
         },
         {
           "document": "sample_4.pdf",
           "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
           "page": 24,
-          "relevance_score": 0.6098,
-          "semantic_score": 0.6845
+          "relevance_score": 0.586,
+          "semantic_score": 0.698
         },
         {
           "document": "sample_4.pdf",
           "section": "Section 2: Tiered Savings Account Interest Rate Slabs",
           "page": 2,
-          "relevance_score": 0.5667,
-          "semantic_score": 0.6292
+          "relevance_score": 0.5666,
+          "semantic_score": 0.6302
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 10: Savings Account Telemetry & Operational Standards 10",
+          "page": 4,
+          "relevance_score": 0.526,
+          "semantic_score": 0.5793
         }
       ],
       "precision_at_k": 1.0,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -774,41 +1550,59 @@
       "expected_abstention": false,
       "sufficient_context_predicted": true,
       "top_semantic_score": 0.6332,
-      "top_relevance_score": 0.6339,
-      "retrieval_latency_ms": 113.3,
+      "top_relevance_score": 0.6746,
+      "retrieval_latency_ms": 45.87,
       "retrieved_sources": [
         {
           "document": "sample_4.pdf",
           "section": "Section 3: Electronic Fund Transfer Limits & Charges",
           "page": 2,
-          "relevance_score": 0.6339,
+          "relevance_score": 0.6746,
           "semantic_score": 0.6332
         },
         {
           "document": "sample_4.pdf",
           "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
           "page": 18,
-          "relevance_score": 0.5909,
+          "relevance_score": 0.5782,
           "semantic_score": 0.6037
         },
         {
           "document": "sample_3.pdf",
           "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
           "page": 18,
-          "relevance_score": 0.566,
+          "relevance_score": 0.5141,
           "semantic_score": 0.6231
         },
         {
           "document": "sample_3.pdf",
           "section": "3.3 Finance Charges and Annual Percentage Rate (APR)",
           "page": 2,
-          "relevance_score": 0.5201,
+          "relevance_score": 0.4754,
           "semantic_score": 0.5899
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 11: Credit Card Processing Rules & Security Standards 11",
+          "page": 6,
+          "relevance_score": 0.441,
+          "semantic_score": 0.4963
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 21: Master Schedule of Savings Account Charges",
+          "page": 8,
+          "relevance_score": 0.4278,
+          "semantic_score": 0.4661
         }
       ],
       "precision_at_k": 0.5,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 0.9325,
+      "context_precision": 0.8333,
+      "context_recall": 1.0,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -820,41 +1614,45 @@
       "expected_abstention": false,
       "sufficient_context_predicted": true,
       "top_semantic_score": 0.7062,
-      "top_relevance_score": 0.6829,
-      "retrieval_latency_ms": 79.69,
+      "top_relevance_score": 0.6589,
+      "retrieval_latency_ms": 57.13,
       "retrieved_sources": [
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 2: Borrower Eligibility Criteria — 2.1 Age and Nationality",
+          "page": 1,
+          "relevance_score": 0.6589,
+          "semantic_score": 0.6264
+        },
         {
           "document": "sample_5.pdf",
           "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
           "page": 15,
-          "relevance_score": 0.6829,
+          "relevance_score": 0.6094,
           "semantic_score": 0.7062
         },
         {
           "document": "sample_5.pdf",
           "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
           "page": 12,
-          "relevance_score": 0.6546,
+          "relevance_score": 0.5828,
           "semantic_score": 0.67
-        },
-        {
-          "document": "sample_5.pdf",
-          "section": "Section 2: Borrower Eligibility Criteria — 2.1 Age and Nationality",
-          "page": 1,
-          "relevance_score": 0.5986,
-          "semantic_score": 0.6264
         },
         {
           "document": "sample_5.pdf",
           "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
           "page": 12,
-          "relevance_score": 0.5332,
+          "relevance_score": 0.4651,
           "semantic_score": 0.5989
         }
       ],
       "precision_at_k": 1.0,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -866,41 +1664,59 @@
       "expected_abstention": false,
       "sufficient_context_predicted": true,
       "top_semantic_score": 0.6571,
-      "top_relevance_score": 0.7097,
-      "retrieval_latency_ms": 60.06,
+      "top_relevance_score": 0.7141,
+      "retrieval_latency_ms": 48.94,
       "retrieved_sources": [
         {
           "document": "sample_5.pdf",
           "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
           "page": 20,
-          "relevance_score": 0.7097,
+          "relevance_score": 0.7141,
           "semantic_score": 0.6571
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 21: Master Schedule of Personal Loan Fees and Charges",
+          "page": 9,
+          "relevance_score": 0.6823,
+          "semantic_score": 0.5543
         },
         {
           "document": "sample_5.pdf",
           "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
           "page": 19,
-          "relevance_score": 0.6951,
+          "relevance_score": 0.666,
           "semantic_score": 0.6384
         },
         {
           "document": "sample_5.pdf",
           "section": "Section 21: Master Schedule of Personal Loan Fees and Charges",
           "page": 9,
-          "relevance_score": 0.6543,
-          "semantic_score": 0.5459
+          "relevance_score": 0.6027,
+          "semantic_score": 0.5118
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "4.2 Upfront Processing Charges",
+          "page": 2,
+          "relevance_score": 0.5751,
+          "semantic_score": 0.6019
         },
         {
           "document": "sample_5.pdf",
           "section": "Section 21: Master Schedule of Personal Loan Fees and Charges",
           "page": 9,
-          "relevance_score": 0.5977,
+          "relevance_score": 0.5599,
           "semantic_score": 0.6052
         }
       ],
       "precision_at_k": 1.0,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 0.9951,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -912,41 +1728,59 @@
       "expected_abstention": false,
       "sufficient_context_predicted": true,
       "top_semantic_score": 0.6205,
-      "top_relevance_score": 0.6872,
-      "retrieval_latency_ms": 66.43,
+      "top_relevance_score": 0.7039,
+      "retrieval_latency_ms": 55.53,
       "retrieved_sources": [
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 5: Electronic Fraud & Zero Liability Policy",
+          "page": 2,
+          "relevance_score": 0.7039,
+          "semantic_score": 0.531
+        },
         {
           "document": "sample_6.pdf",
           "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
           "page": 20,
-          "relevance_score": 0.6872,
+          "relevance_score": 0.6892,
           "semantic_score": 0.6104
         },
         {
           "document": "sample_6.pdf",
           "section": "Section 5: Electronic Fraud & Zero Liability Policy",
           "page": 2,
-          "relevance_score": 0.6497,
-          "semantic_score": 0.531
-        },
-        {
-          "document": "sample_6.pdf",
-          "section": "Section 5: Electronic Fraud & Zero Liability Policy",
-          "page": 2,
-          "relevance_score": 0.5817,
+          "relevance_score": 0.5766,
           "semantic_score": 0.6205
         },
         {
           "document": "sample_2.pdf",
           "section": "Section 3: Merchant Disputes, Chargebacks, and Provisional Credit",
           "page": 2,
-          "relevance_score": 0.4679,
+          "relevance_score": 0.4246,
           "semantic_score": 0.4745
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 2: Failed Transactions and Auto-Reversal Turnaround Time (TAT)",
+          "page": 2,
+          "relevance_score": 0.3585,
+          "semantic_score": 0.3907
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 7: Credit Card Processing Rules & Security Standards 7",
+          "page": 4,
+          "relevance_score": 0.3301,
+          "semantic_score": 0.423
         }
       ],
-      "precision_at_k": 0.75,
+      "precision_at_k": 0.5,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -958,41 +1792,45 @@
       "expected_abstention": false,
       "sufficient_context_predicted": true,
       "top_semantic_score": 0.6892,
-      "top_relevance_score": 0.7661,
-      "retrieval_latency_ms": 84.83,
+      "top_relevance_score": 0.7685,
+      "retrieval_latency_ms": 41.72,
       "retrieved_sources": [
         {
           "document": "sample_6.pdf",
           "section": "Section 3: Video KYC Process, Timings, and Prerequisites",
           "page": 2,
-          "relevance_score": 0.7661,
+          "relevance_score": 0.7685,
           "semantic_score": 0.6892
         },
         {
           "document": "sample_6.pdf",
           "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
           "page": 23,
-          "relevance_score": 0.7147,
+          "relevance_score": 0.6139,
           "semantic_score": 0.6635
         },
         {
           "document": "sample_6.pdf",
           "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
           "page": 13,
-          "relevance_score": 0.5416,
+          "relevance_score": 0.4868,
           "semantic_score": 0.5331
         },
         {
           "document": "sample_6.pdf",
           "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
           "page": 22,
-          "relevance_score": 0.4727,
+          "relevance_score": 0.4221,
           "semantic_score": 0.4852
         }
       ],
       "precision_at_k": 1.0,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -1004,41 +1842,52 @@
       "expected_abstention": false,
       "sufficient_context_predicted": true,
       "top_semantic_score": 0.7736,
-      "top_relevance_score": 0.7292,
-      "retrieval_latency_ms": 124.6,
+      "top_relevance_score": 0.794,
+      "retrieval_latency_ms": 45.07,
       "retrieved_sources": [
         {
           "document": "sample_6.pdf",
           "section": "Section 4: Account Inactivity, Dormancy, and Reactivation",
           "page": 2,
-          "relevance_score": 0.7292,
+          "relevance_score": 0.794,
           "semantic_score": 0.7736
         },
         {
           "document": "sample_6.pdf",
           "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
-          "page": 20,
-          "relevance_score": 0.6292,
-          "semantic_score": 0.6455
+          "page": 21,
+          "relevance_score": 0.6112,
+          "semantic_score": 0.5597
         },
         {
           "document": "sample_6.pdf",
           "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
-          "page": 21,
-          "relevance_score": 0.5308,
-          "semantic_score": 0.5597
+          "page": 20,
+          "relevance_score": 0.6054,
+          "semantic_score": 0.6455
         },
         {
           "document": "sample_6.pdf",
           "section": "Section 6: Emergency Account & Card Blocking Protocols",
           "page": 2,
-          "relevance_score": 0.5025,
+          "relevance_score": 0.4607,
           "semantic_score": 0.5636
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
+          "page": 22,
+          "relevance_score": 0.4058,
+          "semantic_score": 0.5315
         }
       ],
-      "precision_at_k": 1.0,
+      "precision_at_k": 0.8,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -1050,41 +1899,59 @@
       "expected_abstention": false,
       "sufficient_context_predicted": true,
       "top_semantic_score": 0.7291,
-      "top_relevance_score": 0.8074,
-      "retrieval_latency_ms": 192.8,
+      "top_relevance_score": 0.7875,
+      "retrieval_latency_ms": 48.27,
       "retrieved_sources": [
         {
           "document": "sample_6.pdf",
           "section": "Section 1: Customer Identification and KYC Tiers",
           "page": 1,
-          "relevance_score": 0.8074,
+          "relevance_score": 0.7875,
           "semantic_score": 0.7018
         },
         {
           "document": "sample_6.pdf",
           "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
           "page": 17,
-          "relevance_score": 0.6787,
+          "relevance_score": 0.6167,
           "semantic_score": 0.7291
         },
         {
           "document": "sample_5.pdf",
           "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
           "page": 22,
-          "relevance_score": 0.5375,
+          "relevance_score": 0.4891,
           "semantic_score": 0.548
         },
         {
           "document": "sample_5.pdf",
-          "section": "Section 10: Operational Procedures, Underwriting Rules & Standards 10",
-          "page": 4,
-          "relevance_score": 0.4875,
-          "semantic_score": 0.5686
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 20,
+          "relevance_score": 0.4665,
+          "semantic_score": 0.5155
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 7: Operational Procedures, Underwriting Rules & Standards 7",
+          "page": 3,
+          "relevance_score": 0.4456,
+          "semantic_score": 0.5685
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 1: UPI Limits and 24-Hour Security Cooling Period",
+          "page": 1,
+          "relevance_score": 0.4456,
+          "semantic_score": 0.4828
         }
       ],
-      "precision_at_k": 0.5,
+      "precision_at_k": 0.3333,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -1095,42 +1962,60 @@
       "rewritten_query": null,
       "expected_abstention": false,
       "sufficient_context_predicted": true,
-      "top_semantic_score": 0.6718,
-      "top_relevance_score": 0.6113,
-      "retrieval_latency_ms": 158.54,
+      "top_semantic_score": 0.6823,
+      "top_relevance_score": 0.628,
+      "retrieval_latency_ms": 54.88,
       "retrieved_sources": [
-        {
-          "document": "sample_1.pdf",
-          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
-          "page": 1,
-          "relevance_score": 0.6113,
-          "semantic_score": 0.6718
-        },
-        {
-          "document": "sample_4.pdf",
-          "section": "Section 2: Tiered Savings Account Interest Rate Slabs",
-          "page": 1,
-          "relevance_score": 0.5868,
-          "semantic_score": 0.6403
-        },
         {
           "document": "sample_4.pdf",
           "section": "Section 2: Tiered Savings Account Interest Rate Slabs",
           "page": 2,
-          "relevance_score": 0.5608,
+          "relevance_score": 0.628,
           "semantic_score": 0.5847
         },
         {
           "document": "sample_1.pdf",
           "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
           "page": 1,
-          "relevance_score": 0.4996,
-          "semantic_score": 0.5286
+          "relevance_score": 0.617,
+          "semantic_score": 0.6823
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.6044,
+          "semantic_score": 0.6608
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.5993,
+          "semantic_score": 0.6537
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.5876,
+          "semantic_score": 0.6718
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 2: Tiered Savings Account Interest Rate Slabs",
+          "page": 1,
+          "relevance_score": 0.5843,
+          "semantic_score": 0.6403
         }
       ],
       "precision_at_k": 1.0,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -1141,42 +2026,60 @@
       "rewritten_query": null,
       "expected_abstention": false,
       "sufficient_context_predicted": true,
-      "top_semantic_score": 0.5898,
-      "top_relevance_score": 0.6597,
-      "retrieval_latency_ms": 122.33,
+      "top_semantic_score": 0.6081,
+      "top_relevance_score": 0.7236,
+      "retrieval_latency_ms": 37.7,
       "retrieved_sources": [
         {
           "document": "sample_1.pdf",
           "section": "Section 2: Premature Liquidation and Penalties",
           "page": 2,
-          "relevance_score": 0.6597,
-          "semantic_score": 0.5808
-        },
-        {
-          "document": "sample_1.pdf",
-          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
-          "page": 13,
-          "relevance_score": 0.6175,
-          "semantic_score": 0.5267
+          "relevance_score": 0.7236,
+          "semantic_score": 0.574
         },
         {
           "document": "sample_1.pdf",
           "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
           "page": 1,
-          "relevance_score": 0.5934,
-          "semantic_score": 0.5898
+          "relevance_score": 0.6748,
+          "semantic_score": 0.6081
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.6718,
+          "semantic_score": 0.6072
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.6704,
+          "semantic_score": 0.6052
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.6672,
+          "semantic_score": 0.5828
         },
         {
           "document": "sample_1.pdf",
           "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
-          "page": 17,
-          "relevance_score": 0.5675,
-          "semantic_score": 0.5567
+          "page": 13,
+          "relevance_score": 0.6538,
+          "semantic_score": 0.5254
         }
       ],
       "precision_at_k": 1.0,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 0.897,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -1187,42 +2090,60 @@
       "rewritten_query": "What is the interest rate on a one-year FD? — Follow-up: What about senior citizens?",
       "expected_abstention": false,
       "sufficient_context_predicted": true,
-      "top_semantic_score": 0.7599,
-      "top_relevance_score": 0.691,
-      "retrieval_latency_ms": 153.01,
+      "top_semantic_score": 0.7534,
+      "top_relevance_score": 0.771,
+      "retrieval_latency_ms": 77.38,
       "retrieved_sources": [
         {
           "document": "sample_1.pdf",
           "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
           "page": 2,
-          "relevance_score": 0.691,
-          "semantic_score": 0.7599
+          "relevance_score": 0.771,
+          "semantic_score": 0.7534
         },
         {
           "document": "sample_1.pdf",
           "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
           "page": 16,
-          "relevance_score": 0.6385,
-          "semantic_score": 0.6423
+          "relevance_score": 0.7284,
+          "semantic_score": 0.6487
         },
         {
           "document": "sample_1.pdf",
           "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
           "page": 1,
-          "relevance_score": 0.5998,
-          "semantic_score": 0.643
+          "relevance_score": 0.6812,
+          "semantic_score": 0.6609
         },
         {
           "document": "sample_1.pdf",
           "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
           "page": 1,
-          "relevance_score": 0.559,
-          "semantic_score": 0.5908
+          "relevance_score": 0.6802,
+          "semantic_score": 0.6604
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.6766,
+          "semantic_score": 0.6544
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.6571,
+          "semantic_score": 0.6248
         }
       ],
       "precision_at_k": 1.0,
       "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
       "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
       "section_hit": 1.0,
       "abstention_gate_correct": true
     },
@@ -1234,36 +2155,50 @@
       "expected_abstention": true,
       "sufficient_context_predicted": false,
       "top_semantic_score": 0.652,
-      "top_relevance_score": 0.6042,
-      "retrieval_latency_ms": 88.08,
+      "top_relevance_score": 0.6791,
+      "retrieval_latency_ms": 35.51,
       "retrieved_sources": [
         {
           "document": "sample_5.pdf",
           "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
           "page": 19,
-          "relevance_score": 0.6042,
+          "relevance_score": 0.6791,
           "semantic_score": 0.652
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 3: Loan Quantums, Slabs, and Tenure Options",
+          "page": 2,
+          "relevance_score": 0.6293,
+          "semantic_score": 0.4944
         },
         {
           "document": "sample_1.pdf",
           "section": "Section 22: Explicit Product Exclusions & Unsupported Services Policy",
           "page": 8,
-          "relevance_score": 0.5304,
+          "relevance_score": 0.5494,
           "semantic_score": 0.5573
         },
         {
           "document": "sample_5.pdf",
           "section": "Section 3: Loan Quantums, Slabs, and Tenure Options",
           "page": 2,
-          "relevance_score": 0.4813,
-          "semantic_score": 0.4944
+          "relevance_score": 0.5462,
+          "semantic_score": 0.4461
         },
         {
           "document": "sample_5.pdf",
-          "section": "Section 1: Executive Summary & Objective",
+          "section": "Section 3: Loan Quantums, Slabs, and Tenure Options",
+          "page": 2,
+          "relevance_score": 0.5269,
+          "semantic_score": 0.4251
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
           "page": 1,
-          "relevance_score": 0.443,
-          "semantic_score": 0.5067
+          "relevance_score": 0.4989,
+          "semantic_score": 0.4909
         }
       ],
       "abstention_gate_correct": true
@@ -1276,36 +2211,50 @@
       "expected_abstention": true,
       "sufficient_context_predicted": false,
       "top_semantic_score": 0.4734,
-      "top_relevance_score": 0.3967,
-      "retrieval_latency_ms": 131.12,
+      "top_relevance_score": 0.3699,
+      "retrieval_latency_ms": 49.52,
       "retrieved_sources": [
         {
           "document": "sample_1.pdf",
           "section": "Section 22: Explicit Product Exclusions & Unsupported Services Policy",
           "page": 8,
-          "relevance_score": 0.3967,
+          "relevance_score": 0.3699,
           "semantic_score": 0.4734
-        },
-        {
-          "document": "sample_3.pdf",
-          "section": "1.1 FinBase Neo Credit Card (Lifetime Free)",
-          "page": 1,
-          "relevance_score": 0.3691,
-          "semantic_score": 0.4732
-        },
-        {
-          "document": "sample_3.pdf",
-          "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
-          "page": 23,
-          "relevance_score": 0.3546,
-          "semantic_score": 0.4546
         },
         {
           "document": "sample_5.pdf",
           "section": "FinBase Personal Loans Master Policy & Operational Manual",
           "page": 1,
-          "relevance_score": 0.3524,
+          "relevance_score": 0.3495,
           "semantic_score": 0.4166
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "1.1 FinBase Neo Credit Card (Lifetime Free)",
+          "page": 1,
+          "relevance_score": 0.3407,
+          "semantic_score": 0.4732
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 1: Executive Summary & Objective",
+          "page": 1,
+          "relevance_score": 0.3274,
+          "semantic_score": 0.4136
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
+          "page": 23,
+          "relevance_score": 0.3273,
+          "semantic_score": 0.4546
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 6: Emergency Account & Card Blocking Protocols",
+          "page": 2,
+          "relevance_score": 0.3195,
+          "semantic_score": 0.4438
         }
       ],
       "abstention_gate_correct": true
@@ -1318,36 +2267,50 @@
       "expected_abstention": true,
       "sufficient_context_predicted": false,
       "top_semantic_score": 0.5392,
-      "top_relevance_score": 0.4844,
-      "retrieval_latency_ms": 103.5,
+      "top_relevance_score": 0.4513,
+      "retrieval_latency_ms": 40.72,
       "retrieved_sources": [
         {
           "document": "sample_1.pdf",
           "section": "Section 22: Explicit Product Exclusions & Unsupported Services Policy",
           "page": 8,
-          "relevance_score": 0.4844,
+          "relevance_score": 0.4513,
           "semantic_score": 0.5082
         },
         {
           "document": "sample_1.pdf",
           "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
-          "page": 17,
-          "relevance_score": 0.4646,
-          "semantic_score": 0.5392
+          "page": 24,
+          "relevance_score": 0.4458,
+          "semantic_score": 0.5326
         },
         {
           "document": "sample_1.pdf",
           "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
-          "page": 24,
-          "relevance_score": 0.4594,
-          "semantic_score": 0.5326
+          "page": 17,
+          "relevance_score": 0.4242,
+          "semantic_score": 0.5392
         },
         {
           "document": "sample_1.pdf",
           "section": "FinBase Fixed Deposits & Wealth Products Master Guidelines",
           "page": 1,
-          "relevance_score": 0.3629,
+          "relevance_score": 0.335,
           "semantic_score": 0.4653
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.3234,
+          "semantic_score": 0.4491
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 2: Tiered Savings Account Interest Rate Slabs",
+          "page": 1,
+          "relevance_score": 0.3215,
+          "semantic_score": 0.4465
         }
       ],
       "abstention_gate_correct": true
@@ -1360,36 +2323,50 @@
       "expected_abstention": true,
       "sufficient_context_predicted": false,
       "top_semantic_score": 0.5325,
-      "top_relevance_score": 0.5034,
-      "retrieval_latency_ms": 117.81,
+      "top_relevance_score": 0.6298,
+      "retrieval_latency_ms": 37.56,
       "retrieved_sources": [
-        {
-          "document": "sample_5.pdf",
-          "section": "Section 1: Executive Summary & Objective",
-          "page": 1,
-          "relevance_score": 0.5034,
-          "semantic_score": 0.5325
-        },
         {
           "document": "sample_1.pdf",
           "section": "Section 22: Explicit Product Exclusions & Unsupported Services Policy",
           "page": 8,
-          "relevance_score": 0.5029,
+          "relevance_score": 0.6298,
           "semantic_score": 0.5319
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 1: Executive Summary & Objective",
+          "page": 1,
+          "relevance_score": 0.5203,
+          "semantic_score": 0.5325
         },
         {
           "document": "sample_1.pdf",
           "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
           "page": 19,
-          "relevance_score": 0.4587,
+          "relevance_score": 0.4722,
           "semantic_score": 0.4752
         },
         {
           "document": "sample_5.pdf",
           "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
           "page": 21,
-          "relevance_score": 0.4537,
+          "relevance_score": 0.437,
           "semantic_score": 0.5253
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 25,
+          "relevance_score": 0.3807,
+          "semantic_score": 0.3369
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 22,
+          "relevance_score": 0.3571,
+          "semantic_score": 0.496
         }
       ],
       "abstention_gate_correct": true

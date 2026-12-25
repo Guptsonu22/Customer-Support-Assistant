@@ -154,7 +154,7 @@ def extract_tables_from_page(
                 cleaned_rows = [[_clean_cell(c) for c in row] for row in extracted if any(_clean_cell(c) for c in row)]
                 if cleaned_rows:
                     raw_tables.append((tuple(table.bbox), cleaned_rows))
-    except Exception as exc:
+    except (RuntimeError, ValueError, TypeError, AttributeError) as exc:
         logger.warning("PyMuPDF find_tables failed on %s p.%d: %s", pdf_path, page_number, exc)
         pymupdf_failed = True
 

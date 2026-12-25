@@ -22,6 +22,14 @@ services:
         sync: false
       - key: CORS_ORIGINS
         sync: false
+      - key: CHAT_RATE_LIMIT_ENABLED
+        value: "true"
+      - key: CHAT_RATE_LIMIT_REQUESTS
+        value: "20"
+      - key: CHAT_RATE_LIMIT_WINDOW_SECONDS
+        value: "60"
+      - key: TRUST_PROXY_HEADERS
+        value: "true"
       - key: ADMIN_INGEST_TOKEN
         generateValue: true
       - key: EMBEDDING_MODEL_NAME
@@ -37,6 +45,6 @@ services:
       - key: CHUNK_OVERLAP
         value: "100"
       - key: TOP_K
-        value: "4"
+        value: "6"
       - key: MIN_RELEVANCE_SCORE
         value: "0.52"

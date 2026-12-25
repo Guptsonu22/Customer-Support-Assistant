@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import logging
+import math
 import re
 import time
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Set, Tuple
 
@@ -37,6 +39,13 @@ _QUERY_ABBREV_EXPANSIONS: Tuple[Tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\bovd\b", re.IGNORECASE), "OVD Officially Valid Documents"),
     (re.compile(r"\bmad\b", re.IGNORECASE), "MAD Minimum Amount Due"),
     (re.compile(r"\btat\b", re.IGNORECASE), "TAT turnaround time"),
+    (re.compile(r"\b(?:stolen|lost|misplaced)\b", re.IGNORECASE), "stolen lost freeze block emergency protection"),
+    (
+        re.compile(r"\bstop\b(?=.*\b(?:card|cards|payment|payments|fraud|transaction|transactions)\b)|\b(?:card|cards)\b(?=.*\b(?:stop|freeze|block|lost|stolen)\b)", re.IGNORECASE),
+        "freeze block emergency protection",
+    ),
+    (re.compile(r"\blakhs?\b", re.IGNORECASE), "lakh 1,00,000"),
+    (re.compile(r"\bbreak(?:ing)?\b(?=.*\b(?:fd|deposit|fixed)\b)", re.IGNORECASE), "break premature liquidation"),
 )
 
 # Explicit product-specifier pattern: e.g. "home loan", "car loans", "health insurance"
@@ -89,31 +98,63 @@ def _tokenize(text: str) -> List[str]:
 def _expand_query_abbreviations(query: str) -> str:
     expanded = query
     for pattern, replacement in _QUERY_ABBREV_EXPANSIONS:
-        if pattern.search(expanded) and replacement.lower() not in expanded.lower():
-            expanded = pattern.sub(replacement, expanded)
+        if pattern.search(expanded):
+            extra_tokens = [tok for tok in replacement.split() if tok.lower() not in expanded.lower()]
+            if extra_tokens:
+                expanded = f"{expanded} {' '.join(extra_tokens)}"
     return expanded
 
 
-def _compute_lexical_score(
+def _compute_bm25_score(
     query_tokens: List[str],
-    doc_tokens: Set[str],
+    doc_tf: Counter[str],
+    doc_len: int,
+    avg_dl: float,
+    idf_map: Dict[str, float],
     doc_lower: str,
+    k1: float = 1.4,
+    b: float = 0.75,
+    synonym_tokens: Optional[List[str]] = None,
 ) -> float:
-    """Compute bounded [0, 1] lexical overlap emphasizing rare codes and numbers."""
-    if not query_tokens or not doc_lower:
+    """Compute Okapi BM25 score normalized smoothly into [0, 1] for hybrid relevance fusion."""
+    if (not query_tokens and not synonym_tokens) or not doc_lower or doc_len <= 0:
         return 0.0
-    matched_weight = 0.0
-    total_weight = 0.0
 
-    for tok in set(query_tokens):
-        weight = 1.6 if any(ch.isdigit() for ch in tok) or "-" in tok else 1.0
-        total_weight += weight
-        if tok in doc_tokens or (len(tok) >= 3 and tok in doc_lower):
-            matched_weight += weight
+    unique_core = list(dict.fromkeys(query_tokens))
+    core_set = set(unique_core)
+    unique_syn = [tok for tok in dict.fromkeys(synonym_tokens or []) if tok not in core_set]
+    raw_bm25 = 0.0
+    max_possible = 0.0
+    safe_avg_dl = max(avg_dl, 1.0)
+    ideal_denom = 2.0 + k1
 
-    if total_weight == 0.0:
+    def _term_tf(tok: str) -> int:
+        tf = doc_tf.get(tok, 0)
+        if tf == 0 and len(tok) >= 4 and tok in doc_lower:
+            tf = 1  # Substring compound match fallback (e.g. '15g/15h', hyphenated codes)
+        return tf
+
+    for tok in unique_core:
+        weight = 1.45 if any(ch.isdigit() for ch in tok) or "-" in tok else 1.0
+        idf = idf_map.get(tok, 1.0) * weight
+        tf = _term_tf(tok)
+        if tf > 0:
+            denom = tf + k1 * (1.0 - b + b * (doc_len / safe_avg_dl))
+            raw_bm25 += idf * ((tf * (k1 + 1.0)) / denom)
+        max_possible += idf * ((2.0 * (k1 + 1.0)) / ideal_denom)
+
+    # Treat matched query synonyms as disjunctive evidence without inflating denominator for unmatched alternatives
+    for tok in unique_syn:
+        tf = _term_tf(tok)
+        if tf > 0:
+            idf = idf_map.get(tok, 1.0) * 0.70
+            denom = tf + k1 * (1.0 - b + b * (doc_len / safe_avg_dl))
+            raw_bm25 += idf * ((tf * (k1 + 1.0)) / denom)
+            max_possible += idf * 0.55 * ((2.0 * (k1 + 1.0)) / ideal_denom)
+
+    if max_possible <= 0.0:
         return 0.0
-    return min(1.0, matched_weight / total_weight)
+    return min(1.0, raw_bm25 / max_possible)
 
 
 def _find_missing_product_phrase(query: str, chunks: List[RetrievedChunk]) -> Optional[str]:
@@ -152,7 +193,9 @@ class KnowledgeRetriever:
         self.min_relevance_score = min_relevance_score
         self.enable_hybrid_search = enable_hybrid_search
         self.enable_deduplication = enable_deduplication
-        self._cached_corpus: Optional[Tuple[List[Tuple[Dict[str, Any], Set[str], str]], Optional[np.ndarray]]] = None
+        self._cached_corpus: Optional[
+            Tuple[List[Tuple[Dict[str, Any], Counter[str], int, str]], Dict[str, float], float, Optional[np.ndarray]]
+        ] = None
 
     def invalidate_cache(self) -> None:
         """Clear pre-tokenized corpus cache after knowledge-base updates."""
@@ -161,22 +204,37 @@ class KnowledgeRetriever:
     @staticmethod
     def _build_corpus_entry(
         raw_items: List[Dict[str, Any]],
-    ) -> Tuple[List[Tuple[Dict[str, Any], Set[str], str]], Optional[np.ndarray]]:
-        tokenized = [
-            (item, set(_tokenize(item["text"])), item["text"].lower())
-            for item in raw_items
-        ]
+    ) -> Tuple[List[Tuple[Dict[str, Any], Counter[str], int, str]], Dict[str, float], float, Optional[np.ndarray]]:
+        tokenized_docs: List[Tuple[Dict[str, Any], Counter[str], int, str]] = []
+        df_counts: Counter[str] = Counter()
+        total_len = 0
+
+        for item in raw_items:
+            tokens = _tokenize(item["text"])
+            tf_counter = Counter(tokens)
+            dl = len(tokens)
+            total_len += dl
+            for tok in tf_counter:
+                df_counts[tok] += 1
+            tokenized_docs.append((item, tf_counter, dl, item["text"].lower()))
+
+        n_docs = max(len(tokenized_docs), 1)
+        avg_dl = total_len / n_docs
+        idf_map = {
+            tok: math.log(((n_docs - df + 0.5) / (df + 0.5)) + 1.0)
+            for tok, df in df_counts.items()
+        }
+
         if raw_items and all(item.get("embedding") is not None for item in raw_items):
             emb_matrix = np.asarray([item["embedding"] for item in raw_items], dtype=np.float32)
-            # Strip heavy embedding reference after building contiguous float32 matrix
             for item in raw_items:
                 item.pop("embedding", None)
-            return tokenized, emb_matrix
-        return tokenized, None
+            return tokenized_docs, idf_map, avg_dl, emb_matrix
+        return tokenized_docs, idf_map, avg_dl, None
 
     def _get_indexed_corpus(
         self, category_filter: Optional[str] = None
-    ) -> Tuple[List[Tuple[Dict[str, Any], Set[str], str]], Optional[np.ndarray]]:
+    ) -> Tuple[List[Tuple[Dict[str, Any], Counter[str], int, str]], Dict[str, float], float, Optional[np.ndarray]]:
         if category_filter:
             raw_items = self.vector_store.get_all_chunks(
                 category_filter=category_filter,
@@ -221,12 +279,17 @@ class KnowledgeRetriever:
             category_filter=effective_filter,
         )
 
-        query_tokens = _tokenize(search_query)
+        core_tokens = _tokenize(query)
+        synonym_tokens = [tok for tok in _tokenize(search_query) if tok not in set(core_tokens)]
+        query_tokens = core_tokens
         candidate_map: Dict[str, Dict[str, Any]] = {item["chunk_id"]: item for item in candidates}
 
-        # Hybrid exact cosine + pre-tokenized lexical augmentation (prevents HNSW search_ef misses)
-        if self.enable_hybrid_search and (query_tokens or query_embedding):
-            corpus_items, emb_matrix = self._get_indexed_corpus(category_filter=effective_filter)
+        idf_map: Dict[str, float] = {}
+        avg_dl = 1.0
+
+        # Hybrid exact cosine + pre-tokenized BM25 augmentation (prevents HNSW misses & unweighted TF bias)
+        if self.enable_hybrid_search and (query_tokens or synonym_tokens or query_embedding):
+            corpus_items, idf_map, avg_dl, emb_matrix = self._get_indexed_corpus(category_filter=effective_filter)
             exact_scores: Optional[np.ndarray] = None
             if emb_matrix is not None and len(emb_matrix) == len(corpus_items) and len(corpus_items) > 0:
                 q_vec = np.asarray(query_embedding, dtype=np.float32)
@@ -246,15 +309,23 @@ class KnowledgeRetriever:
                                 "semantic_score": float(exact_scores[int(idx)]),
                             }
 
-            if query_tokens:
+            if query_tokens or synonym_tokens:
                 lexical_hits = []
-                for idx, (item, doc_tokens, doc_lower) in enumerate(corpus_items):
-                    lex = _compute_lexical_score(query_tokens, doc_tokens, doc_lower)
-                    if lex >= 0.45:
+                for idx, (item, doc_tf, doc_len, doc_lower) in enumerate(corpus_items):
+                    bm25 = _compute_bm25_score(
+                        query_tokens,
+                        doc_tf,
+                        doc_len,
+                        avg_dl,
+                        idf_map,
+                        doc_lower,
+                        synonym_tokens=synonym_tokens,
+                    )
+                    if bm25 >= 0.28:
                         exact_sem = float(exact_scores[idx]) if exact_scores is not None else 0.25
-                        lexical_hits.append((lex, exact_sem, item))
+                        lexical_hits.append((bm25, exact_sem, item))
                 lexical_hits.sort(key=lambda entry: (round(entry[0], 3), entry[1]), reverse=True)
-                for lex, exact_sem, item in lexical_hits[:15]:
+                for bm25, exact_sem, item in lexical_hits[:15]:
                     cid = item["chunk_id"]
                     if cid not in candidate_map:
                         candidate_map[cid] = {
@@ -263,7 +334,7 @@ class KnowledgeRetriever:
                             "metadata": item["metadata"],
                             "distance": float(1.0 - exact_sem),
                             "semantic_score": exact_sem,
-                            "lexical_score": lex,
+                            "lexical_score": bm25,
                         }
 
         scored: List[RetrievedChunk] = []
@@ -273,12 +344,21 @@ class KnowledgeRetriever:
                 lex_score = float(item["lexical_score"])
             else:
                 text_lower = item["text"].lower()
-                lex_score = _compute_lexical_score(query_tokens, set(_tokenize(text_lower)), text_lower)
+                doc_tokens = _tokenize(text_lower)
+                lex_score = _compute_bm25_score(
+                    query_tokens,
+                    Counter(doc_tokens),
+                    len(doc_tokens),
+                    avg_dl,
+                    idf_map,
+                    text_lower,
+                    synonym_tokens=synonym_tokens,
+                )
 
             if self.enable_hybrid_search:
-                combined = 0.78 * sem_score + 0.22 * lex_score
-                if lex_score >= 0.65 and sem_score >= 0.40:
-                    combined = min(1.0, combined + 0.04)
+                combined = 0.72 * sem_score + 0.28 * lex_score
+                if lex_score >= 0.55 and sem_score >= 0.38:
+                    combined = min(1.0, combined + 0.05)
             else:
                 combined = sem_score
 

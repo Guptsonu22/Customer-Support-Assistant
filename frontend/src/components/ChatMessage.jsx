@@ -90,6 +90,17 @@ export default function ChatMessage({ message }) {
                 </div>
               );
             }
+            const numberedMatch = trimmed.match(/^(\d+)\.\s+(.*)$/);
+            if (numberedMatch) {
+              return (
+                <div key={index} className="flex items-start gap-2 pl-1">
+                  <span className="min-w-[1.25rem] shrink-0 font-semibold text-teal-700">
+                    {numberedMatch[1]}.
+                  </span>
+                  <span>{renderInlineFormatting(numberedMatch[2])}</span>
+                </div>
+              );
+            }
             return (
               <p key={index} className="whitespace-pre-wrap">
                 {renderInlineFormatting(line)}

@@ -57,10 +57,10 @@ def _point_in_any_bbox(
     bboxes: List[Tuple[float, float, float, float]],
     margin: float = 2.0,
 ) -> bool:
-    for x0, y0, x1, y1 in bboxes:
-        if (x0 - margin) <= x <= (x1 + margin) and (y0 - margin) <= y <= (y1 + margin):
-            return True
-    return False
+    return any(
+        (x0 - margin) <= x <= (x1 + margin) and (y0 - margin) <= y <= (y1 + margin)
+        for x0, y0, x1, y1 in bboxes
+    )
 
 
 def _extract_non_table_lines(

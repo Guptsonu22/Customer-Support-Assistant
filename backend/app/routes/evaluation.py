@@ -6,11 +6,12 @@ import json
 from pathlib import Path
 from typing import Any, Dict, Optional
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, status
 
 from app.dependencies import get_container
 from app.evaluation.evaluate import DEFAULT_REPORT_PATH, run_evaluation
 from app.schemas.response_schema import EvaluationRunRequest
+from app.security import require_admin_token
 
 router = APIRouter(prefix="/api", tags=["Evaluation"])
 
@@ -28,7 +29,10 @@ def get_evaluation_report() -> Dict[str, Any]:
 
 
 @router.post("/evaluation/run", summary="Execute the RAG evaluation suite")
-def execute_evaluation(request: Optional[EvaluationRunRequest] = None) -> Dict[str, Any]:
+def execute_evaluation(
+    request: Optional[EvaluationRunRequest] = None,
+    _: None = Depends(require_admin_token),
+) -> Dict[str, Any]:
     """Run reproducible retrieval (and optional LLM answer) evaluation against the live store."""
     container = get_container()
     req = request or EvaluationRunRequest()

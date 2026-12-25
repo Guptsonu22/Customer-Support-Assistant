@@ -12,6 +12,7 @@ import chromadb
 from app.services.chunking import DocumentChunk
 
 logger = logging.getLogger(__name__)
+INDEX_SCHEMA_VERSION = "2"
 
 
 class VectorStoreError(RuntimeError):
@@ -45,7 +46,7 @@ class ChromaVectorStore:
             return {"documents": {}}
         try:
             return json.loads(self.manifest_path.read_text(encoding="utf-8"))
-        except Exception:
+        except (OSError, ValueError):
             return {"documents": {}}
 
     def _save_manifest(self, manifest: Dict[str, Any]) -> None:
@@ -72,7 +73,7 @@ class ChromaVectorStore:
             )
             if not existing.get("ids"):
                 return None
-        except Exception:
+        except (RuntimeError, ValueError, OSError):
             return None
         return record
 
@@ -88,7 +89,8 @@ class ChromaVectorStore:
         if not record:
             return False
         return (
-            record.get("document_hash") == document_hash
+            record.get("index_version") == INDEX_SCHEMA_VERSION
+            and record.get("document_hash") == document_hash
             and int(record.get("chunk_size", -1)) == chunk_size
             and int(record.get("chunk_overlap", -1)) == chunk_overlap
         )
@@ -126,6 +128,7 @@ class ChromaVectorStore:
         manifest = self._load_manifest()
         manifest.setdefault("documents", {})[source_filename] = {
             **doc_metadata,
+            "index_version": INDEX_SCHEMA_VERSION,
             "chunk_count": len(chunks),
             "chunk_size": chunk_size,
             "chunk_overlap": chunk_overlap,
@@ -164,7 +167,7 @@ class ChromaVectorStore:
         dists = result.get("distances", [[]])[0]
 
         matches: List[Dict[str, Any]] = []
-        for chunk_id, text, meta, dist in zip(ids, docs, metas, dists):
+        for chunk_id, text, meta, dist in zip(ids, docs, metas, dists, strict=False):
             # Cosine distance d in [0, 2]; similarity = max(0, 1 - d)
             semantic_score = max(0.0, min(1.0, 1.0 - float(dist)))
             matches.append(
@@ -204,7 +207,7 @@ class ChromaVectorStore:
             embs = [None] * len(ids)
 
         items: List[Dict[str, Any]] = []
-        for cid, doc, meta, emb in zip(ids, docs, metas, embs):
+        for cid, doc, meta, emb in zip(ids, docs, metas, embs, strict=False):
             entry: Dict[str, Any] = {"chunk_id": cid, "text": doc, "metadata": meta or {}}
             if emb is not None:
                 entry["embedding"] = emb
