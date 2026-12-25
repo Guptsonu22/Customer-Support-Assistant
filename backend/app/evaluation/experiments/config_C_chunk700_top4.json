@@ -1,0 +1,3588 @@
+{
+  "experiment_metadata": {
+    "config_id": "C",
+    "name": "chunk700_top4",
+    "chunk_size": 700,
+    "chunk_overlap": 100,
+    "top_k": 4,
+    "total_indexed_chunks": 1059,
+    "index_build_seconds": 56.52,
+    "dataset_path": "test_questions.json",
+    "dataset_question_count": 29,
+    "llm_provider": "gemini",
+    "llm_model": "gemini-3.5-flash-lite",
+    "llm_temperature": 0.1,
+    "system_prompt_sha256_prefix": "631e94f63e597f4d",
+    "embedding_model": "all-MiniLM-L6-v2",
+    "trials_executed": 3,
+    "instability_flags": [
+      "1 upstream retry(s) recorded"
+    ],
+    "generated_at_utc": "2026-12-25T12:22:04.076292+00:00"
+  },
+  "retrieval_only_metrics": {
+    "top_k": 4,
+    "hybrid_search": true,
+    "deduplication": true,
+    "min_relevance_score": 0.52,
+    "evaluation_question_count": 29,
+    "answerable_count": 25,
+    "unanswerable_count": 4,
+    "precision_at_k": 0.91,
+    "recall_at_k": 1.0,
+    "hit_rate_at_k": 1.0,
+    "mrr": 1.0,
+    "ndcg_at_k": 0.9817,
+    "context_precision": 0.9967,
+    "context_recall": 0.9733,
+    "section_hit_rate": 1.0,
+    "in_scope_gate_pass_rate": 1.0,
+    "out_of_scope_gate_rejection_rate": 1.0,
+    "abstention_gate_accuracy": 1.0,
+    "avg_chunks_returned": 4.0,
+    "avg_relevant_chunks": 3.64,
+    "avg_irrelevant_chunks": 0.36,
+    "irrelevant_context_rate": 0.09,
+    "avg_tail_slots_5_6_irrelevant": 0.0,
+    "avg_context_chars": 2232.8,
+    "avg_retrieval_latency_ms": 75.75,
+    "p95_retrieval_latency_ms": 122.15
+  },
+  "retrieval_per_question": [
+    {
+      "id": "eval_01",
+      "category": "direct_factual",
+      "question": "What is the minimum fixed deposit amount?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6689,
+      "top_relevance_score": 0.7627,
+      "retrieval_latency_ms": 47.54,
+      "retrieved_sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.7627,
+          "semantic_score": 0.6525
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 23,
+          "relevance_score": 0.7635,
+          "semantic_score": 0.6689
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.7301,
+          "semantic_score": 0.6471
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.687,
+          "semantic_score": 0.6179
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 4,
+      "irrelevant_chunks_count": 0,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 1839,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_02",
+      "category": "direct_factual",
+      "question": "How long does failed UPI auto-reversal take?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.5958,
+      "top_relevance_score": 0.7049,
+      "retrieval_latency_ms": 49.74,
+      "retrieved_sources": [
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 2: Failed Transactions and Auto-Reversal Turnaround Time (TAT)",
+          "page": 2,
+          "relevance_score": 0.7049,
+          "semantic_score": 0.5958
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 2: Failed Transactions and Auto-Reversal Turnaround Time (TAT)",
+          "page": 2,
+          "relevance_score": 0.7038,
+          "semantic_score": 0.5721
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 23: Payments & UPI FAQ Directory (Items 1 - 100)",
+          "page": 22,
+          "relevance_score": 0.5801,
+          "semantic_score": 0.4824
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 21: Master Auto-Reversal SLA and Compensation Matrix",
+          "page": 8,
+          "relevance_score": 0.5022,
+          "semantic_score": 0.3974
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 4,
+      "irrelevant_chunks_count": 0,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 2180,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_03",
+      "category": "direct_factual",
+      "question": "What is the cashback on the Neo credit card?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6545,
+      "top_relevance_score": 0.8012,
+      "retrieval_latency_ms": 44.23,
+      "retrieved_sources": [
+        {
+          "document": "sample_3.pdf",
+          "section": "1.1 FinBase Neo Credit Card (Lifetime Free)",
+          "page": 1,
+          "relevance_score": 0.8012,
+          "semantic_score": 0.6545
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
+          "page": 23,
+          "relevance_score": 0.5525,
+          "semantic_score": 0.5782
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 21: Master Schedule of Credit Card Fees and Penalties",
+          "page": 9,
+          "relevance_score": 0.5118,
+          "semantic_score": 0.5099
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
+          "page": 12,
+          "relevance_score": 0.5067,
+          "semantic_score": 0.5636
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 4,
+      "irrelevant_chunks_count": 0,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 2542,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_04",
+      "category": "direct_factual",
+      "question": "Does FinBase provide a zero-balance savings account?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.7586,
+      "top_relevance_score": 0.7643,
+      "retrieval_latency_ms": 46.17,
+      "retrieved_sources": [
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 1: Account Features and Minimum Balance Terms",
+          "page": 1,
+          "relevance_score": 0.7643,
+          "semantic_score": 0.7586
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
+          "page": 9,
+          "relevance_score": 0.7086,
+          "semantic_score": 0.6605
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 4: FinBase Wealth — Mutual Funds & SIP",
+          "page": 2,
+          "relevance_score": 0.5024,
+          "semantic_score": 0.5294
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
+          "page": 10,
+          "relevance_score": 0.4747,
+          "semantic_score": 0.5343
+        }
+      ],
+      "precision_at_k": 0.75,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 0.9675,
+      "context_precision": 0.9167,
+      "context_recall": 0.8333,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 3,
+      "irrelevant_chunks_count": 1,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 2265,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_05",
+      "category": "conditional",
+      "question": "What are personal loan foreclosure charges?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6708,
+      "top_relevance_score": 0.7894,
+      "retrieval_latency_ms": 44.48,
+      "retrieved_sources": [
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 6.2: Foreclosure Charges & Rules",
+          "page": 3,
+          "relevance_score": 0.7894,
+          "semantic_score": 0.6663
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 18,
+          "relevance_score": 0.7267,
+          "semantic_score": 0.6651
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 21: Master Schedule of Personal Loan Fees and Charges",
+          "page": 9,
+          "relevance_score": 0.7029,
+          "semantic_score": 0.5992
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 16,
+          "relevance_score": 0.7025,
+          "semantic_score": 0.6708
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 4,
+      "irrelevant_chunks_count": 0,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 2065,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_06",
+      "category": "direct_factual",
+      "question": "Which documents are accepted for KYC?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6193,
+      "top_relevance_score": 0.7185,
+      "retrieval_latency_ms": 38.85,
+      "retrieved_sources": [
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 9,
+          "relevance_score": 0.7185,
+          "semantic_score": 0.612
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 2: Officially Valid Documents (OVD) Accepted",
+          "page": 2,
+          "relevance_score": 0.7031,
+          "semantic_score": 0.5665
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 13,
+          "relevance_score": 0.5834,
+          "semantic_score": 0.6193
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 8,
+          "relevance_score": 0.4777,
+          "semantic_score": 0.5786
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 4,
+      "irrelevant_chunks_count": 0,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 1900,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_07",
+      "category": "numerical",
+      "question": "What are the TDS thresholds and non-PAN TDS rate on fixed deposit interest?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6638,
+      "top_relevance_score": 0.6093,
+      "retrieval_latency_ms": 53.05,
+      "retrieved_sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 3: Tax Deducted at Source (TDS) & Form 15G / 15H",
+          "page": 2,
+          "relevance_score": 0.6093,
+          "semantic_score": 0.6638
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.5234,
+          "semantic_score": 0.5888
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.5187,
+          "semantic_score": 0.5822
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 23,
+          "relevance_score": 0.5195,
+          "semantic_score": 0.5916
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 0.9522,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 4,
+      "irrelevant_chunks_count": 0,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 2512,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_08",
+      "category": "conditional",
+      "question": "What penalty applies if I break my Fixed Deposit prematurely within 7 days versus after 7 days?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6585,
+      "top_relevance_score": 0.7145,
+      "retrieval_latency_ms": 63.87,
+      "retrieved_sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 2: Premature Liquidation and Penalties",
+          "page": 2,
+          "relevance_score": 0.7145,
+          "semantic_score": 0.6585
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 20,
+          "relevance_score": 0.5308,
+          "semantic_score": 0.585
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 5: Electronic Fraud & Zero Liability Policy",
+          "page": 2,
+          "relevance_score": 0.3872,
+          "semantic_score": 0.4152
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 2: Failed Transactions and Auto-Reversal Turnaround Time (TAT)",
+          "page": 2,
+          "relevance_score": 0.3486,
+          "semantic_score": 0.4502
+        }
+      ],
+      "precision_at_k": 0.5,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 2,
+      "irrelevant_chunks_count": 2,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 2379,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_09",
+      "category": "numerical",
+      "question": "What is the minimum monthly Mutual Fund SIP and minimum 24K digital gold purchase?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6888,
+      "top_relevance_score": 0.6285,
+      "retrieval_latency_ms": 58.85,
+      "retrieved_sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 5: FinBase Wealth — 24K Digital Gold and Silver",
+          "page": 2,
+          "relevance_score": 0.6285,
+          "semantic_score": 0.58
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 19,
+          "relevance_score": 0.6075,
+          "semantic_score": 0.6625
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 14,
+          "relevance_score": 0.6073,
+          "semantic_score": 0.6888
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 4: FinBase Wealth — Mutual Funds & SIP",
+          "page": 2,
+          "relevance_score": 0.5822,
+          "semantic_score": 0.6307
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 4,
+      "irrelevant_chunks_count": 0,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 2169,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_10",
+      "category": "direct_factual",
+      "question": "Does FinBase offer cryptocurrency trading or agricultural farmland loans?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6889,
+      "top_relevance_score": 0.8051,
+      "retrieval_latency_ms": 59.12,
+      "retrieved_sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 22: Explicit Product Exclusions & Unsupported Services Policy",
+          "page": 8,
+          "relevance_score": 0.8051,
+          "semantic_score": 0.6889
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 12,
+          "relevance_score": 0.626,
+          "semantic_score": 0.6633
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 19,
+          "relevance_score": 0.5465,
+          "semantic_score": 0.59
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 3: Loan Quantums, Slabs, and Tenure Options",
+          "page": 2,
+          "relevance_score": 0.3857,
+          "semantic_score": 0.4595
+        }
+      ],
+      "precision_at_k": 0.75,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 3,
+      "irrelevant_chunks_count": 1,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 2133,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_11",
+      "category": "conditional",
+      "question": "What is the UPI payment limit during the first 24 hours after resetting a UPI PIN?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.7732,
+      "top_relevance_score": 0.8401,
+      "retrieval_latency_ms": 79.56,
+      "retrieved_sources": [
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 23: Payments & UPI FAQ Directory (Items 1 - 100)",
+          "page": 22,
+          "relevance_score": 0.8401,
+          "semantic_score": 0.7732
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 1: UPI Limits and 24-Hour Security Cooling Period",
+          "page": 1,
+          "relevance_score": 0.6944,
+          "semantic_score": 0.6533
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 23: Payments & UPI FAQ Directory (Items 1 - 100)",
+          "page": 12,
+          "relevance_score": 0.5299,
+          "semantic_score": 0.6208
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 23: Payments & UPI FAQ Directory (Items 1 - 100)",
+          "page": 22,
+          "relevance_score": 0.5183,
+          "semantic_score": 0.625
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 4,
+      "irrelevant_chunks_count": 0,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 2468,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_12",
+      "category": "numerical",
+      "question": "What does UPI response code U69 mean and what is the IMPS technical reversal SLA?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.5689,
+      "top_relevance_score": 0.5409,
+      "retrieval_latency_ms": 86.77,
+      "retrieved_sources": [
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 23: Payments & UPI FAQ Directory (Items 1 - 100)",
+          "page": 23,
+          "relevance_score": 0.5409,
+          "semantic_score": 0.5689
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 21: Master Auto-Reversal SLA and Compensation Matrix",
+          "page": 8,
+          "relevance_score": 0.5237,
+          "semantic_score": 0.5178
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 21: Master Auto-Reversal SLA and Compensation Matrix",
+          "page": 8,
+          "relevance_score": 0.4439,
+          "semantic_score": 0.4985
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 6: Payment Gateway Mechanics & Settlement Standards 6",
+          "page": 3,
+          "relevance_score": 0.4256,
+          "semantic_score": 0.4861
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 0.8333,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 4,
+      "irrelevant_chunks_count": 0,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 2027,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_13",
+      "category": "comparison",
+      "question": "Compare the annual fee, waiver threshold, and foreign currency markup for FinBase Luxe and FinBase Metal credit cards.",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.782,
+      "top_relevance_score": 0.7679,
+      "retrieval_latency_ms": 161.32,
+      "retrieved_sources": [
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
+          "page": 9,
+          "relevance_score": 0.7679,
+          "semantic_score": 0.782
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 21: Master Schedule of Credit Card Fees and Penalties",
+          "page": 9,
+          "relevance_score": 0.7609,
+          "semantic_score": 0.7425
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "1.2 FinBase Luxe Credit Card (Lifestyle & Travel)",
+          "page": 2,
+          "relevance_score": 0.7563,
+          "semantic_score": 0.7095
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "1.3 FinBase Metal Credit Card (Ultra-Premium)",
+          "page": 2,
+          "relevance_score": 0.7241,
+          "semantic_score": 0.6936
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 0.8787,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 4,
+      "irrelevant_chunks_count": 0,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 2557,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_14",
+      "category": "numerical",
+      "question": "How is the credit card Minimum Amount Due calculated and what is the finance charge on unpaid balances?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6885,
+      "top_relevance_score": 0.7257,
+      "retrieval_latency_ms": 99.14,
+      "retrieved_sources": [
+        {
+          "document": "sample_3.pdf",
+          "section": "3.2 Minimum Amount Due (MAD) Calculation",
+          "page": 2,
+          "relevance_score": 0.7257,
+          "semantic_score": 0.6399
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
+          "page": 20,
+          "relevance_score": 0.6022,
+          "semantic_score": 0.6879
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "3.3 Finance Charges and Annual Percentage Rate (APR)",
+          "page": 2,
+          "relevance_score": 0.5859,
+          "semantic_score": 0.521
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
+          "page": 17,
+          "relevance_score": 0.5819,
+          "semantic_score": 0.6885
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 0.8642,
+      "context_precision": 1.0,
+      "context_recall": 0.8333,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 4,
+      "irrelevant_chunks_count": 0,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 2138,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_15",
+      "category": "numerical",
+      "question": "What are the tiered savings account interest rates for daily balances up to ₹10 lakh and above ₹10 lakh?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.7409,
+      "top_relevance_score": 0.7991,
+      "retrieval_latency_ms": 90.57,
+      "retrieved_sources": [
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 2: Tiered Savings Account Interest Rate Slabs",
+          "page": 2,
+          "relevance_score": 0.7991,
+          "semantic_score": 0.723
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
+          "page": 16,
+          "relevance_score": 0.6686,
+          "semantic_score": 0.7409
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 2: Tiered Savings Account Interest Rate Slabs",
+          "page": 1,
+          "relevance_score": 0.6254,
+          "semantic_score": 0.5741
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
+          "page": 24,
+          "relevance_score": 0.586,
+          "semantic_score": 0.698
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 4,
+      "irrelevant_chunks_count": 0,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 2214,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_16",
+      "category": "conditional",
+      "question": "How many free ATM cash withdrawals are allowed per month and what fee applies after the free limit?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6332,
+      "top_relevance_score": 0.6746,
+      "retrieval_latency_ms": 98.91,
+      "retrieved_sources": [
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 3: Electronic Fund Transfer Limits & Charges",
+          "page": 2,
+          "relevance_score": 0.6746,
+          "semantic_score": 0.6332
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
+          "page": 18,
+          "relevance_score": 0.5782,
+          "semantic_score": 0.6037
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
+          "page": 18,
+          "relevance_score": 0.5141,
+          "semantic_score": 0.6231
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "3.3 Finance Charges and Annual Percentage Rate (APR)",
+          "page": 2,
+          "relevance_score": 0.4754,
+          "semantic_score": 0.5899
+        }
+      ],
+      "precision_at_k": 0.5,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 0.8333,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 2,
+      "irrelevant_chunks_count": 2,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 2480,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_17",
+      "category": "direct_factual",
+      "question": "What are the minimum salary, CIBIL score, and age eligibility rules for a salaried personal loan?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.7062,
+      "top_relevance_score": 0.6589,
+      "retrieval_latency_ms": 101.04,
+      "retrieved_sources": [
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 2: Borrower Eligibility Criteria — 2.1 Age and Nationality",
+          "page": 1,
+          "relevance_score": 0.6589,
+          "semantic_score": 0.6264
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 15,
+          "relevance_score": 0.6094,
+          "semantic_score": 0.7062
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 12,
+          "relevance_score": 0.5828,
+          "semantic_score": 0.67
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 12,
+          "relevance_score": 0.4651,
+          "semantic_score": 0.5989
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 4,
+      "irrelevant_chunks_count": 0,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 2415,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_18",
+      "category": "numerical",
+      "question": "What is the personal loan processing fee and EMI bounce charge?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6571,
+      "top_relevance_score": 0.7141,
+      "retrieval_latency_ms": 70.32,
+      "retrieved_sources": [
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 20,
+          "relevance_score": 0.7141,
+          "semantic_score": 0.6571
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 21: Master Schedule of Personal Loan Fees and Charges",
+          "page": 9,
+          "relevance_score": 0.6823,
+          "semantic_score": 0.5543
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 19,
+          "relevance_score": 0.666,
+          "semantic_score": 0.6384
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 21: Master Schedule of Personal Loan Fees and Charges",
+          "page": 9,
+          "relevance_score": 0.6027,
+          "semantic_score": 0.5118
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 4,
+      "irrelevant_chunks_count": 0,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 2532,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_19",
+      "category": "conditional",
+      "question": "What is the customer fraud liability if reported within 3 calendar days versus between 4 to 7 calendar days?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6205,
+      "top_relevance_score": 0.7039,
+      "retrieval_latency_ms": 65.03,
+      "retrieved_sources": [
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 5: Electronic Fraud & Zero Liability Policy",
+          "page": 2,
+          "relevance_score": 0.7039,
+          "semantic_score": 0.531
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 20,
+          "relevance_score": 0.6892,
+          "semantic_score": 0.6104
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 5: Electronic Fraud & Zero Liability Policy",
+          "page": 2,
+          "relevance_score": 0.5766,
+          "semantic_score": 0.6205
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 3: Merchant Disputes, Chargebacks, and Provisional Credit",
+          "page": 2,
+          "relevance_score": 0.4246,
+          "semantic_score": 0.4745
+        }
+      ],
+      "precision_at_k": 0.75,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 3,
+      "irrelevant_chunks_count": 1,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 1896,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_20",
+      "category": "direct_factual",
+      "question": "What are the Video KYC agent operating hours and required prerequisites?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6892,
+      "top_relevance_score": 0.7685,
+      "retrieval_latency_ms": 63.39,
+      "retrieved_sources": [
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 3: Video KYC Process, Timings, and Prerequisites",
+          "page": 2,
+          "relevance_score": 0.7685,
+          "semantic_score": 0.6892
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 23,
+          "relevance_score": 0.6139,
+          "semantic_score": 0.6635
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 13,
+          "relevance_score": 0.4868,
+          "semantic_score": 0.5331
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 22,
+          "relevance_score": 0.4221,
+          "semantic_score": 0.4852
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 4,
+      "irrelevant_chunks_count": 0,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 2610,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_21",
+      "category": "paraphrased",
+      "question": "How long of no transactions makes a FinBase account dormant, and how can I reactivate it?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.7736,
+      "top_relevance_score": 0.794,
+      "retrieval_latency_ms": 66.0,
+      "retrieved_sources": [
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 4: Account Inactivity, Dormancy, and Reactivation",
+          "page": 2,
+          "relevance_score": 0.794,
+          "semantic_score": 0.7736
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 21,
+          "relevance_score": 0.6112,
+          "semantic_score": 0.5597
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 20,
+          "relevance_score": 0.6054,
+          "semantic_score": 0.6455
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 6: Emergency Account & Card Blocking Protocols",
+          "page": 2,
+          "relevance_score": 0.4607,
+          "semantic_score": 0.5636
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 4,
+      "irrelevant_chunks_count": 0,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 2136,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_22",
+      "category": "multi_document",
+      "question": "What are the transaction limits on a Minimum KYC account and what unlocks personal loans and credit cards?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.7291,
+      "top_relevance_score": 0.7875,
+      "retrieval_latency_ms": 63.69,
+      "retrieved_sources": [
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 1: Customer Identification and KYC Tiers",
+          "page": 1,
+          "relevance_score": 0.7875,
+          "semantic_score": 0.7018
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 17,
+          "relevance_score": 0.6167,
+          "semantic_score": 0.7291
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 22,
+          "relevance_score": 0.4891,
+          "semantic_score": 0.548
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 20,
+          "relevance_score": 0.4665,
+          "semantic_score": 0.5155
+        }
+      ],
+      "precision_at_k": 0.5,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 2,
+      "irrelevant_chunks_count": 2,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 2483,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_23",
+      "category": "multi_document",
+      "question": "How does a 1-year regular Fixed Deposit interest rate compare with the top FinBase Digital Savings Account interest slab?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6823,
+      "top_relevance_score": 0.628,
+      "retrieval_latency_ms": 92.73,
+      "retrieved_sources": [
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 2: Tiered Savings Account Interest Rate Slabs",
+          "page": 2,
+          "relevance_score": 0.628,
+          "semantic_score": 0.5847
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.617,
+          "semantic_score": 0.6823
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.6044,
+          "semantic_score": 0.6608
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.5993,
+          "semantic_score": 0.6537
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 4,
+      "irrelevant_chunks_count": 0,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 1773,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_24a",
+      "category": "follow_up",
+      "question": "What is the interest rate on a one-year FD?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6081,
+      "top_relevance_score": 0.7236,
+      "retrieval_latency_ms": 80.22,
+      "retrieved_sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 2: Premature Liquidation and Penalties",
+          "page": 2,
+          "relevance_score": 0.7236,
+          "semantic_score": 0.574
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.6748,
+          "semantic_score": 0.6081
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.6718,
+          "semantic_score": 0.6072
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.6704,
+          "semantic_score": 0.6052
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 0.8787,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 4,
+      "irrelevant_chunks_count": 0,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 2083,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_24b",
+      "category": "follow_up",
+      "question": "What about senior citizens?",
+      "rewritten_query": "What is the interest rate on a one-year FD? — Follow-up: What about senior citizens?",
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.7534,
+      "top_relevance_score": 0.771,
+      "retrieval_latency_ms": 131.22,
+      "retrieved_sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 2,
+          "relevance_score": 0.771,
+          "semantic_score": 0.7534
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 16,
+          "relevance_score": 0.7284,
+          "semantic_score": 0.6487
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.6812,
+          "semantic_score": 0.6609
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.6802,
+          "semantic_score": 0.6604
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "hit_rate_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "ndcg_at_k": 1.0,
+      "context_precision": 1.0,
+      "context_recall": 1.0,
+      "section_hit": 1.0,
+      "relevant_chunks_count": 4,
+      "irrelevant_chunks_count": 0,
+      "tail_slots_5_6_irrelevant": 0,
+      "context_chars": 2025,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_25",
+      "category": "unanswerable",
+      "question": "Does FinBase offer a 30-year home loan?",
+      "rewritten_query": null,
+      "expected_abstention": true,
+      "sufficient_context_predicted": false,
+      "top_semantic_score": 0.652,
+      "top_relevance_score": 0.6791,
+      "retrieval_latency_ms": 89.02,
+      "retrieved_sources": [
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 19,
+          "relevance_score": 0.6791,
+          "semantic_score": 0.652
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 3: Loan Quantums, Slabs, and Tenure Options",
+          "page": 2,
+          "relevance_score": 0.6293,
+          "semantic_score": 0.4944
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 22: Explicit Product Exclusions & Unsupported Services Policy",
+          "page": 8,
+          "relevance_score": 0.5494,
+          "semantic_score": 0.5573
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 3: Loan Quantums, Slabs, and Tenure Options",
+          "page": 2,
+          "relevance_score": 0.5462,
+          "semantic_score": 0.4461
+        }
+      ],
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_26",
+      "category": "unanswerable",
+      "question": "What is FinBase's health insurance policy premium and cashless hospital network coverage?",
+      "rewritten_query": null,
+      "expected_abstention": true,
+      "sufficient_context_predicted": false,
+      "top_semantic_score": 0.4734,
+      "top_relevance_score": 0.3699,
+      "retrieval_latency_ms": 81.07,
+      "retrieved_sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 22: Explicit Product Exclusions & Unsupported Services Policy",
+          "page": 8,
+          "relevance_score": 0.3699,
+          "semantic_score": 0.4734
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "FinBase Personal Loans Master Policy & Operational Manual",
+          "page": 1,
+          "relevance_score": 0.3495,
+          "semantic_score": 0.4166
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "1.1 FinBase Neo Credit Card (Lifetime Free)",
+          "page": 1,
+          "relevance_score": 0.3407,
+          "semantic_score": 0.4732
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 1: Executive Summary & Objective",
+          "page": 1,
+          "relevance_score": 0.3274,
+          "semantic_score": 0.4136
+        }
+      ],
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_27",
+      "category": "unanswerable",
+      "question": "What is FinBase's current stock price on the National Stock Exchange?",
+      "rewritten_query": null,
+      "expected_abstention": true,
+      "sufficient_context_predicted": false,
+      "top_semantic_score": 0.5392,
+      "top_relevance_score": 0.4513,
+      "retrieval_latency_ms": 62.44,
+      "retrieved_sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 22: Explicit Product Exclusions & Unsupported Services Policy",
+          "page": 8,
+          "relevance_score": 0.4513,
+          "semantic_score": 0.5082
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 24,
+          "relevance_score": 0.4458,
+          "semantic_score": 0.5326
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 17,
+          "relevance_score": 0.4242,
+          "semantic_score": 0.5392
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "FinBase Fixed Deposits & Wealth Products Master Guidelines",
+          "page": 1,
+          "relevance_score": 0.335,
+          "semantic_score": 0.4653
+        }
+      ],
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_28",
+      "category": "unanswerable",
+      "question": "Does FinBase provide car loans for electric vehicles?",
+      "rewritten_query": null,
+      "expected_abstention": true,
+      "sufficient_context_predicted": false,
+      "top_semantic_score": 0.5325,
+      "top_relevance_score": 0.6298,
+      "retrieval_latency_ms": 108.54,
+      "retrieved_sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 22: Explicit Product Exclusions & Unsupported Services Policy",
+          "page": 8,
+          "relevance_score": 0.6298,
+          "semantic_score": 0.5319
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 1: Executive Summary & Objective",
+          "page": 1,
+          "relevance_score": 0.5203,
+          "semantic_score": 0.5325
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 19,
+          "relevance_score": 0.4722,
+          "semantic_score": 0.4752
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 21,
+          "relevance_score": 0.437,
+          "semantic_score": 0.5253
+        }
+      ],
+      "abstention_gate_correct": true
+    }
+  ],
+  "live_llm_metrics": {
+    "aggregated": {
+      "answer_correctness": {
+        "mean": 0.8499,
+        "std": 0.0052,
+        "min": 0.8425,
+        "max": 0.8542
+      },
+      "groundedness": {
+        "mean": 1.0,
+        "std": 0.0,
+        "min": 1.0,
+        "max": 1.0
+      },
+      "citation_accuracy": {
+        "mean": 0.9655,
+        "std": 0.0,
+        "min": 0.9655,
+        "max": 0.9655
+      },
+      "extraneous_citation_rate": {
+        "mean": 0.04,
+        "std": 0.0,
+        "min": 0.04,
+        "max": 0.04
+      },
+      "avg_extraneous_citations_per_query": {
+        "mean": 0.04,
+        "std": 0.0,
+        "min": 0.04,
+        "max": 0.04
+      },
+      "avg_citations_per_query": {
+        "mean": 2.76,
+        "std": 0.0,
+        "min": 2.76,
+        "max": 2.76
+      },
+      "completeness": {
+        "mean": 0.9072,
+        "std": 0.0033,
+        "min": 0.9032,
+        "max": 0.9112
+      },
+      "numeric_preservation_rate": {
+        "mean": 0.8987,
+        "std": 0.0054,
+        "min": 0.892,
+        "max": 0.9053
+      },
+      "condition_preservation_rate": {
+        "mean": 0.92,
+        "std": 0.0,
+        "min": 0.92,
+        "max": 0.92
+      },
+      "abstention_accuracy": {
+        "mean": 0.9655,
+        "std": 0.0,
+        "min": 0.9655,
+        "max": 0.9655
+      },
+      "hallucination_or_unsupported_rate": {
+        "mean": 0.0,
+        "std": 0.0,
+        "min": 0.0,
+        "max": 0.0
+      },
+      "avg_total_latency_ms": {
+        "mean": 3235.1167,
+        "std": 70.471,
+        "min": 3137.92,
+        "max": 3302.79
+      },
+      "p95_total_latency_ms": {
+        "mean": 7401.15,
+        "std": 746.764,
+        "min": 6513.74,
+        "max": 8340.7
+      }
+    },
+    "api_telemetry_totals": {
+      "api_attempts": 76,
+      "successful_requests": 75,
+      "failed_requests": 0,
+      "internal_retries": 1,
+      "outer_eval_retries": 0,
+      "total_retries": 1,
+      "rate_limit_429_errors": 0,
+      "service_503_errors": 1,
+      "timeout_errors": 0,
+      "other_errors": 0,
+      "api_failures_excluded_count": 0
+    },
+    "trials": [
+      {
+        "trial": 1,
+        "executed_at_utc": "2026-12-25T12:14:38.766688+00:00",
+        "runtime_seconds": 226.0,
+        "metrics": {
+          "answer_correctness": 0.8529,
+          "groundedness": 1.0,
+          "citation_accuracy": 0.9655,
+          "extraneous_citation_rate": 0.04,
+          "avg_extraneous_citations_per_query": 0.04,
+          "avg_citations_per_query": 2.76,
+          "completeness": 0.9112,
+          "numeric_preservation_rate": 0.9053,
+          "condition_preservation_rate": 0.92,
+          "abstention_accuracy": 0.9655,
+          "hallucination_or_unsupported_rate": 0.0,
+          "avg_total_latency_ms": 3302.79,
+          "p95_total_latency_ms": 8340.7
+        },
+        "evaluated_questions_count": 29,
+        "api_failures_excluded_count": 0,
+        "eval_23_grounded": false,
+        "eval_23_status": "succeeded",
+        "api_telemetry": {
+          "api_attempts": 26,
+          "successful_requests": 25,
+          "failed_requests": 0,
+          "retry_attempts": 1,
+          "rate_limit_429_errors": 0,
+          "service_503_errors": 1,
+          "timeout_errors": 0,
+          "other_errors": 0,
+          "outer_eval_retries": 0,
+          "total_retries": 1,
+          "api_failed_questions": 0,
+          "failed_429_questions": 0,
+          "failed_503_or_provider_questions": 0,
+          "failed_timeout_questions": 0,
+          "evaluated_questions_succeeded": 29,
+          "gate_abstained_without_llm_calls": 4,
+          "request_success_rate": 1.0
+        },
+        "per_question": [
+          {
+            "id": "eval_01",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8459,
+            "semantic_answer_similarity": 0.9918,
+            "completeness": 0.7,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 0.5,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_1.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "FinBase offers digital Fixed Deposits starting with a minimum deposit of ₹1,000 per booking.",
+            "total_latency_ms": 4667.59
+          },
+          {
+            "id": "eval_02",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.916,
+            "semantic_answer_similarity": 0.832,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_2.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 3,
+            "answer": "Under RBI and NPCI Harmonization of TAT guidelines, failed UPI transactions must be automatically reversed and credited back to the customer's account within **T+2 business days** (where T is the transaction date). \n\nIf the reversal takes longer than T+2 business days, FinBase compensates the customer ₹100 per calendar day of delay, calculated from the expiry of the T+2 window until the exact credit date, deposited directly into the customer's account without requiring any manual claim submission.",
+            "total_latency_ms": 4380.58
+          },
+          {
+            "id": "eval_03",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9827,
+            "semantic_answer_similarity": 0.9655,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_3.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "The FinBase Neo Credit Card offers a flat 1.0% unlimited cashback on all eligible retail POS and online e-commerce transactions. \n\nPlease note the following exclusions: fuel purchases, wallet reload transactions, cash withdrawals, and government utility payments do not earn cashback.",
+            "total_latency_ms": 2103.64
+          },
+          {
+            "id": "eval_04",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9861,
+            "semantic_answer_similarity": 0.9721,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_4.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "Yes, the FinBase Digital Savings Account operates on a 100% zero-balance structure. There is no Minimum Average Balance (MAB) requirement, and customers face zero penalty fees or account maintenance charges for maintaining a low or zero balance.",
+            "total_latency_ms": 9055.18
+          },
+          {
+            "id": "eval_05",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8545,
+            "semantic_answer_similarity": 0.709,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_5.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 4,
+            "answer": "Based on the FinBase Personal Loans policy, the foreclosure charges and rules are as follows:\n\n* **Before completing 24 months:** If the loan is closed prior to completing 24 months of the repayment tenure, the foreclosure charge is **3% of the outstanding principal** (plus 18% GST for retail borrowers under loan tier code PL-04).\n* **After completing 24 months:** If the loan is foreclosed after completing 24 months, the foreclosure charge is reduced to **1.5% of the outstanding principal** (plus 18% GST for retail borrowers under loan tier code PL-03).\n* **Lock-in period / Exception:** Full foreclosure is strictly **not permitted within the initial 6 months** from loan disbursal under any circumstances.\n* **How to apply:** Foreclosure requests can be initiated directly via the FinBase App under 'Loans -> Service Requests -> Foreclose Loan'.",
+            "total_latency_ms": 3749.46
+          },
+          {
+            "id": "eval_06",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9134,
+            "semantic_answer_similarity": 0.8267,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_6.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 4,
+            "answer": "FinBase accepts the following 5 Officially Valid Documents (OVD) for KYC:\n\n1. **Aadhaar Card** (Via UIDAI DigiLocker OTP or masked paper e-Aadhaar)\n2. **PAN Card** (Mandatory for credit cards, personal loans, and deposits exceeding ₹50,000)\n3. **Indian Passport** (Must be valid and unexpired)\n4. **Driving License** (Smart card or verifiable DigiLocker document)\n5. **Voter ID Card** (Issued by the Election Commission of India)",
+            "total_latency_ms": 3762.28
+          },
+          {
+            "id": "eval_07",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9499,
+            "semantic_answer_similarity": 0.8999,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_1.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 3,
+            "answer": "Based on the FinBase knowledge base, the TDS details for fixed deposit interest are as follows:\n\n* **TDS Threshold:** TDS is deducted at 10% if the total annual interest income across all deposits exceeds ₹40,000 in a financial year (₹50,000 for senior citizens).\n* **Non-PAN Penalty:** If a valid PAN is not linked to the customer account, TDS is statutorily deducted at 20%.",
+            "total_latency_ms": 11849.66
+          },
+          {
+            "id": "eval_08",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8525,
+            "semantic_answer_similarity": 0.705,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_1.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "Based on FinBase's Fixed Deposits policy, the penalties for premature liquidation are as follows:\n\n* **Within 7 days:** If a Fixed Deposit is closed prematurely within 7 days from the booking date, **zero interest** is payable under RBI regulations.\n* **After 7 days:** A penalty of **1.00%** is deducted from the contracted interest rate applicable for the period the Fixed Deposit actually remained open (the period the deposit actually ran).",
+            "total_latency_ms": 1555.42
+          },
+          {
+            "id": "eval_09",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8143,
+            "semantic_answer_similarity": 0.8287,
+            "completeness": 0.8,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 0.6667,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_1.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 4,
+            "answer": "Based on the FinBase knowledge base:\n\n* **Minimum 24K Digital Gold Purchase:** You can buy 24K 99.9% pure digital gold starting from as low as **₹10**.\n* **Minimum Mutual Fund SIP:** You can start a Mutual Fund Systematic Investment Plan (SIP) with as low as **₹100 per month**.",
+            "total_latency_ms": 3030.64
+          },
+          {
+            "id": "eval_10",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9572,
+            "semantic_answer_similarity": 0.9143,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_1.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "No, FinBase does not offer cryptocurrency trading or agricultural farmland loans. \n\nUnder Section 22 of FinBase's policy:\n* **Cryptocurrency & Virtual Digital Assets:** FinBase explicitly does **NOT** provide cryptocurrency trading, Bitcoin/Ethereum wallets, or virtual digital asset exchange facilities.\n* **Agricultural Property Loans:** FinBase explicitly does **NOT** offer loans against agricultural farmland or rural mortgage loans.",
+            "total_latency_ms": 5612.24
+          },
+          {
+            "id": "eval_11",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.822,
+            "semantic_answer_similarity": 0.844,
+            "completeness": 0.8,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 0.6667,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_2.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "During the first 24 hours after resetting your UPI PIN, a security cooling period restricts outward UPI payments to a maximum cumulative limit of ₹5,000. The full daily limit automatically unlocks exactly 24 hours after the PIN registration.",
+            "total_latency_ms": 2647.84
+          },
+          {
+            "id": "eval_12",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8898,
+            "semantic_answer_similarity": 0.7796,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_2.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 3,
+            "answer": "Based on the FinBase knowledge base:\n\n* **UPI Response Code U69:** \n  * It indicates a temporary network timeout between the switch and the beneficiary bank (or an NPCI timeout). \n  * If your account has been debited, auto-reversal initiates within **T+2 days**.\n  * The dispute turnaround time is **48 business hours**, and the recommended action is to check your transaction status in 10 minutes.\n\n* **IMPS Technical Reversal SLA:**\n  * Regulatory SLA: **T + 1 Day**\n  * FinBase Standard SLA: **T + 1 Business Day**\n  * Customer Compensation if Delayed: **₹100 per day** beyond T+1.",
+            "total_latency_ms": 4194.81
+          },
+          {
+            "id": "eval_13",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9487,
+            "semantic_answer_similarity": 0.8975,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_3.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 4,
+            "answer": "Here is the comparison of the FinBase Luxe and FinBase Metal credit cards based on the provided FinBase knowledge base:\n\n### **FinBase Luxe Credit Card**\n* **Annual Fee:** ₹999 + GST (specifically noted as 18% GST).\n* **Waiver Threshold:** The annual fee is 100% waived for subsequent years if the total annual card spend exceeds ₹1,20,000 in the preceding membership year (or waived at ₹1.2L spend).\n* **Foreign Currency Markup:** 1.50% on all international and foreign currency payments (noted with \"+ GST\" in the fee schedule).\n\n### **FinBase Metal Credit Card**\n* **Annual Fee:** ₹4,999 + GST (specifically noted as 18% GST).\n* **Waiver Threshold:** The annual fee is waived upon crossing ₹5,00,000 in annual retail spending.\n* **Foreign Currency Markup:** 1.00% on international transactions (noted with \"+ GST\" in the fee schedule).\n\nIf you have any further questions or require additional details, please feel free to ask!",
+            "total_latency_ms": 2388.13
+          },
+          {
+            "id": "eval_14",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9043,
+            "semantic_answer_similarity": 0.8086,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_3.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 4,
+            "answer": "**Minimum Amount Due (MAD) Calculation:**\nThe Minimum Amount Due (MAD) is calculated as 5% of the total outstanding balance, or ₹250 (whichever is higher/greater), plus all applicable taxes, EMI installments, and overdue amounts from prior billing cycles.\n\n**Finance Charges on Unpaid Balances:**\nUnpaid statement balances attract finance charges (interest) at the rate of 3.49% per month (effective 41.88% per annum), calculated from the transaction date until full realization. Paying only the Minimum Amount Due keeps the account in good standing with credit bureaus, but it will attract these finance charges on the remaining unpaid balance.",
+            "total_latency_ms": 2351.25
+          },
+          {
+            "id": "eval_15",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8225,
+            "semantic_answer_similarity": 0.6449,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_4.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 4,
+            "answer": "FinBase calculates interest on daily end-of-day balances, which is credited quarterly to the account on March 31, June 30, September 30, and December 31. The tiered savings account interest rates and slabs are as follows:\n\n* **Up to ₹1,00,000:** 3.50% p.a. (calculated on daily ledger closing balance)\n* **Above ₹1,00,000 and up to ₹10,00,000:** 6.00% p.a. (calculated on the incremental balance above ₹1 Lakh)\n* **Above ₹10,00,000:** 7.00% p.a. (calculated on the incremental balance above ₹10 Lakhs)",
+            "total_latency_ms": 1613.9
+          },
+          {
+            "id": "eval_16",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.948,
+            "semantic_answer_similarity": 0.896,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_3.pdf",
+              "sample_4.pdf"
+            ],
+            "extraneous_cited_documents": [
+              "sample_3.pdf"
+            ],
+            "citations_count": 4,
+            "answer": "For FinBase Savings Accounts, the free ATM cash withdrawal limits and subsequent fees are as follows:\n\n* **FinBase Partner ATMs:** 5 free cash withdrawals per calendar month.\n* **Non-Partner ATMs:** 3 free withdrawals per month in metro cities, and 5 free withdrawals per month in non-metro locations.\n\n**Fees after the free limit:**\nSubsequent ATM cash withdrawals beyond the free allowance incur a fee of ₹21 + 18% GST per transaction.",
+            "total_latency_ms": 7268.97
+          },
+          {
+            "id": "eval_17",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.6546,
+            "semantic_answer_similarity": 0.8292,
+            "completeness": 0.48,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 0.8,
+            "condition_preservation": 0.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_5.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 3,
+            "answer": "Based on the FinBase personal loan policy, here are the eligibility rules for salaried applicants:\n\n* **Minimum Salary:** Salaried applicants must have a minimum net monthly in-hand salary of ₹25,000 credited directly to their bank account (applicable to retail borrowers under loan tier code PL-01). Any deviation requires approval from a Risk Level 1 Underwriting Manager.\n* **CIBIL Score:** A minimum bureau credit score (CIBIL or Experian) of 720 is required (applicable to retail borrowers under loan tier code PL-02). Any deviation requires approval from a Risk Level 3 Underwriting Manager.\n* **Age:** Applicants must be Indian citizens residing within Indian territorial boundaries at the time of application, with a minimum age of 21 years completed at the date of loan application submission. The maximum age is 58 years at loan application or 60 years at the scheduled loan maturity date, whichever is earlier.",
+            "total_latency_ms": 2353.78
+          },
+          {
+            "id": "eval_18",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9434,
+            "semantic_answer_similarity": 0.8867,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_5.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 3,
+            "answer": "Based on the FinBase knowledge base, here are the details for the personal loan processing fee and EMI bounce charges:\n\n**Processing Fee:**\n* **Loan Tier Code PL-01:** 1.5% of the sanctioned loan amount + 18% GST (minimum ₹1,000, maximum ₹15,000).\n* **Master Schedule / Standard Charge:** 1.5% of the loan amount (Minimum ₹1,000, Maximum ₹15,000) with 18% GST extra. This fee is non-refundable.\n\n**EMI / Mandate / Cheque Bounce Charge:**\n* **Loan Tier Code PL-02:** An EMI bounce attracts a bounce charge of ₹500 + GST, along with a penal interest of 2% per month on the overdue EMI amount until paid.\n* **Master Schedule / Standard Charge:** ₹500 per bounce (18% GST extra), which is incurred upon payment failure.",
+            "total_latency_ms": 3284.97
+          },
+          {
+            "id": "eval_19",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8951,
+            "semantic_answer_similarity": 0.7902,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_6.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "Based on FinBase's policy:\n\n* **Reported within 3 calendar days:** You have **Zero Liability (100% refund)**. This applies when unauthorized fraud occurs due to contributory negligence, fraud, or deficiency on the part of FinBase, or in third-party breaches when you notify FinBase within 3 calendar days of receiving the transaction alert.\n* **Reported between 4 to 7 calendar days:** Your customer liability is **capped at ₹5,000** (or the transaction value, whichever is lower).",
+            "total_latency_ms": 2696.53
+          },
+          {
+            "id": "eval_20",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9226,
+            "semantic_answer_similarity": 0.8452,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_6.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "Based on FinBase's knowledge base, here are the operating hours and prerequisites for Video KYC:\n\n**Operating Hours:**\n* Video KYC agents are available **Monday through Saturday from 9:00 AM to 8:00 PM IST** (closed on national holidays).\n\n**Prerequisites for the Customer:**\n* **Original physical PAN card** in hand (laminated original card; screenshots, photocopies, or digital scans on screens are strictly rejected).\n* A blank white sheet of paper and a black or blue pen for live on-camera signature capture.\n* High-speed internet connection and an active smartphone/laptop camera and microphone.\n* Device geolocation (GPS) must be enabled to verify physical presence within India during the video session.",
+            "total_latency_ms": 1233.0
+          },
+          {
+            "id": "eval_21",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9521,
+            "semantic_answer_similarity": 0.9043,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_6.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 3,
+            "answer": "An account automatically transitions to dormant status if there are no customer-initiated financial transactions for **24 continuous months** (note that an account is first classified as inactive after **12 continuous months** of no customer-initiated financial transactions).\n\nTo reactivate a dormant account, please note that reactivation cannot be performed over phone support. You must complete a 1-minute digital re-KYC self-declaration and video verification via the FinBase App.",
+            "total_latency_ms": 4137.25
+          },
+          {
+            "id": "eval_22",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9442,
+            "semantic_answer_similarity": 0.8884,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_6.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "Based on the FinBase knowledge base, here are the details for Minimum KYC accounts and unlocking personal loans and credit cards:\n\n**Transaction Limits on a Minimum KYC Account:**\n* **Monthly credit transaction limit:** ₹10,000\n* **Annual cumulative limit:** ₹1,00,000\n* **Validity:** Strictly valid for 12 months, within which Full Video KYC must be completed to prevent account restriction.\n\n**Unlocking Personal Loans and Credit Cards:**\n* Personal loans and credit cards are unlocked by completing **Full KYC** (via Video KYC or in-person verification), which removes all balance and transaction limits and also unlocks wealth management.",
+            "total_latency_ms": 1678.62
+          },
+          {
+            "id": "eval_23",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": false,
+            "answer_correctness": 0.0,
+            "semantic_answer_similarity": 0.1814,
+            "completeness": 0.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 0.0,
+            "condition_preservation": 0.0,
+            "citation_match": 0.0,
+            "cited_documents": [],
+            "extraneous_cited_documents": [],
+            "citations_count": 0,
+            "answer": "I couldn't find information about this service in the supplied FinBase knowledge base. Please contact FinBase customer support for clarification.",
+            "total_latency_ms": 3113.48
+          },
+          {
+            "id": "eval_24a",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8519,
+            "semantic_answer_similarity": 0.7037,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_1.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "For a Fixed Deposit with a tenure of **1 year to less than 2 years**, the interest rates are as follows:\n\n* **Regular Customer Rate:** 7.50% p.a.\n* **Senior Citizen Rate (60+ yrs):** 8.00% p.a.\n* **Compounding Frequency:** Quarterly Compounded",
+            "total_latency_ms": 3630.1
+          },
+          {
+            "id": "eval_24b",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.7508,
+            "semantic_answer_similarity": 0.5016,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_1.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 3,
+            "answer": "For senior citizens (aged 60 and above), FinBase offers an additional interest rate of **0.50% p.a.** across all deposit tenures. \n\nSpecifically, for a **1-year to less than 2-year** Fixed Deposit:\n* **Senior Citizen Rate (60+ yrs):** 8.00% p.a. (an extra 0.50% p.a. over the regular rate of 7.50% p.a.).\n* **Compounding Frequency:** Quarterly Compounded.",
+            "total_latency_ms": 3235.02
+          },
+          {
+            "id": "eval_25",
+            "expected_abstention": true,
+            "llm_status": "gate_abstained",
+            "excluded_from_success_metrics": false,
+            "abstained": true,
+            "sources_count": 0,
+            "correct": true,
+            "answer": "I couldn't find information about this service in the supplied FinBase knowledge base. Please contact FinBase customer support for clarification.",
+            "total_latency_ms": 38.64
+          },
+          {
+            "id": "eval_26",
+            "expected_abstention": true,
+            "llm_status": "gate_abstained",
+            "excluded_from_success_metrics": false,
+            "abstained": true,
+            "sources_count": 0,
+            "correct": true,
+            "answer": "I couldn't find information about this service in the supplied FinBase knowledge base. Please contact FinBase customer support for clarification.",
+            "total_latency_ms": 55.35
+          },
+          {
+            "id": "eval_27",
+            "expected_abstention": true,
+            "llm_status": "gate_abstained",
+            "excluded_from_success_metrics": false,
+            "abstained": true,
+            "sources_count": 0,
+            "correct": true,
+            "answer": "I couldn't find information about this service in the supplied FinBase knowledge base. Please contact FinBase customer support for clarification.",
+            "total_latency_ms": 50.48
+          },
+          {
+            "id": "eval_28",
+            "expected_abstention": true,
+            "llm_status": "gate_abstained",
+            "excluded_from_success_metrics": false,
+            "abstained": true,
+            "sources_count": 0,
+            "correct": true,
+            "answer": "I couldn't find information about this service in the supplied FinBase knowledge base. Please contact FinBase customer support for clarification.",
+            "total_latency_ms": 42.18
+          }
+        ]
+      },
+      {
+        "trial": 2,
+        "executed_at_utc": "2026-12-25T12:18:23.341467+00:00",
+        "runtime_seconds": 224.57,
+        "metrics": {
+          "answer_correctness": 0.8425,
+          "groundedness": 1.0,
+          "citation_accuracy": 0.9655,
+          "extraneous_citation_rate": 0.04,
+          "avg_extraneous_citations_per_query": 0.04,
+          "avg_citations_per_query": 2.76,
+          "completeness": 0.9032,
+          "numeric_preservation_rate": 0.892,
+          "condition_preservation_rate": 0.92,
+          "abstention_accuracy": 0.9655,
+          "hallucination_or_unsupported_rate": 0.0,
+          "avg_total_latency_ms": 3264.64,
+          "p95_total_latency_ms": 6513.74
+        },
+        "evaluated_questions_count": 29,
+        "api_failures_excluded_count": 0,
+        "eval_23_grounded": false,
+        "eval_23_status": "succeeded",
+        "api_telemetry": {
+          "api_attempts": 25,
+          "successful_requests": 25,
+          "failed_requests": 0,
+          "retry_attempts": 0,
+          "rate_limit_429_errors": 0,
+          "service_503_errors": 0,
+          "timeout_errors": 0,
+          "other_errors": 0,
+          "outer_eval_retries": 0,
+          "total_retries": 0,
+          "api_failed_questions": 0,
+          "failed_429_questions": 0,
+          "failed_503_or_provider_questions": 0,
+          "failed_timeout_questions": 0,
+          "evaluated_questions_succeeded": 29,
+          "gate_abstained_without_llm_calls": 4,
+          "request_success_rate": 1.0
+        },
+        "per_question": [
+          {
+            "id": "eval_01",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8459,
+            "semantic_answer_similarity": 0.9918,
+            "completeness": 0.7,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 0.5,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_1.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "FinBase offers digital Fixed Deposits starting with a minimum deposit of ₹1,000 per booking.",
+            "total_latency_ms": 5764.31
+          },
+          {
+            "id": "eval_02",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8358,
+            "semantic_answer_similarity": 0.6717,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_2.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 3,
+            "answer": "Under FinBase's policy for failed transactions, the mandatory auto-reversal and credit back to the customer's account must happen within **T+2 business days** (where T is the transaction date), in accordance with RBI and NPCI Harmonization of TAT guidelines. \n\nIf the reversal takes longer than T+2 business days, FinBase compensates the customer ₹100 per calendar day of delay, which is deposited directly into the customer's account without requiring any manual claim submission.",
+            "total_latency_ms": 1114.4
+          },
+          {
+            "id": "eval_03",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9431,
+            "semantic_answer_similarity": 0.8862,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_3.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "For the FinBase Neo Credit Card, the rewards and cashback details are as follows:\n\n* **Cashback Rate:** Flat 1.0% unlimited cashback on all eligible retail POS and online e-commerce transactions.\n* **Exclusions:** Fuel purchases, wallet reload transactions, cash withdrawals, and government utility payments do not earn cashback.",
+            "total_latency_ms": 1341.7
+          },
+          {
+            "id": "eval_04",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9861,
+            "semantic_answer_similarity": 0.9721,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_4.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "Yes, the FinBase Digital Savings Account operates on a 100% zero-balance structure. There is no Minimum Average Balance (MAB) requirement, and customers face zero penalty fees or account maintenance charges for maintaining a low or zero balance.",
+            "total_latency_ms": 2882.39
+          },
+          {
+            "id": "eval_05",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8623,
+            "semantic_answer_similarity": 0.7246,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_5.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 4,
+            "answer": "Based on the FinBase Personal Loans policy, the foreclosure charges and rules are as follows:\n\n* **Before completing 24 months:** If the loan is closed prior to completing 24 months of the repayment tenure (such as at 18 months), the foreclosure charge is **3%** of the outstanding principal (plus 18% GST for certain retail borrowers under tier code PL-04). \n* **After completing 24 months:** If the loan is foreclosed after completing 24 months, the foreclosure charge is reduced to **1.5%** of the outstanding principal (plus 18% GST for retail borrowers under tier code PL-03).\n* **Lock-in period / Restrictions:** Full foreclosure is strictly not permitted within the initial 6 months from loan disbursal under any circumstances.\n* **How to apply:** Foreclosure requests can be initiated directly via the FinBase App under 'Loans -> Service Requests -> Foreclose Loan'.",
+            "total_latency_ms": 4032.97
+          },
+          {
+            "id": "eval_06",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8874,
+            "semantic_answer_similarity": 0.7747,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_6.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 4,
+            "answer": "In accordance with FinBase's KYC policy, the following 5 Officially Valid Documents (OVD) are accepted for identity and address verification:\n\n1. **Aadhaar Card** (Via UIDAI DigiLocker OTP or masked paper e-Aadhaar)\n2. **PAN Card** (Mandatory for credit cards, personal loans, and deposits exceeding ₹50,000)\n3. **Indian Passport** (Must be valid and unexpired)\n4. **Driving License** (Smart card or verifiable DigiLocker document)\n5. **Voter ID Card** (Issued by the Election Commission of India)",
+            "total_latency_ms": 1883.22
+          },
+          {
+            "id": "eval_07",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9499,
+            "semantic_answer_similarity": 0.8999,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_1.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 3,
+            "answer": "Based on the FinBase knowledge base, the TDS details for fixed deposit interest are as follows:\n\n* **TDS Threshold:** TDS is deducted at 10% if the total annual interest income across all deposits exceeds ₹40,000 in a financial year (₹50,000 for senior citizens).\n* **Non-PAN Penalty:** If a valid PAN is not linked to the customer account, TDS is statutorily deducted at 20%.",
+            "total_latency_ms": 3396.28
+          },
+          {
+            "id": "eval_08",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.884,
+            "semantic_answer_similarity": 0.7681,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_1.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "Based on the FinBase knowledge base, the premature withdrawal penalties for a Fixed Deposit are as follows:\n\n* **Within 7 days (closed prematurely within 7 days from the booking date):** **Zero interest** is payable under RBI regulations.\n* **After 7 days:** A penalty of **1.00%** is deducted from the contracted interest rate applicable for the period the FD actually remained open (or the period the deposit actually ran).",
+            "total_latency_ms": 3117.19
+          },
+          {
+            "id": "eval_09",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8187,
+            "semantic_answer_similarity": 0.8374,
+            "completeness": 0.8,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 0.6667,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_1.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 4,
+            "answer": "Based on the FinBase knowledge base:\n\n* **Minimum 24K Digital Gold Purchase:** You can buy 24K 99.9% pure digital gold starting from as low as **₹10**.\n* **Minimum Monthly Mutual Fund SIP:** You can start a Mutual Fund Systematic Investment Plan (SIP) with as low as **₹100 per month**.",
+            "total_latency_ms": 1538.02
+          },
+          {
+            "id": "eval_10",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9547,
+            "semantic_answer_similarity": 0.9095,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_1.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "No, FinBase does not offer cryptocurrency trading or agricultural farmland loans. \n\nSpecifically:\n- **Cryptocurrency & Virtual Digital Assets:** FinBase does **NOT** provide cryptocurrency trading, Bitcoin/Ethereum wallets, or virtual digital asset exchange facilities.\n- **Agricultural Property Loans:** FinBase does **NOT** offer loans against agricultural farmland or rural mortgage loans.",
+            "total_latency_ms": 5124.28
+          },
+          {
+            "id": "eval_11",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.822,
+            "semantic_answer_similarity": 0.844,
+            "completeness": 0.8,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 0.6667,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_2.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "During the first 24 hours after resetting your UPI PIN, a security cooling period restricts outward UPI payments to a maximum cumulative limit of ₹5,000. The full daily limit automatically unlocks exactly 24 hours after the PIN registration.",
+            "total_latency_ms": 1009.2
+          },
+          {
+            "id": "eval_12",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8963,
+            "semantic_answer_similarity": 0.7927,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_2.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 3,
+            "answer": "Based on the provided FinBase knowledge base:\n\n* **UPI Response Code U69:** \n  * It indicates a temporary network timeout between the switch and the beneficiary bank (or an NPCI timeout). \n  * If your account has been debited, an auto-reversal initiates within T+2 days, and the dispute turnaround time is 48 business hours. \n  * The customer message associated with this is \"Processing payment\", and the recommended action is to check the status in 10 minutes.\n\n* **IMPS Technical Reversal SLA:**\n  * **Regulatory SLA:** T + 1 Day\n  * **FinBase Standard SLA:** T + 1 Business Day\n  * **Customer Compensation if Delayed:** ₹100 per day beyond T+1.",
+            "total_latency_ms": 3234.43
+          },
+          {
+            "id": "eval_13",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9237,
+            "semantic_answer_similarity": 0.8475,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_3.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 4,
+            "answer": "Here is the comparison of the annual fee, waiver threshold, and foreign currency markup for the FinBase Luxe and FinBase Metal credit cards based on the FinBase knowledge base:\n\n* **FinBase Luxe Credit Card**\n  * **Annual Fee:** ₹999 + GST (specifically ₹999 + 18% GST).\n  * **Waiver Threshold:** 100% waived for subsequent years if total annual card spend exceeds ₹1,20,000 (or ₹1.2L) in the preceding membership year.\n  * **Foreign Currency Markup Fee:** 1.50% (or 1.50% + GST as noted in the master schedule) on all international and foreign currency payments.\n\n* **FinBase Metal Credit Card**\n  * **Annual Fee:** ₹4,999 + GST (specifically ₹4,999 + 18% GST).\n  * **Waiver Threshold:** Waived upon crossing ₹5,00,000 (or ₹5L) in annual retail spending.\n  * **Foreign Currency Markup Fee:** 1.00% (or 1.00% + GST) on international transactions.",
+            "total_latency_ms": 4842.37
+          },
+          {
+            "id": "eval_14",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8247,
+            "semantic_answer_similarity": 0.6495,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_3.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 4,
+            "answer": "Based on the FinBase knowledge base, here is how the Minimum Amount Due and finance charges are calculated for credit cards:\n\n**Minimum Amount Due (MAD) Calculation:**\n* MAD is calculated as 5% of the total outstanding balance, or ₹250 (whichever is higher/greater), plus all applicable taxes, EMI installments, and overdue amounts from prior cycles.\n* Paying only the Minimum Amount Due keeps the account in good standing with credit bureaus, but it attracts finance charges on the remaining unpaid balance.\n\n**Finance Charges on Unpaid Balances:**\n* Unpaid statement balances attract interest at the rate of 3.49% per month (effective 41.88% per annum), calculated from the transaction date until full realization. \n* Note that cash advances from ATMs do not enjoy any grace period; interest for cash withdrawals accrues from the timestamp of the withdrawal at the same rate of 3.49% per month.",
+            "total_latency_ms": 5444.14
+          },
+          {
+            "id": "eval_15",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8221,
+            "semantic_answer_similarity": 0.6442,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_4.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 4,
+            "answer": "FinBase calculates interest on daily end-of-day balances, which is credited quarterly on March 31, June 30, September 30, and December 31. The tiered savings account interest rate slabs and calculation basis are as follows:\n\n* **Up to ₹1,00,000:** 3.50% p.a. (calculated on the daily ledger closing balance)\n* **Above ₹1,00,000 and up to ₹10,00,000:** 6.00% p.a. (calculated on the incremental balance above ₹1 Lakh)\n* **Above ₹10,00,000:** 7.00% p.a. (calculated on the incremental balance above ₹10 Lakhs)",
+            "total_latency_ms": 4629.37
+          },
+          {
+            "id": "eval_16",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9537,
+            "semantic_answer_similarity": 0.9074,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_3.pdf",
+              "sample_4.pdf"
+            ],
+            "extraneous_cited_documents": [
+              "sample_3.pdf"
+            ],
+            "citations_count": 4,
+            "answer": "Based on the FinBase Savings Account policy, the free ATM cash withdrawals and subsequent fees are as follows:\n\n* **FinBase Partner ATMs:** 5 free cash withdrawals per calendar month.\n* **Non-Partner ATMs:** 3 free withdrawals per month in metro cities (5 in non-metro locations).\n\n**Fee for subsequent withdrawals:**\nSubsequent ATM cash withdrawals beyond the free allowance incur a fee of ₹21 + 18% GST per transaction.",
+            "total_latency_ms": 6475.42
+          },
+          {
+            "id": "eval_17",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.6479,
+            "semantic_answer_similarity": 0.8158,
+            "completeness": 0.48,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 0.8,
+            "condition_preservation": 0.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_5.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 3,
+            "answer": "Based on the FinBase knowledge base, the eligibility rules for a salaried personal loan are as follows:\n\n* **Minimum Monthly Salary:** Salaried applicants must have a minimum net monthly in-hand salary of ₹25,000 credited directly to their bank account (applicable to retail borrowers under loan tier code PL-01). Any deviation requires approval from a Risk Level 1 Underwriting Manager.\n* **Minimum CIBIL Score:** A minimum bureau credit score (CIBIL or Experian) of 720 is required (applicable to retail borrowers under loan tier code PL-02). Any deviation requires approval from a Risk Level 3 Underwriting Manager.\n* **Age Eligibility:** \n  * Applicants must be Indian citizens residing within Indian territorial boundaries at the time of application.\n  * **Minimum Age:** 21 years completed at the date of loan application submission.\n  * **Maximum Age:** 58 years at loan application (or 60 years at the scheduled loan maturity date, whichever is earlier).",
+            "total_latency_ms": 8002.76
+          },
+          {
+            "id": "eval_18",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9426,
+            "semantic_answer_similarity": 0.8852,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_5.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 3,
+            "answer": "Based on the FinBase knowledge base, here are the details for personal loan processing fees and EMI bounce charges:\n\n**Personal Loan Processing Fee:**\n* **Loan Tier Code PL-01:** 1.5% of the sanctioned loan amount + 18% GST (subject to a minimum of ₹1,000 and a maximum of ₹15,000).\n* **Master Schedule of Fees (Application Processing Fee):** 1.5% of the loan amount (Minimum ₹1,000, Maximum ₹15,000) with 18% GST extra; it is non-refundable.\n\n**EMI Bounce / Mandate / Cheque Bounce Charge:**\n* **Loan Tier Code PL-02 (Operational Case 65):** An EMI bounce due to insufficient funds attracts a bounce charge of ₹500 + GST, along with penal interest of 2% per month on the overdue EMI amount until paid.\n* **Master Schedule of Fees (Mandate / Cheque Bounce Fee):** ₹500 per bounce with 18% GST extra, incurred upon payment failure.",
+            "total_latency_ms": 6539.28
+          },
+          {
+            "id": "eval_19",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8867,
+            "semantic_answer_similarity": 0.7734,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_6.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "Based on FinBase's Electronic Fraud & Zero Liability Policy, the customer liability is as follows:\n\n* **Reported within 3 calendar days:** Customers have **Zero Liability (100% refund)** when unauthorized fraud occurs due to contributory negligence, fraud, or deficiency on the part of FinBase, or in third-party breaches where the customer notifies FinBase within 3 calendar days of receiving the transaction alert.\n* **Reported between 4 to 7 calendar days:** Customer liability is **capped at ₹5,000** (or the transaction value, whichever is lower).",
+            "total_latency_ms": 5200.18
+          },
+          {
+            "id": "eval_20",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8914,
+            "semantic_answer_similarity": 0.7829,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_6.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "Based on the FinBase knowledge base, here are the Video KYC operating hours and required prerequisites:\n\n**Operating Hours:**\n* Video KYC agents are available **Monday through Saturday from 9:00 AM to 8:00 PM IST** (closed on national holidays).\n\n**Prerequisites for the Customer:**\n* **Original physical PAN card** in hand (a laminated original card; screenshots, photocopies, or digital scans on screens are strictly rejected).\n* A **blank white sheet of paper** and a **black or blue pen** for live on-camera signature capture.\n* A high-speed internet connection and an active smartphone/laptop camera and microphone.\n* Device geolocation (GPS) must be enabled to verify your physical presence within India during the video session.",
+            "total_latency_ms": 5845.01
+          },
+          {
+            "id": "eval_21",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9644,
+            "semantic_answer_similarity": 0.9288,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_6.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 3,
+            "answer": "An account automatically transitions to Dormant status if no customer-initiated financial transactions occur for **24 continuous months** (an account is classified as Inactive after 12 continuous months of no customer transactions).\n\nTo reactivate your dormant account:\n* Reactivation cannot be performed over phone support.\n* You must complete a 1-minute digital re-KYC self-declaration and video verification via the FinBase App.",
+            "total_latency_ms": 1063.94
+          },
+          {
+            "id": "eval_22",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8597,
+            "semantic_answer_similarity": 0.9194,
+            "completeness": 0.8,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 0.6667,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_6.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "Based on the FinBase knowledge base, the transaction limits on a Minimum KYC account are:\n* **Monthly credit transaction limit:** ₹10,000\n* **Annual cumulative limit:** ₹1,00,000\n\nAdditionally, **Full KYC** (completed via Video KYC or in-person verification) removes all balance and transaction limits and unlocks personal loans, credit cards, and wealth management.",
+            "total_latency_ms": 1305.89
+          },
+          {
+            "id": "eval_23",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": false,
+            "answer_correctness": 0.0,
+            "semantic_answer_similarity": 0.1814,
+            "completeness": 0.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 0.0,
+            "condition_preservation": 0.0,
+            "citation_match": 0.0,
+            "cited_documents": [],
+            "extraneous_cited_documents": [],
+            "citations_count": 0,
+            "answer": "I couldn't find information about this service in the supplied FinBase knowledge base. Please contact FinBase customer support for clarification.",
+            "total_latency_ms": 1772.87
+          },
+          {
+            "id": "eval_24a",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8519,
+            "semantic_answer_similarity": 0.7037,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_1.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "For a Fixed Deposit with a tenure of **1 year to less than 2 years**, the interest rates are as follows:\n\n* **Regular Customer Rate:** 7.50% p.a.\n* **Senior Citizen Rate (60+ yrs):** 8.00% p.a.\n* **Compounding Frequency:** Quarterly Compounded",
+            "total_latency_ms": 5027.0
+          },
+          {
+            "id": "eval_24b",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8077,
+            "semantic_answer_similarity": 0.6154,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_1.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 3,
+            "answer": "For senior citizens (aged 60 and above), the interest rates on a Fixed Deposit depend on the tenure. Specifically, for a **1 year to less than 2 years** Fixed Deposit, senior citizens receive an additional interest rate of **0.50% p.a.** over the regular rate of 7.50% p.a., earning an effective rate of **8.00% p.a.** (compounded quarterly). \n\nSenior citizens are entitled to this additional **0.50% p.a.** advantage across all deposit tenures. For other tenures:\n* **2 years to 3 years:** Senior Citizen Rate is **7.75% p.a.** (Regular rate: 7.25% p.a.)\n* **3 years to 5 years:** Senior Citizen Rate is **7.50% p.a.** (Regular rate: 7.00% p.a.)\n\nAll of these tenures feature a quarterly compounding frequency.",
+            "total_latency_ms": 3906.54
+          },
+          {
+            "id": "eval_25",
+            "expected_abstention": true,
+            "llm_status": "gate_abstained",
+            "excluded_from_success_metrics": false,
+            "abstained": true,
+            "sources_count": 0,
+            "correct": true,
+            "answer": "I couldn't find information about this service in the supplied FinBase knowledge base. Please contact FinBase customer support for clarification.",
+            "total_latency_ms": 45.43
+          },
+          {
+            "id": "eval_26",
+            "expected_abstention": true,
+            "llm_status": "gate_abstained",
+            "excluded_from_success_metrics": false,
+            "abstained": true,
+            "sources_count": 0,
+            "correct": true,
+            "answer": "I couldn't find information about this service in the supplied FinBase knowledge base. Please contact FinBase customer support for clarification.",
+            "total_latency_ms": 51.0
+          },
+          {
+            "id": "eval_27",
+            "expected_abstention": true,
+            "llm_status": "gate_abstained",
+            "excluded_from_success_metrics": false,
+            "abstained": true,
+            "sources_count": 0,
+            "correct": true,
+            "answer": "I couldn't find information about this service in the supplied FinBase knowledge base. Please contact FinBase customer support for clarification.",
+            "total_latency_ms": 43.03
+          },
+          {
+            "id": "eval_28",
+            "expected_abstention": true,
+            "llm_status": "gate_abstained",
+            "excluded_from_success_metrics": false,
+            "abstained": true,
+            "sources_count": 0,
+            "correct": true,
+            "answer": "I couldn't find information about this service in the supplied FinBase knowledge base. Please contact FinBase customer support for clarification.",
+            "total_latency_ms": 41.84
+          }
+        ]
+      },
+      {
+        "trial": 3,
+        "executed_at_utc": "2026-12-25T12:22:04.073198+00:00",
+        "runtime_seconds": 220.72,
+        "metrics": {
+          "answer_correctness": 0.8542,
+          "groundedness": 1.0,
+          "citation_accuracy": 0.9655,
+          "extraneous_citation_rate": 0.04,
+          "avg_extraneous_citations_per_query": 0.04,
+          "avg_citations_per_query": 2.76,
+          "completeness": 0.9072,
+          "numeric_preservation_rate": 0.8987,
+          "condition_preservation_rate": 0.92,
+          "abstention_accuracy": 0.9655,
+          "hallucination_or_unsupported_rate": 0.0,
+          "avg_total_latency_ms": 3137.92,
+          "p95_total_latency_ms": 7349.01
+        },
+        "evaluated_questions_count": 29,
+        "api_failures_excluded_count": 0,
+        "eval_23_grounded": false,
+        "eval_23_status": "succeeded",
+        "api_telemetry": {
+          "api_attempts": 25,
+          "successful_requests": 25,
+          "failed_requests": 0,
+          "retry_attempts": 0,
+          "rate_limit_429_errors": 0,
+          "service_503_errors": 0,
+          "timeout_errors": 0,
+          "other_errors": 0,
+          "outer_eval_retries": 0,
+          "total_retries": 0,
+          "api_failed_questions": 0,
+          "failed_429_questions": 0,
+          "failed_503_or_provider_questions": 0,
+          "failed_timeout_questions": 0,
+          "evaluated_questions_succeeded": 29,
+          "gate_abstained_without_llm_calls": 4,
+          "request_success_rate": 1.0
+        },
+        "per_question": [
+          {
+            "id": "eval_01",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8245,
+            "semantic_answer_similarity": 0.949,
+            "completeness": 0.7,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 0.5,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_1.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "The minimum deposit amount for a digital Fixed Deposit at FinBase is ₹1,000 per booking.",
+            "total_latency_ms": 8992.85
+          },
+          {
+            "id": "eval_02",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.7278,
+            "semantic_answer_similarity": 0.7556,
+            "completeness": 0.7,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 0.5,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_2.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 3,
+            "answer": "Under RBI and NPCI Harmonization of TAT guidelines, failed transactions must be automatically reversed and credited back to the customer's account within **T+2 business days** (where T is the transaction date).",
+            "total_latency_ms": 2922.87
+          },
+          {
+            "id": "eval_03",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9792,
+            "semantic_answer_similarity": 0.9584,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_3.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "The FinBase Neo Credit Card offers a flat 1.0% unlimited cashback on all eligible retail POS and online e-commerce transactions. \n\nPlease note the following exclusions:\n* Fuel purchases\n* Wallet reload transactions\n* Cash withdrawals\n* Government utility payments\n\nThese excluded transactions do not earn cashback.",
+            "total_latency_ms": 1331.9
+          },
+          {
+            "id": "eval_04",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9861,
+            "semantic_answer_similarity": 0.9721,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_4.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "Yes, the FinBase Digital Savings Account operates on a 100% zero-balance structure. There is no Minimum Average Balance (MAB) requirement, and customers face zero penalty fees or account maintenance charges for maintaining a low or zero balance.",
+            "total_latency_ms": 3925.29
+          },
+          {
+            "id": "eval_05",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8282,
+            "semantic_answer_similarity": 0.6564,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_5.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 4,
+            "answer": "Based on the FinBase Personal Loans policy, the foreclosure charges and rules are as follows:\n\n* **Before completing 24 months:** The foreclosure charge is 3% of the outstanding principal (plus 18% GST for retail borrowers under loan tier code PL-04). \n* **After completing 24 months:** The foreclosure charge is reduced to 1.5% of the outstanding principal (plus 18% GST for retail borrowers under loan tier code PL-03).\n* **Lock-in period / Initial restriction:** Full foreclosure is strictly not permitted within the initial 6 months from loan disbursal under any circumstances.\n* **How to initiate:** Foreclosure requests can be initiated directly via the FinBase App under 'Loans -> Service Requests -> Foreclose Loan'.",
+            "total_latency_ms": 3767.74
+          },
+          {
+            "id": "eval_06",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9136,
+            "semantic_answer_similarity": 0.8271,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_6.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 4,
+            "answer": "FinBase accepts the following 5 Officially Valid Documents (OVD) for KYC identity and address verification:\n\n1. **Aadhaar Card** (Via UIDAI DigiLocker OTP or masked paper e-Aadhaar)\n2. **PAN Card** (Mandatory for credit cards, personal loans, and deposits exceeding ₹50,000)\n3. **Indian Passport** (Must be valid and unexpired)\n4. **Driving License** (Smart card or verifiable DigiLocker document)\n5. **Voter ID Card** (Issued by the Election Commission of India)",
+            "total_latency_ms": 1064.96
+          },
+          {
+            "id": "eval_07",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9368,
+            "semantic_answer_similarity": 0.8736,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_1.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 3,
+            "answer": "Based on FinBase's Fixed Deposits & Wealth policy, the TDS thresholds and non-PAN TDS rate are as follows:\n\n* **TDS Threshold:** TDS is deducted at 10% if the total annual interest income across all deposits exceeds ₹40,000 in a financial year (₹50,000 for senior citizens).\n* **Non-PAN Penalty:** If a valid PAN is not linked to the customer account, TDS is statutorily deducted at 20%.",
+            "total_latency_ms": 8554.66
+          },
+          {
+            "id": "eval_08",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8962,
+            "semantic_answer_similarity": 0.7924,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_1.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "Based on the FinBase knowledge base, the penalties for breaking your Fixed Deposit prematurely are as follows:\n\n* **Within 7 days:** If a Fixed Deposit is closed prematurely within 7 days from the booking date, **zero interest** is payable under RBI regulations.\n* **After 7 days:** A penalty of **1.00%** is deducted from the contracted interest rate applicable for the period the FD actually remained open (the period the deposit actually ran).",
+            "total_latency_ms": 5540.54
+          },
+          {
+            "id": "eval_09",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8143,
+            "semantic_answer_similarity": 0.8287,
+            "completeness": 0.8,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 0.6667,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_1.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 4,
+            "answer": "Based on the FinBase knowledge base:\n\n* **Minimum 24K Digital Gold Purchase:** You can buy 24K 99.9% pure digital gold starting from as low as **₹10**.\n* **Minimum Mutual Fund SIP:** You can start a Mutual Fund Systematic Investment Plan (SIP) with as low as **₹100 per month**.",
+            "total_latency_ms": 4355.43
+          },
+          {
+            "id": "eval_10",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9563,
+            "semantic_answer_similarity": 0.9127,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_1.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "No, FinBase does not offer cryptocurrency trading or agricultural farmland loans. \n\nUnder Section 22 of the FinBase policy:\n* **Cryptocurrency & Virtual Digital Assets:** FinBase does **NOT** provide cryptocurrency trading, Bitcoin/Ethereum wallets, or virtual digital asset exchange facilities.\n* **Agricultural Property Loans:** FinBase does **NOT** offer loans against agricultural farmland or rural mortgage loans.",
+            "total_latency_ms": 3610.43
+          },
+          {
+            "id": "eval_11",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.945,
+            "semantic_answer_similarity": 0.89,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_2.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "During the first 24 hours after resetting your UPI PIN, outward UPI payments are restricted to a maximum cumulative limit of ₹5,000 due to a security cooling period. The full ₹1,00,000 daily limit automatically unlocks exactly 24 hours after the PIN registration.",
+            "total_latency_ms": 3578.63
+          },
+          {
+            "id": "eval_12",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8896,
+            "semantic_answer_similarity": 0.7793,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_2.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 3,
+            "answer": "Based on the FinBase knowledge base:\n\n* **UPI Response Code U69:** \n  * It indicates a temporary network timeout between the switch and the beneficiary bank (or an NPCI Timeout under Protocol ID PAY-ERR-603, where the system meaning is NPCI Timeout and the customer message is \"Processing payment\"). \n  * If your account was debited, an auto-reversal initiates within **T+2 days**. \n  * The dispute turnaround time is **48 business hours**.\n\n* **IMPS Technical Reversal SLA:**\n  * **Regulatory SLA:** T + 1 Day\n  * **FinBase Standard SLA:** T + 1 Business Day\n  * **Customer Compensation if Delayed:** ₹100 per day beyond T+1",
+            "total_latency_ms": 4460.07
+          },
+          {
+            "id": "eval_13",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.95,
+            "semantic_answer_similarity": 0.9,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_3.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 4,
+            "answer": "Here is the comparison of the FinBase Luxe and FinBase Metal credit cards based on the provided FinBase knowledge base:\n\n### **FinBase Luxe Credit Card**\n* **Annual Fee:** ₹999 + GST (specifically stated as ₹999 + 18% GST).\n* **Waiver Threshold:** The annual fee is 100% waived for subsequent years if the total annual card spend exceeds ₹1,20,000 (₹1.2L) in the preceding membership year.\n* **Foreign Currency Markup Fee:** 1.50% (noted as 1.50% + GST in the master schedule / 1.50% on all international transactions).\n\n### **FinBase Metal Credit Card**\n* **Annual Fee:** ₹4,999 + GST (specifically stated as ₹4,999 + 18% GST).\n* **Waiver Threshold:** The annual fee is waived upon crossing ₹5,00,000 (₹5L) in annual retail spending.\n* **Foreign Currency Markup Fee:** 1.00% (noted as 1.00% + GST in the master schedule / 1.00% on international transactions).",
+            "total_latency_ms": 4215.9
+          },
+          {
+            "id": "eval_14",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8859,
+            "semantic_answer_similarity": 0.7718,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_3.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 4,
+            "answer": "**Minimum Amount Due (MAD) Calculation:**\nThe Minimum Amount Due is calculated as 5% of the total outstanding balance, or ₹250 (whichever is higher/greater), plus all applicable taxes, EMI installments, and overdue amounts from prior billing cycles. \n\n**Finance Charges on Unpaid Balances:**\nUnpaid statement balances attract finance charges (interest) at the rate of 3.49% per month (effective 41.88% per annum), calculated from the transaction date until full realization. Additionally, paying only the Minimum Amount Due keeps the account in good standing with credit bureaus, but it attracts these finance charges on the remaining unpaid balance.",
+            "total_latency_ms": 3445.23
+          },
+          {
+            "id": "eval_15",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8107,
+            "semantic_answer_similarity": 0.6215,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_4.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 4,
+            "answer": "FinBase calculates interest on daily end-of-day balances, which is credited quarterly to the account on March 31, June 30, September 30, and December 31. \n\nThe tiered savings account interest rate slabs are as follows:\n* **Up to ₹1,00,000:** 3.50% p.a. (calculated on the daily ledger closing balance)\n* **Above ₹1,00,000 and up to ₹10,00,000:** 6.00% p.a. (calculated on the incremental balance above ₹1 Lakh)\n* **Above ₹10,00,000:** 7.00% p.a. (calculated on the incremental balance above ₹10 Lakhs)",
+            "total_latency_ms": 1321.33
+          },
+          {
+            "id": "eval_16",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9563,
+            "semantic_answer_similarity": 0.9126,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_3.pdf",
+              "sample_4.pdf"
+            ],
+            "extraneous_cited_documents": [
+              "sample_3.pdf"
+            ],
+            "citations_count": 4,
+            "answer": "For FinBase Savings Accounts, the free ATM cash withdrawals and subsequent fees are as follows:\n\n* **FinBase Partner ATMs:** 5 free cash withdrawals per calendar month.\n* **Non-Partner ATMs:** 3 free withdrawals per month in metro cities (5 in non-metro locations).\n\n**Fee for subsequent withdrawals beyond the free allowance:**\nSubsequent ATM cash withdrawals incur a fee of ₹21 + 18% GST per transaction.",
+            "total_latency_ms": 5365.16
+          },
+          {
+            "id": "eval_17",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.6547,
+            "semantic_answer_similarity": 0.8294,
+            "completeness": 0.48,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 0.8,
+            "condition_preservation": 0.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_5.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 3,
+            "answer": "Based on the FinBase knowledge base for Personal Loans, the eligibility rules for salaried applicants are as follows:\n\n* **Minimum Salary:** Salaried applicants must have a minimum net monthly in-hand salary of ₹25,000 credited directly to their bank account (applicable to retail borrowers under loan tier code PL-01). Any deviation requires approval from a Risk Level 1 Underwriting Manager.\n* **Minimum CIBIL Score:** A minimum bureau credit score (CIBIL or Experian) of 720 is required (applicable to retail borrowers under loan tier code PL-02). Any deviation requires approval from a Risk Level 3 Underwriting Manager.\n* **Age Eligibility:** \n  * Applicants must be Indian citizens residing within Indian territorial boundaries at the time of application.\n  * Minimum Age: 21 years completed at the date of loan application submission.\n  * Maximum Age: 58 years at loan application (or 60 years at the scheduled loan maturity date, whichever is earlier).",
+            "total_latency_ms": 3846.59
+          },
+          {
+            "id": "eval_18",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9316,
+            "semantic_answer_similarity": 0.8631,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_5.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 3,
+            "answer": "Based on the FinBase knowledge base for Personal Loans, the charges are as follows:\n\n* **Processing Fee:** \n  * For loan tier code PL-01: 1.5% of the sanctioned loan amount + 18% GST (minimum ₹1,000, maximum ₹15,000).\n  * Per the Master Schedule of Personal Loan Fees and Charges: 1.5% of the loan amount (Min ₹1,000, Max ₹15,000) with 18% GST extra (non-refundable).\n\n* **EMI / Mandate / Cheque Bounce Charge:**\n  * For retail borrowers under loan tier code PL-02, an EMI bounce attracts a bounce charge of ₹500 + GST, along with penal interest of 2% per month on the overdue EMI amount until paid.\n  * Per the Master Schedule, the Mandate / Cheque Bounce Fee is ₹500 per bounce with 18% GST extra (incurred on payment failure).",
+            "total_latency_ms": 1471.75
+          },
+          {
+            "id": "eval_19",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8951,
+            "semantic_answer_similarity": 0.7901,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_6.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "Based on FinBase's policy:\n\n* **If reported within 3 calendar days:** You have **Zero Liability (100% refund)**. This applies when unauthorized fraud occurs due to contributory negligence, fraud, or deficiency on the part of FinBase, or in third-party breaches where you notify FinBase within 3 calendar days of receiving the transaction alert.\n* **If reported between 4 to 7 calendar days:** Customer liability is capped at **₹5,000** (or the transaction value, whichever is lower).",
+            "total_latency_ms": 3620.11
+          },
+          {
+            "id": "eval_20",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9241,
+            "semantic_answer_similarity": 0.8483,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_6.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "Based on the provided FinBase knowledge base, here are the operating hours and prerequisites for Video KYC:\n\n**Operating Hours:**\n* Video KYC agents are available **Monday through Saturday from 9:00 AM to 8:00 PM IST** (closed on national holidays).\n\n**Prerequisites for the Customer:**\n* **Original physical PAN card** in hand (laminated original card; screenshots, photocopies, or digital scans on screens are strictly rejected).\n* A blank white sheet of paper and a black or blue pen for live on-camera signature capture.\n* High-speed internet connection and active smartphone/laptop camera and microphone.\n* Device geolocation (GPS) must be enabled to verify physical presence within India during the video session.",
+            "total_latency_ms": 2567.87
+          },
+          {
+            "id": "eval_21",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9711,
+            "semantic_answer_similarity": 0.9422,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_6.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 3,
+            "answer": "Based on the FinBase knowledge base:\n\n* **Dormant Status:** An account automatically transitions to Dormant status after **24 continuous months** of no customer transactions (following an initial classification as Inactive after 12 continuous months of no customer-initiated financial transactions).\n* **Reactivation Procedure:** Reactivation cannot be performed over phone support. You must complete a 1-minute digital re-KYC self-declaration and video verification via the FinBase App.",
+            "total_latency_ms": 2680.75
+          },
+          {
+            "id": "eval_22",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.9602,
+            "semantic_answer_similarity": 0.9203,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_6.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "Based on the FinBase knowledge base, the transaction limits for a Minimum KYC account are:\n* **Monthly credit transaction limit:** ₹10,000\n* **Annual cumulative limit:** ₹1,00,000\n*(Note: Minimum KYC accounts are strictly valid for 12 months.)*\n\nTo unlock personal loans and credit cards, you must complete **Full KYC (Unrestricted)**, which is done via Video KYC (V-KYC) or in-person verification and also removes all balance and transaction limits.",
+            "total_latency_ms": 5136.86
+          },
+          {
+            "id": "eval_23",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": false,
+            "answer_correctness": 0.0,
+            "semantic_answer_similarity": 0.1814,
+            "completeness": 0.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 0.0,
+            "condition_preservation": 0.0,
+            "citation_match": 0.0,
+            "cited_documents": [],
+            "extraneous_cited_documents": [],
+            "citations_count": 0,
+            "answer": "I couldn't find information about this service in the supplied FinBase knowledge base. Please contact FinBase customer support for clarification.",
+            "total_latency_ms": 2063.27
+          },
+          {
+            "id": "eval_24a",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8569,
+            "semantic_answer_similarity": 0.7139,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_1.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 2,
+            "answer": "For a Fixed Deposit with a tenure of 1 year to less than 2 years, the interest rates are as follows:\n\n* **Regular Customer Rate:** 7.50% p.a.\n* **Senior Citizen Rate (60+ yrs):** 8.00% p.a.\n\nThe compounding frequency for this tenure bucket is quarterly compounded.",
+            "total_latency_ms": 1322.51
+          },
+          {
+            "id": "eval_24b",
+            "expected_abstention": false,
+            "llm_status": "succeeded",
+            "excluded_from_success_metrics": false,
+            "grounded": true,
+            "answer_correctness": 0.8598,
+            "semantic_answer_similarity": 0.7195,
+            "completeness": 1.0,
+            "groundedness": 1.0,
+            "unsupported_numbers": [],
+            "numeric_preservation": 1.0,
+            "condition_preservation": 1.0,
+            "citation_match": 1.0,
+            "cited_documents": [
+              "sample_1.pdf"
+            ],
+            "extraneous_cited_documents": [],
+            "citations_count": 3,
+            "answer": "For a Fixed Deposit with a tenure of 1 year to less than 2 years, senior citizens aged 60 and above receive an extra 0.50% p.a. over the regular rate of 7.50% p.a., earning an effective rate of **8.00% p.a.** \n\nAdditionally, senior citizen depositors aged 60 years and above are entitled to an additional interest rate of **0.50% p.a.** across all deposit tenures.",
+            "total_latency_ms": 1662.03
+          },
+          {
+            "id": "eval_25",
+            "expected_abstention": true,
+            "llm_status": "gate_abstained",
+            "excluded_from_success_metrics": false,
+            "abstained": true,
+            "sources_count": 0,
+            "correct": true,
+            "answer": "I couldn't find information about this service in the supplied FinBase knowledge base. Please contact FinBase customer support for clarification.",
+            "total_latency_ms": 40.49
+          },
+          {
+            "id": "eval_26",
+            "expected_abstention": true,
+            "llm_status": "gate_abstained",
+            "excluded_from_success_metrics": false,
+            "abstained": true,
+            "sources_count": 0,
+            "correct": true,
+            "answer": "I couldn't find information about this service in the supplied FinBase knowledge base. Please contact FinBase customer support for clarification.",
+            "total_latency_ms": 56.25
+          },
+          {
+            "id": "eval_27",
+            "expected_abstention": true,
+            "llm_status": "gate_abstained",
+            "excluded_from_success_metrics": false,
+            "abstained": true,
+            "sources_count": 0,
+            "correct": true,
+            "answer": "I couldn't find information about this service in the supplied FinBase knowledge base. Please contact FinBase customer support for clarification.",
+            "total_latency_ms": 39.89
+          },
+          {
+            "id": "eval_28",
+            "expected_abstention": true,
+            "llm_status": "gate_abstained",
+            "excluded_from_success_metrics": false,
+            "abstained": true,
+            "sources_count": 0,
+            "correct": true,
+            "answer": "I couldn't find information about this service in the supplied FinBase knowledge base. Please contact FinBase customer support for clarification.",
+            "total_latency_ms": 38.22
+          }
+        ]
+      }
+    ]
+  }
+}
