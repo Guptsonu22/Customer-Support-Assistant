@@ -54,8 +54,8 @@
 **On Screen:** Show `backend/app/evaluation/evaluation_report.json` or `docs/evaluation.md` (A/B/C/D comparison table).
 
 **Script:**
-> "We ran a controlled empirical sweep comparing `chunk_size=500` vs `700` across `Top-K=4` and `6` on our verified 29-question benchmark with live Gemini calls.  
-> While `500 / K=4` led single-metric `Precision@4` (`0.94`), it split comparison tables and caused false abstentions (`Citation Accuracy = 0.9655`). Selecting **`chunk=700, overlap=100, top_k=6`** delivered the best end-to-end balance: **100% Recall@6**, **1.000 MRR**, **0.9867 Context Recall**, **100% Citation Accuracy**, **100% Abstention Accuracy**, **0.8705 Answer Correctness**, and **0.0% Hallucination Rate** in `~58 ms` retrieval / `~1.39s` total latency — plus **`29/30`** clean passes with **`0` unsupported numbers** on an adversarial 30-question audit."
+> "We ran a fair, repeatable controlled comparison across `chunk_size=500` and `700` with `Top-K=4` and `6` — executing 3 independent live Gemini trials per configuration (`12` full benchmark runs) while separating retrieval-only metrics from API telemetry (`429`/`503`/timeout counts) and measuring whether extra slots 5–6 add irrelevant context.  
+> Although `500 / K=4` topped single-metric `Precision@4` (`0.94`), it scored worst end-to-end (`0.8187` Answer Correctness, `0.9425` Citation Accuracy). Selecting **`chunk=700, overlap=100, top_k=6` (Config D)** delivered the strongest balance: **100% Recall@6**, **1.000 MRR**, **0.9867 Context Recall**, **0.9770 mean Citation & Abstention Accuracy** (`1.000` in our saved `evaluation_report.json` alongside `0.8705` Answer Correctness), **0.0% Hallucination Rate**, half the extraneous citations of `500`-char configs (`4%` vs `8%`), and **`29/30`** passes (`0` unsupported numbers) on a 30-question adversarial audit."
 
 ---
 
@@ -92,7 +92,7 @@
 ## Possible Follow-Up Interview Questions & Talking Points
 
 1. **Why did you choose `Config D (chunk_size=700, top_k=6)` over `Config A (chunk_size=500, top_k=4)` despite `Config A` having higher `Precision@4` (`0.94` vs `0.872`)?**
-   - Our controlled live-LLM sweep proved `Precision@K` alone is misleading: `500`-char splits with `K=4` fragmented tables and caused false abstentions on cross-document comparison (`eval_23`, `Citation Accuracy = 0.9655`). `Config D` achieved `1.000` Citation Accuracy, `1.000` Abstention Accuracy, `0.9867` Context Recall, `0.8630`->`0.8705` Answer Correctness, and `0.0%` Hallucination Rate.
+   - Our 3-trial live-LLM experiment proved single-metric `Precision@K` is misleading: `500`-char splits with `K=4` fragmented tables and achieved the lowest `Answer Correctness` (`0.8187`) and `Citation Accuracy` (`0.9425`). Although `Top-K=6` increased off-doc context (`9% -> 13.4%`), backend citation cutoffs kept `Extraneous Citation Rate` at `4%` (vs `8%` for `chunk=500`) with `0.0%` hallucinations, giving **Config D** the best balance: `1.000` Recall@6, `0.9867` Context Recall, `0.9770` mean Citation Accuracy, `0.8532` mean Answer Correctness (`0.8705` in saved `evaluation_report.json`), and `~76 ms` retrieval latency.
 2. **How does your Okapi BM25 + synonym expansion avoid diluting scores on unmatched synonyms?**
    - `retriever.py` separates original query tokens from disjunctive synonym expansion tokens (`frozen`/`block`/`emergency`/`protection`). Matched synonyms contribute positive BM25 signal with modest weight (`0.70`), while un-matched synonym variants never inflate `max_possible` in the denominator.
 3. **How do you protect administrative routes and chat endpoints from abuse?**

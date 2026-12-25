@@ -40,7 +40,7 @@ flowchart TB
 
 1. **Verification & Change Detection (`scripts/ingest.py`, `app/services/vector_store.py`)**:
    - Verifies all six required PDFs (`sample_1.pdf`–`sample_6.pdf`) exist without fabrication.
-   - Computes SHA-256 file hashes and checks `index_schema_version = "2"`, `chunk_size`, and `chunk_overlap` in `ingestion_manifest.json` so unchanged PDFs skip re-indexing cleanly while configuration or code upgrades trigger clean atomic re-indexing without mixing old and new chunks.
+   - Computes SHA-256 file hashes and checks `index_version: "2"` (`INDEX_SCHEMA_VERSION = "2"`), `chunk_size` (`700`), and `chunk_overlap` (`100`) in `ingestion_manifest.json` so unchanged PDFs skip re-indexing cleanly while configuration or schema upgrades trigger clean atomic re-indexing without mixing old and new chunks.
 2. **Font-Aware Extraction & Currency Repair (`app/services/document_loader.py`, `app/services/preprocessing.py`)**:
    - Inspects PDF font span metadata (`"Zapf" in span["font"]`) directly so `ZapfDingbats`-encoded `₹` glyphs never collapse into `'I'` (`I1,000`), while regex fallback preserves English `'I'` tokens (`ISO 27001`).
    - Strips Table-of-Contents anchor clutter (`#section-N`) while preserving all Document Codes, Effective Dates (`October 1, 2026`), percentages, GST clauses, and `business days` vs `calendar days` qualifiers.
@@ -56,7 +56,7 @@ flowchart TB
 ## 3. Embeddings, ChromaDB, and Hybrid BM25 Retrieval
 
 - **Local Embeddings (`app/services/embeddings.py`)**: Loads `sentence-transformers/all-MiniLM-L6-v2` once under a thread-safe singleton lock to produce L2-normalized 384-dimensional vectors with zero embedding API fees.
-- **Persistent Vector Store (`app/services/vector_store.py`)**: Persists embeddings, documents, and metadata in ChromaDB (`PersistentClient`, `hnsw:space="cosine"`) alongside `ingestion_manifest.json` (`index_schema_version: "2"`).
+- **Persistent Vector Store (`app/services/vector_store.py`)**: Persists embeddings, documents, and metadata in ChromaDB (`PersistentClient`, `hnsw:space="cosine"`) alongside `ingestion_manifest.json` (`index_version: "2"`).
 - **Hybrid Exact Cosine + Okapi BM25 Retriever (`app/services/retriever.py`)**:
   - Expands banking abbreviations and customer synonyms (`FD`, `OVD`, `MAD`, `TAT`, `lakh`/`1,00,000`, `stolen`/`lost`/`misplaced`/`stop card -> freeze block emergency protection`, `break FD -> premature liquidation`) while weighting matched synonyms disjunctively so un-matched synonym variants never dilute BM25 normalization.
   - Fetches top candidates from Chroma HNSW plus exact in-memory NumPy dot-product search (`emb_matrix @ q_vec`, preventing HNSW `search_ef` candidate misses) and corpus-wide Okapi BM25 IDF search (`k1=1.4`, `b=0.75`).

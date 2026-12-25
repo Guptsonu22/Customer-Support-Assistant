@@ -27,7 +27,7 @@ Standard LLM chatbots cannot be trusted for financial customer support because p
 - **Hallucination Prevention & Abstention**: Dual relevance threshold (`MIN_RELEVANCE_SCORE=0.52`) + product-coverage verification + strict grounded Gemini prompt + citation suppression on abstained answers.
 - **Conversation Memory**: Bounded multi-turn session history with context-aware follow-up query rewriting.
 - **FinTech Customer Support UI**: Responsive React + Tailwind CSS dashboard featuring domain filters, suggested financial queries, expandable source citation cards, and a live Knowledge Base & Evaluation inspector.
-- **Reproducible Evaluation Suite**: 29-question benchmark (`backend/app/evaluation/test_questions.json`) measuring `Precision@K`, `Recall@K`, `MRR`, `Section Hit Rate`, `Abstention Gate Accuracy`, and latency across 4 retrieval configurations.
+- **Reproducible Evaluation Suite**: 29-question benchmark (`backend/app/evaluation/test_questions.json`) plus repeatable multi-trial `A/B/C/D` experiment runner (`run_phase4_experiment.py`) saving independent per-configuration JSON reports under `backend/app/evaluation/experiments/`, separating retrieval-only metrics from live LLM quality and API retry/429/503 telemetry.
 
 ---
 
@@ -101,7 +101,7 @@ flowchart TB
 - **Document Ingestion & Preprocessing**: `backend/app/services/document_loader.py` and `preprocessing.py` detect `ZapfDingbats` currency glyphs across the 6 PDFs, remove TOC anchor clutter, and preserve percentages, GST clauses, effective dates, and business-day vs calendar-day distinctions.
 - **Table Extraction**: `table_extractor.py` runs PyMuPDF `find_tables()` with `pdfplumber` fallback, propagates column headers across page splits, and formats rows as `Header: Value` records so numbers are never detached from column headings.
 - **Chunking Approach**: `chunking.py` attaches section introductory context (`Context: ...`) to structured tables, keeps FAQ items atomic, and splits narrative clauses via `RecursiveCharacterTextSplitter(chunk_size=700, chunk_overlap=100)`.
-- **Embedding & Vector Storage**: `embeddings.py` loads `all-MiniLM-L6-v2` once per process. `vector_store.py` persists `1,059` chunks into ChromaDB (`hnsw:space="cosine"`) alongside `ingestion_manifest.json` tracking `index_schema_version="2"`, file hashes, and chunk parameters.
+- **Embedding & Vector Storage**: `embeddings.py` loads `all-MiniLM-L6-v2` once per process. `vector_store.py` persists `1,059` chunks into ChromaDB (`hnsw:space="cosine"`) alongside `ingestion_manifest.json` tracking `index_version: "2"` (`INDEX_SCHEMA_VERSION = "2"`), file hashes, and chunk parameters (`chunk_size=700`, `chunk_overlap=100`).
 - **Retrieval & Grounding**: `retriever.py` combines exact normalized cosine similarity (`0.72`) and corpus Okapi BM25 (`0.28`), expands banking acronyms and emergency synonyms, deduplicates cloned FAQ signatures, verifies explicit product coverage, and calls `llm_service.py` (`gemini-3.5-flash-lite`, `temperature=0.1`, bounded `429`/`503` backoff with jitter). `citation_service.py` maps citations solely from retrieved chunk metadata.
 
 ---
@@ -135,7 +135,8 @@ Interactive OpenAPI documentation is automatically served at `http://localhost:8
 │   │   │                    # embeddings, vector_store, retriever, llm_service,
 │   │   │                    # citation_service, conversation_service, rag_pipeline
 │   │   ├── schemas/         # chat_schema.py, response_schema.py
-│   │   └── evaluation/      # test_questions.json, metrics.py, evaluate.py, evaluation_report.json
+│   │   └── evaluation/      # test_questions.json, metrics.py, evaluate.py, run_phase4_experiment.py,
+│   │                        # evaluation_report.json, experiments/config_*.json & summary
 │   ├── data/                # sample_1.pdf .. sample_6.pdf
 │   ├── vector_store/        # Persistent ChromaDB storage & ingestion_manifest.json
 │   ├── scripts/             # ingest.py, inspect_documents.py
@@ -254,23 +255,35 @@ python backend/app/evaluation/evaluate.py
 
 # Full retrieval + live Gemini answer evaluation (requires GEMINI_API_KEY; paced to respect 15 RPM)
 python backend/app/evaluation/evaluate.py --with-llm --delay-seconds 4.5
+
+# Controlled repeatable A/B/C/D sweep (saves independent JSON files under backend/app/evaluation/experiments/)
+python backend/app/evaluation/run_phase4_experiment.py --base-trials 2 --max-trials 3 --delay-seconds 4.5
 ```
 
 ### Measured Benchmark Results (`29` Questions: `25` Answerable + `4` Unanswerable, Config D: `700/100`, `Top-K=6`)
 
-| Metric Category | Measured Value |
-|---|---|
-| **Indexed Corpus (`v2`)** | `1,059` chunks across `6` PDFs |
-| **Retrieval (`Top-K=6`, Okapi BM25 Hybrid)** | `Precision@6 = 0.872` · `Recall@6 = 1.000` · `MRR = 1.000` · `NDCG@6 = 0.9773` · `Context Recall = 0.9867` · `Section Hit Rate = 1.000` · `Abstention Gate = 1.000` |
-| **Live Gemini (`gemini-3.5-flash-lite`)** | `Answer Correctness = 0.8705` · `Groundedness = 1.000` · `Citation Accuracy = 1.000` · `Completeness = 0.9272` · `Abstention Accuracy = 1.000` · `Hallucination Rate = 0.0%` |
-| **Latency** | `58.28 ms` avg retrieval (`69.28 ms` p95) · `1389.53 ms` avg end-to-end total |
+1. **Completed Config D Benchmark (`backend/app/evaluation/evaluation_report.json`, prior to Free Tier daily quota exhaustion)**:
+   - **Indexed Corpus (`"index_version": "2"`)**: `1,059` chunks across `6` PDFs (`174, 177, 182, 179, 179, 168`).
+   - **Retrieval (`Top-K=6`, Okapi BM25 Hybrid)**: `Precision@6 = 0.872` · `Recall@6 = 1.000` · `MRR = 1.000` · `NDCG@6 = 0.9773` · `Context Precision = 0.9813` · `Context Recall = 0.9867` · `Section Hit Rate = 1.000` · `Abstention Gate = 1.000` · `Irrelevant Context Rate = 0.1338`.
+   - **Live Gemini (`gemini-3.5-flash-lite`, `completed`)**: `Answer Correctness = 0.8705` · `Groundedness = 1.000` · `Citation Accuracy = 1.000` · `Completeness = 0.9272` · `Abstention Accuracy = 1.000` · `Hallucination Rate = 0.0%` (`58.28 ms` avg retrieval · `1389.53 ms` avg total latency).
 
-Controlled `A/B/C/D` sweep (`500`/`700` × `Top-K 4/6`) proved `chunk=700, top_k=6` outperforms `500/4` on end-to-end Citation Accuracy (`1.000` vs `0.9655`), Abstention Accuracy (`1.000` vs `0.9655`), and Context Recall (`0.9867` vs `0.9533`). An independent 30-question live audit across categories `A`–`J` scored `29/30` clean passes (`0` unsupported numbers; `30/30` citation accuracy). See [docs/evaluation.md](docs/evaluation.md) for full comparison tables and analysis.
+2. **Repeatable `3`-Trial Controlled `A/B/C/D` Comparison (`backend/app/evaluation/experiments/phase4_comparison_summary.json`)**:
+
+| Config (`3` Trials Each) | Chunks | P@K | R@K | Context Recall | Irrel Context Rate | Ans Correct (`mean ± std`) | Grounded | Citation Acc (`mean`) | Extraneous Cit Rate | Ok / Fail / Retries |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **A (`500 / K=4`)** | 1,268 | **0.940** | 0.980 | 0.9533 | **6.00%** | `0.8187 ± 0.0162` | **1.000** | `0.9425` | 8.0% | `75 / 0 / 1` |
+| **B (`500 / K=6`)** | 1,268 | 0.8787 | 0.980 | 0.9667 | 12.33% | **`0.8533 ± 0.0022`** | **1.000** | `0.9655` | 8.0% | `75 / 0 / 0` |
+| **C (`700 / K=4`)** | 1,059 | 0.910 | **1.000** | 0.9733 | 9.00% | `0.8499 ± 0.0052` | **1.000** | `0.9655` | **4.0%** | `75 / 0 / 1` |
+| **D (`700 / K=6`, Winner)** | 1,059 | 0.872 | **1.000** | **0.9867** | 13.38% | `0.8532 ± 0.0031` | **1.000** | **`0.9770`** | **4.0%** | `75 / 1* / 3` |
+
+*\*All `75/75` answerable LLM evaluations per config completed with `0` excluded API failures after one recovered Trial-1 `504` timeout. Adding `Top-K=6` increased off-document chunks (`6% -> 12.3%` and `9% -> 13.4%`), yet citation filtering kept `Extraneous Citation Rate` flat (`4%` on `700`) with `0.0%` hallucinations.*
+
+3. **Post-Rebuild Evaluation & Quota Note**: After ChromaDB rebuild (`ingest.py --force`, `1,059` chunks verified `MISSING_META: 0`), live retrieval verification repeated cleanly (`Recall@6=1.000`, `MRR=1.000`, `Context Recall=0.9867`). An attempted post-rebuild `--with-llm` refresh hit the Gemini Free Tier daily **`500` requests/day quota ceiling** (`GenerateRequestsPerDayPerProjectPerModel-FreeTier`, `retryDelay: 68631s`) stacked after the `12`-trial sweep and was cancelled cleanly rather than overwriting the intact `completed` [evaluation_report.json](backend/app/evaluation/evaluation_report.json). An independent 30-question live audit earlier scored `29/30` clean passes (`0` unsupported numbers; `30/30` citation accuracy). See [docs/evaluation.md](docs/evaluation.md).
 
 ### Running Tests & Lint Checks
 
 ```bash
-# Backend lint + full test suite (verified: Ruff clean, 36 passed)
+# Backend lint + full test suite (verified: Ruff clean, 37 passed)
 ruff check backend tests --no-cache
 backend/.venv/Scripts/python.exe -m pytest tests -v
 
@@ -288,10 +301,10 @@ cd frontend && npm test -- --run && npm run build && npm audit --omit=dev
    - **Build Command**: `pip install -r requirements.txt && python scripts/ingest.py`
    - **Start Command**: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
    - **Health Check Path**: `/health`
-3. Set secrets in the Render Dashboard:
-   - `GEMINI_API_KEY`: Your Gemini API key
-   - `CORS_ORIGINS`: Your Vercel frontend URL (e.g., `https://finbase-ai.vercel.app`)
-   - `ADMIN_INGEST_TOKEN`: Auto-generated or strong admin secret
+3. Set secrets and origin configuration in the Render Dashboard (`TRUST_PROXY_HEADERS=true` and `ADMIN_INGEST_TOKEN` generation are pre-configured in `render.yaml`):
+   - `GEMINI_API_KEY`: Your Gemini API key (`sync: false`, set manually)
+   - `CORS_ORIGINS`: Your Vercel frontend URL (`https://<your-vercel-domain>.vercel.app`, `sync: false`, set manually)
+   - `ADMIN_INGEST_TOKEN`: Auto-generated via `generateValue: true` (or override manually to protect `POST /api/ingest` and `POST /api/evaluation/run`)
 4. **Vector Store Persistence Note**: Render's Free tier uses an ephemeral filesystem across restarts. This project handles that safely via `AUTO_INGEST_ON_STARTUP=true` in `app/main.py`, which automatically rebuilds ChromaDB from `backend/data/*.pdf` whenever the container boots with an empty store. On a paid Render plan, attach a Persistent Disk mounted at `/var/data/vector_store` and set `VECTOR_STORE_DIR=/var/data/vector_store`.
 
 ### Frontend on Vercel (`frontend/vercel.json`)
@@ -306,6 +319,7 @@ cd frontend && npm test -- --run && npm run build && npm audit --omit=dev
 ## 13. Limitations & Future Improvements
 
 - **Known Limitations**:
+  - Gemini Free Tier imposes `15` RPM and `500` requests/day (`GenerateRequestsPerDayPerProjectPerModel-FreeTier`). After completing the 12-trial A/B/C/D comparison (`~305` API calls) atop earlier verification runs, an attempted post-rebuild `--with-llm` refresh hit the `500`/day ceiling (`retryDelay: ~19h`) and returned `HTTP 429` safely in the UI; upgraded billing or quota reset restores live generation without code changes.
   - Compound multi-intent queries combining 3+ sub-questions into one prompt (`audit_phase2` case `B1`) can leave one sub-topic outside `Top-K=6` when no query decomposition or cross-encoder reranker is present; FinBase abstains honestly on the unretrieved sub-topic rather than hallucinating.
   - Conversation history uses bounded per-worker process memory (`deque(maxlen=6)`) rather than distributed Redis storage.
   - `npm audit --omit=dev` shows `0` runtime vulnerabilities; full `npm audit` reports `8` dev-only advisories inside transitive `vitest@2.x` / `jsdom@25.x` test packages whose fixes require semver-major upgrades (`vitest@5.x`, `jsdom@31.x`).
