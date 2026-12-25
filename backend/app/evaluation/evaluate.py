@@ -17,6 +17,7 @@ if str(BACKEND_DIR) not in sys.path:
 from app.config import Settings, get_settings
 from app.evaluation.metrics import (
     keyword_coverage,
+    numeric_groundedness,
     percentile,
     precision_at_k,
     recall_at_k,
@@ -176,7 +177,7 @@ def evaluate_end_to_end_llm(
     llm_provider: BaseLLMProvider,
     top_k: int,
 ) -> Dict[str, Any]:
-    """Run full RAG answer generation and automated answer/citation verification."""
+    """Run full RAG answer generation and automated correctness, groundedness, and citation checks."""
     conv = ConversationService(max_turns=settings.max_conversation_turns)
     pipeline = RAGPipeline(
         settings=settings,
@@ -188,7 +189,11 @@ def evaluate_end_to_end_llm(
     per_question: List[Dict[str, Any]] = []
     numeric_scores: List[float] = []
     condition_scores: List[float] = []
+    completeness_scores: List[float] = []
+    correctness_scores: List[float] = []
+    groundedness_scores: List[float] = []
     citation_hits: List[float] = []
+    hallucination_flags: List[float] = []
     abstention_correct = 0
     total_latencies: List[float] = []
 
@@ -212,6 +217,9 @@ def evaluate_end_to_end_llm(
             is_correct_abstain = abstained and len(response.sources) == 0
             if is_correct_abstain:
                 abstention_correct += 1
+            hallucination_flags.append(0.0 if is_correct_abstain else 1.0)
+            groundedness_scores.append(1.0 if is_correct_abstain else 0.0)
+            citation_hits.append(1.0 if len(response.sources) == 0 else 0.0)
             per_question.append(
                 {
                     "id": qid,
@@ -227,21 +235,50 @@ def evaluate_end_to_end_llm(
 
         if not abstained:
             abstention_correct += 1
+
         num_cov = keyword_coverage(response.answer, item.get("expected_numbers", []))
         cond_cov = keyword_coverage(response.answer, item.get("expected_conditions", []))
+        completeness = 0.6 * num_cov + 0.4 * cond_cov if (item.get("expected_numbers") or item.get("expected_conditions")) else 1.0
+
+        # Semantic similarity between generated answer and verified expected answer
+        ans_vec = retriever.embedding_service.embed_query(response.answer)
+        exp_vec = retriever.embedding_service.embed_query(item["expected_answer"])
+        sem_sim = max(0.0, min(1.0, sum(a * b for a, b in zip(ans_vec, exp_vec))))
+        correctness = (0.5 * sem_sim + 0.5 * completeness) if not abstained else 0.0
+
+        # Numeric groundedness against retrieved source chunks/excerpts (using rewritten query if follow-up)
+        ground_query = (
+            response.diagnostics.rewritten_query
+            if response.diagnostics and response.diagnostics.rewritten_query
+            else item["question"]
+        )
+        retrieved_check = retriever.retrieve(ground_query, top_k=top_k)
+        retrieved_texts = [c.text for c in retrieved_check.chunks]
+        ground_info = numeric_groundedness(response.answer, retrieved_texts)
+        has_unsupported = len(ground_info["unsupported_numbers"]) > 0
+
         cited_docs = {src.document for src in response.sources}
         expected_docs = set(item.get("expected_sources", []))
         cit_acc = 1.0 if (cited_docs & expected_docs) else 0.0
 
         numeric_scores.append(num_cov)
         condition_scores.append(cond_cov)
+        completeness_scores.append(completeness)
+        correctness_scores.append(correctness)
+        groundedness_scores.append(ground_info["grounded_ratio"])
         citation_hits.append(cit_acc)
+        hallucination_flags.append(1.0 if has_unsupported else 0.0)
 
         per_question.append(
             {
                 "id": qid,
                 "expected_abstention": False,
                 "grounded": response.grounded,
+                "answer_correctness": round(correctness, 4),
+                "semantic_answer_similarity": round(sem_sim, 4),
+                "completeness": round(completeness, 4),
+                "groundedness": ground_info["grounded_ratio"],
+                "unsupported_numbers": ground_info["unsupported_numbers"],
                 "numeric_preservation": round(num_cov, 4),
                 "condition_preservation": round(cond_cov, 4),
                 "citation_match": cit_acc,
@@ -252,13 +289,17 @@ def evaluate_end_to_end_llm(
         )
 
     return {
-        "assessment_mode": "automated_heuristic_checks",
+        "assessment_mode": "automated_similarity_and_rule_checks",
         "llm_provider": llm_provider.provider_name,
         "llm_model": llm_provider.model_name,
+        "answer_correctness": round(sum(correctness_scores) / max(len(correctness_scores), 1), 4),
+        "groundedness": round(sum(groundedness_scores) / max(len(groundedness_scores), 1), 4),
+        "citation_accuracy": round(sum(citation_hits) / max(len(citation_hits), 1), 4),
+        "completeness": round(sum(completeness_scores) / max(len(completeness_scores), 1), 4),
         "numeric_preservation_rate": round(sum(numeric_scores) / max(len(numeric_scores), 1), 4),
         "condition_preservation_rate": round(sum(condition_scores) / max(len(condition_scores), 1), 4),
-        "citation_accuracy": round(sum(citation_hits) / max(len(citation_hits), 1), 4),
-        "abstention_and_grounding_accuracy": round(abstention_correct / max(len(dataset), 1), 4),
+        "abstention_accuracy": round(abstention_correct / max(len(dataset), 1), 4),
+        "hallucination_or_unsupported_rate": round(sum(hallucination_flags) / max(len(hallucination_flags), 1), 4),
         "avg_total_latency_ms": round(sum(total_latencies) / max(len(total_latencies), 1), 2),
         "per_question": per_question,
     }

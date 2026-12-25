@@ -93,9 +93,17 @@
 
 1. **Why did you choose `chunk_size=700` and `overlap=100`?**
    - Individual FAQ items and policy sub-clauses in FinBase PDFs average ~400–650 characters; 700 chars keeps FAQs and conditional rules atomic without exceeding MiniLM's 256-word-piece context window, while 100-char overlap preserves context across longer paragraphs.
-2. **How do you prevent the LLM from citing wrong page numbers or hallucinating numbers?**
-   - The LLM never constructs the `sources` array; `citation_service.py` maps citations deterministically from ChromaDB chunk metadata, and `rag_pipeline.py` suppresses citations completely if either the retrieval gate or LLM abstains.
-3. **Why did Precision@4 decrease when you enabled deduplication?**
+2. **Why choose `all-MiniLM-L6-v2` + ChromaDB over a paid embedding API and managed vector DB?**
+   - `all-MiniLM-L6-v2` produces L2-normalized 384-dimensional embeddings locally on CPU in ~31–51 ms per query with zero API latency or billing cost, keeping the project fully reproducible offline. ChromaDB (`PersistentClient` with `hnsw:space="cosine"`) gives zero-infrastructure local persistence with metadata filtering (`where`) and atomic document replacement.
+3. **Why did you use hybrid search (`0.78` semantic + `0.22` lexical) instead of pure vector similarity?**
+   - Dense embeddings handle paraphrased financial queries well, while exact banking codes (`U69`, `15G`, `15H`, `Neo`, `Luxe`, `2FA`) and abbreviations (`FD`, `OVD`, `MAD`) benefit from exact lexical weighting. Combining both raised `Section Hit Rate` from `0.960` to `1.000` and `Abstention Gate Accuracy` to `1.000`.
+4. **How do you prevent the LLM from citing wrong page numbers or hallucinating numbers?**
+   - The LLM never constructs the `sources` array; `citation_service.py` maps citations deterministically from ChromaDB chunk metadata, and `rag_pipeline.py` suppresses citations completely if either the retrieval gate or LLM abstains. Additionally, XML delimiters (`<RETRIEVED_CONTEXT>`, `<CUSTOMER_QUESTION>`) isolate untrusted input from the 13-rule grounding `SYSTEM_PROMPT` (`temperature=0.1`).
+5. **Why did Precision@4 decrease when you enabled deduplication?**
    - Because each source PDF repeats 10 core FAQs 10 times (`Q001`–`Q100`). Without deduplication, top-4 returns 4 clones of the same FAQ (high Precision@4, missing table context); with canonical deduplication, slots 3–4 surface distinct sections (`100%` Section Hit Rate).
-4. **How do you handle Render free-tier ephemeral storage for ChromaDB?**
+6. **How do you handle Render free-tier ephemeral storage for ChromaDB?**
    - `render.yaml` builds the initial index during deployment (`python scripts/ingest.py`), and `AUTO_INGEST_ON_STARTUP=true` in FastAPI's `lifespan` automatically re-indexes the 6 committed PDFs if an ephemeral container restarts with an empty vector store directory. For production scale, a Render Persistent Disk can be mounted to `VECTOR_STORE_DIR`.
+7. **How does conversation memory stay grounded without drifting into unverified claims?**
+   - `ConversationService` keeps a bounded `deque(maxlen=6)` session history and rewrites referential follow-ups (e.g., *"What about senior citizens?"*) by attaching the prior user anchor query before running fresh retrieval against ChromaDB. Every turn's answer is still verified solely against newly retrieved chunks.
+8. **What happens if `GEMINI_API_KEY` is missing or times out?**
+   - `GeminiLLMProvider` never fabricates fallback financial answers. Missing keys raise `LLMConfigurationError` (`HTTP 503`), and upstream timeouts raise `LLMTimeoutError` (`HTTP 504`), both surfaced cleanly in the UI without exposing secrets or stack traces.
