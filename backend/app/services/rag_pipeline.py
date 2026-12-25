@@ -51,6 +51,20 @@ _ABSTENTION_DETECTION_RE = re.compile(
 )
 
 
+def _is_full_llm_abstention(answer_text: str) -> bool:
+    """Return True only when the LLM genuinely refused the question rather than adding a partial caveat."""
+    cleaned = (answer_text or "").strip()
+    if not cleaned or not _ABSTENTION_DETECTION_RE.search(cleaned):
+        return False
+    first_para = cleaned.split("\n", 1)[0][:240]
+    if _ABSTENTION_DETECTION_RE.search(first_para):
+        return True
+    has_grounded_bullets_or_figures = ("\n*" in cleaned or "\n-" in cleaned or "\n•" in cleaned) and bool(
+        re.search(r"(?:₹|\d+(?:\.\d+)?%)", cleaned)
+    )
+    return not has_grounded_bullets_or_figures and len(cleaned) <= 280
+
+
 def _classify_confidence(top_score: float, grounded: bool, high_threshold: float = 0.55) -> str:
     if not grounded:
         return "insufficient"
@@ -144,8 +158,8 @@ class RAGPipeline:
             user_prompt=user_prompt,
         )
 
-        # Gate 3: If LLM explicitly abstained (e.g., wrong financial product type), suppress citations
-        llm_abstained = bool(_ABSTENTION_DETECTION_RE.search(answer_text))
+        # Gate 3: If LLM explicitly abstained (rather than merely adding a partial-tier caveat), suppress citations
+        llm_abstained = _is_full_llm_abstention(answer_text)
         grounded = not llm_abstained
         citations = (
             build_citations(

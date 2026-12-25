@@ -8,6 +8,8 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, Set, Tuple
 
+import numpy as np
+
 from app.services.embeddings import EmbeddingService
 from app.services.vector_store import ChromaVectorStore
 
@@ -150,27 +152,40 @@ class KnowledgeRetriever:
         self.min_relevance_score = min_relevance_score
         self.enable_hybrid_search = enable_hybrid_search
         self.enable_deduplication = enable_deduplication
-        self._cached_corpus: Optional[List[Tuple[Dict[str, Any], Set[str], str]]] = None
+        self._cached_corpus: Optional[Tuple[List[Tuple[Dict[str, Any], Set[str], str]], Optional[np.ndarray]]] = None
 
     def invalidate_cache(self) -> None:
         """Clear pre-tokenized corpus cache after knowledge-base updates."""
         self._cached_corpus = None
 
+    @staticmethod
+    def _build_corpus_entry(
+        raw_items: List[Dict[str, Any]],
+    ) -> Tuple[List[Tuple[Dict[str, Any], Set[str], str]], Optional[np.ndarray]]:
+        tokenized = [
+            (item, set(_tokenize(item["text"])), item["text"].lower())
+            for item in raw_items
+        ]
+        if raw_items and all(item.get("embedding") is not None for item in raw_items):
+            emb_matrix = np.asarray([item["embedding"] for item in raw_items], dtype=np.float32)
+            # Strip heavy embedding reference after building contiguous float32 matrix
+            for item in raw_items:
+                item.pop("embedding", None)
+            return tokenized, emb_matrix
+        return tokenized, None
+
     def _get_indexed_corpus(
         self, category_filter: Optional[str] = None
-    ) -> List[Tuple[Dict[str, Any], Set[str], str]]:
+    ) -> Tuple[List[Tuple[Dict[str, Any], Set[str], str]], Optional[np.ndarray]]:
         if category_filter:
-            raw_items = self.vector_store.get_all_chunks(category_filter=category_filter)
-            return [
-                (item, set(_tokenize(item["text"])), item["text"].lower())
-                for item in raw_items
-            ]
+            raw_items = self.vector_store.get_all_chunks(
+                category_filter=category_filter,
+                include_embeddings=True,
+            )
+            return self._build_corpus_entry(raw_items)
         if self._cached_corpus is None:
-            raw_items = self.vector_store.get_all_chunks()
-            self._cached_corpus = [
-                (item, set(_tokenize(item["text"])), item["text"].lower())
-                for item in raw_items
-            ]
+            raw_items = self.vector_store.get_all_chunks(include_embeddings=True)
+            self._cached_corpus = self._build_corpus_entry(raw_items)
         return self._cached_corpus
 
     def retrieve(
@@ -184,7 +199,7 @@ class KnowledgeRetriever:
         effective_k = top_k or self.top_k
         effective_filter = (
             category_filter.strip()
-            if category_filter and category_filter.strip().lower() not in {"", "all"}
+            if category_filter and category_filter.strip().lower() not in {"", "all", "all products"}
             else None
         )
 
@@ -209,26 +224,47 @@ class KnowledgeRetriever:
         query_tokens = _tokenize(search_query)
         candidate_map: Dict[str, Dict[str, Any]] = {item["chunk_id"]: item for item in candidates}
 
-        # Hybrid lexical augmentation using pre-tokenized in-memory corpus
-        if self.enable_hybrid_search and query_tokens:
-            corpus = self._get_indexed_corpus(category_filter=effective_filter)
-            lexical_hits = []
-            for item, doc_tokens, doc_lower in corpus:
-                lex = _compute_lexical_score(query_tokens, doc_tokens, doc_lower)
-                if lex >= 0.45:
-                    lexical_hits.append((lex, item))
-            lexical_hits.sort(key=lambda pair: pair[0], reverse=True)
-            for lex, item in lexical_hits[:10]:
-                cid = item["chunk_id"]
-                if cid not in candidate_map:
-                    candidate_map[cid] = {
-                        "chunk_id": cid,
-                        "text": item["text"],
-                        "metadata": item["metadata"],
-                        "distance": 1.0,
-                        "semantic_score": 0.25,
-                        "lexical_score": lex,
-                    }
+        # Hybrid exact cosine + pre-tokenized lexical augmentation (prevents HNSW search_ef misses)
+        if self.enable_hybrid_search and (query_tokens or query_embedding):
+            corpus_items, emb_matrix = self._get_indexed_corpus(category_filter=effective_filter)
+            exact_scores: Optional[np.ndarray] = None
+            if emb_matrix is not None and len(emb_matrix) == len(corpus_items) and len(corpus_items) > 0:
+                q_vec = np.asarray(query_embedding, dtype=np.float32)
+                if emb_matrix.shape[1] == q_vec.shape[0]:
+                    exact_scores = np.clip(emb_matrix @ q_vec, 0.0, 1.0)
+                    top_exact_count = min(max(self.fetch_k, effective_k * 4), len(corpus_items))
+                    top_exact_indices = np.argpartition(exact_scores, -top_exact_count)[-top_exact_count:]
+                    for idx in top_exact_indices:
+                        item = corpus_items[int(idx)][0]
+                        cid = item["chunk_id"]
+                        if cid not in candidate_map:
+                            candidate_map[cid] = {
+                                "chunk_id": cid,
+                                "text": item["text"],
+                                "metadata": item["metadata"],
+                                "distance": float(1.0 - exact_scores[int(idx)]),
+                                "semantic_score": float(exact_scores[int(idx)]),
+                            }
+
+            if query_tokens:
+                lexical_hits = []
+                for idx, (item, doc_tokens, doc_lower) in enumerate(corpus_items):
+                    lex = _compute_lexical_score(query_tokens, doc_tokens, doc_lower)
+                    if lex >= 0.45:
+                        exact_sem = float(exact_scores[idx]) if exact_scores is not None else 0.25
+                        lexical_hits.append((lex, exact_sem, item))
+                lexical_hits.sort(key=lambda entry: (round(entry[0], 3), entry[1]), reverse=True)
+                for lex, exact_sem, item in lexical_hits[:15]:
+                    cid = item["chunk_id"]
+                    if cid not in candidate_map:
+                        candidate_map[cid] = {
+                            "chunk_id": cid,
+                            "text": item["text"],
+                            "metadata": item["metadata"],
+                            "distance": float(1.0 - exact_sem),
+                            "semantic_score": exact_sem,
+                            "lexical_score": lex,
+                        }
 
         scored: List[RetrievedChunk] = []
         for item in candidate_map.values():

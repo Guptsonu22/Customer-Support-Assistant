@@ -8,6 +8,20 @@ function formatMessageLines(text) {
   });
 }
 
+function renderInlineFormatting(text) {
+  const parts = String(text || '').split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={idx} className="font-semibold text-slate-950">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return part;
+  });
+}
+
 export default function ChatMessage({ message }) {
   const isUser = message.role === 'user';
 
@@ -72,13 +86,13 @@ export default function ChatMessage({ message }) {
               return (
                 <div key={index} className="flex items-start gap-2 pl-1">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600" />
-                  <span>{trimmed.slice(2)}</span>
+                  <span>{renderInlineFormatting(trimmed.slice(2))}</span>
                 </div>
               );
             }
             return (
               <p key={index} className="whitespace-pre-wrap">
-                {line}
+                {renderInlineFormatting(line)}
               </p>
             );
           })}

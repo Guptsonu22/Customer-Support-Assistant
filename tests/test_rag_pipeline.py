@@ -85,6 +85,20 @@ def test_rag_pipeline_suppresses_citations_if_llm_abstains():
     assert response.sources == []
 
 
+def test_rag_pipeline_keeps_citations_when_grounded_answer_adds_partial_caveat():
+    partial_reply = (
+        "Based on the supplied FinBase knowledge base, the FinBase Neo Credit Card offers:\n"
+        "* **Rewards & Cashback:** Flat 1.0% unlimited cashback on eligible retail transactions.\n\n"
+        "Information regarding other card tiers is unavailable in the supplied FinBase knowledge base."
+    )
+    pipeline, _ = _build_pipeline(partial_reply)
+    response = pipeline.answer_question("What are the credit card cashback benefits?")
+
+    assert response.grounded is True
+    assert len(response.sources) >= 1
+    assert response.sources[0].document == "sample_3.pdf"
+
+
 def test_rag_pipeline_supports_multi_turn_follow_up_rewriting():
     pipeline, llm = _build_pipeline("Senior citizens earn 8.00% p.a. on a 1 to 2-year FD.")
     turn1 = pipeline.answer_question("What is the interest rate on a one-year FD?", conversation_id="conv_test")

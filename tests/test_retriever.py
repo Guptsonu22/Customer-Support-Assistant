@@ -66,6 +66,7 @@ def test_live_retriever_retrieves_all_six_categories_and_rejects_unsupported():
         ("What is the minimum fixed deposit amount?", "sample_1.pdf"),
         ("How long does failed UPI auto-reversal take?", "sample_2.pdf"),
         ("What is the cashback on the Neo credit card?", "sample_3.pdf"),
+        ("What are the credit card cashback benefits?", "sample_3.pdf"),
         ("Does FinBase provide a zero-balance savings account?", "sample_4.pdf"),
         ("What are personal loan foreclosure charges?", "sample_5.pdf"),
         ("Which documents are accepted for KYC?", "sample_6.pdf"),

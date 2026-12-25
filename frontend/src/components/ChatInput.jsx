@@ -31,10 +31,10 @@ export default function ChatInput({ onSend, isLoading, selectedCategory }) {
             aria-label="Ask a FinBase support question"
             placeholder={
               selectedCategory === 'All Products'
-                ? 'Ask about FD rates, UPI limits, credit cards, savings accounts, personal loans, or KYC...'
+                ? 'Ask about FDs, UPI, credit cards, savings, loans, or KYC...'
                 : `Ask a question about ${selectedCategory}...`
             }
-            className="max-h-36 min-h-[40px] flex-1 resize-none bg-transparent px-2 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none disabled:opacity-60"
+            className="max-h-36 min-h-[44px] flex-1 resize-none bg-transparent px-2 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none disabled:opacity-60"
           />
           <button
             type="submit"

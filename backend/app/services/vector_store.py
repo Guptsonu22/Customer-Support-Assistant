@@ -178,26 +178,37 @@ class ChromaVectorStore:
             )
         return matches
 
-    def get_all_chunks(self, category_filter: Optional[str] = None) -> List[Dict[str, Any]]:
-        """Fetch all stored chunks and metadata (used for hybrid lexical scoring)."""
+    def get_all_chunks(
+        self,
+        category_filter: Optional[str] = None,
+        include_embeddings: bool = False,
+    ) -> List[Dict[str, Any]]:
+        """Fetch all stored chunks and metadata (used for hybrid lexical and exact fallback scoring)."""
         total = self.count()
         if total == 0:
             return []
         try:
-            kwargs: Dict[str, Any] = {"include": ["documents", "metadatas"]}
+            include_fields = ["documents", "metadatas", "embeddings"] if include_embeddings else ["documents", "metadatas"]
+            kwargs: Dict[str, Any] = {"include": include_fields}
             if category_filter:
                 kwargs["where"] = {"document_category": category_filter}
             data = self._collection.get(**kwargs)
         except Exception as exc:
             raise VectorStoreError(f"Failed fetching chunks from ChromaDB: {exc}") from exc
 
+        ids = data.get("ids") or []
+        docs = data.get("documents") or []
+        metas = data.get("metadatas") or []
+        embs = data.get("embeddings") if include_embeddings else None
+        if embs is None:
+            embs = [None] * len(ids)
+
         items: List[Dict[str, Any]] = []
-        for cid, doc, meta in zip(
-            data.get("ids", []),
-            data.get("documents", []),
-            data.get("metadatas", []),
-        ):
-            items.append({"chunk_id": cid, "text": doc, "metadata": meta or {}})
+        for cid, doc, meta, emb in zip(ids, docs, metas, embs):
+            entry: Dict[str, Any] = {"chunk_id": cid, "text": doc, "metadata": meta or {}}
+            if emb is not None:
+                entry["embedding"] = emb
+            items.append(entry)
         return items
 
     def get_manifest_documents(self) -> Dict[str, Any]:

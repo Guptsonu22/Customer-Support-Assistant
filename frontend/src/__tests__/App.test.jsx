@@ -25,7 +25,7 @@ describe('FinBase AI Customer Support Frontend', () => {
       indexed_documents: 6,
       indexed_chunks: 970,
       llm_configured: true,
-      llm_model: 'gemini-2.5-flash',
+      llm_model: 'gemini-3.5-flash-lite',
     });
     api.fetchDocuments.mockResolvedValue({
       total_documents: 6,
@@ -62,7 +62,8 @@ describe('FinBase AI Customer Support Frontend', () => {
 
   it('submits a suggested question and renders grounded answer with expandable citations', async () => {
     api.sendChatMessage.mockResolvedValue({
-      answer: 'The applicable foreclosure charge before 24 months is 3% of the outstanding principal plus 18% GST.',
+      answer:
+        'The applicable foreclosure charge before 24 months is **3%** of the outstanding principal plus 18% GST.',
       grounded: true,
       confidence: 'high',
       conversation_id: 'session_test',
@@ -87,9 +88,7 @@ describe('FinBase AI Customer Support Frontend', () => {
     fireEvent.click(screen.getByText('What are personal loan foreclosure charges?'));
 
     await waitFor(() => {
-      expect(
-        screen.getByText(/applicable foreclosure charge before 24 months is 3%/i)
-      ).toBeInTheDocument();
+      expect(screen.getByText('3%')).toBeInTheDocument();
       expect(screen.getByText(/Verified Policy Sources/i)).toBeInTheDocument();
     });
 
