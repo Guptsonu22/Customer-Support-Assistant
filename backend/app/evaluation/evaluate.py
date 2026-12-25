@@ -1,0 +1,428 @@
+"""Reproducible RAG evaluation runner for retrieval, abstention, config comparison, and optional LLM checks."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict, List, Optional
+
+BACKEND_DIR = Path(__file__).resolve().parent.parent.parent
+if str(BACKEND_DIR) not in sys.path:
+    sys.path.insert(0, str(BACKEND_DIR))
+
+from app.config import Settings, get_settings
+from app.evaluation.metrics import (
+    keyword_coverage,
+    percentile,
+    precision_at_k,
+    recall_at_k,
+    reciprocal_rank,
+    section_hit_at_k,
+)
+from app.services.conversation_service import ConversationService
+from app.services.embeddings import get_embedding_service
+from app.services.llm_service import BaseLLMProvider, create_llm_provider
+from app.services.rag_pipeline import RAGPipeline
+from app.services.retriever import KnowledgeRetriever
+from app.services.vector_store import ChromaVectorStore
+
+EVAL_DIR = Path(__file__).resolve().parent
+DEFAULT_DATASET_PATH = EVAL_DIR / "test_questions.json"
+DEFAULT_REPORT_PATH = EVAL_DIR / "evaluation_report.json"
+
+
+def load_eval_dataset(path: Path = DEFAULT_DATASET_PATH) -> List[Dict[str, Any]]:
+    """Load the verified FinBase evaluation dataset."""
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def evaluate_retrieval_only(
+    dataset: List[Dict[str, Any]],
+    retriever: KnowledgeRetriever,
+    top_k: int,
+) -> Dict[str, Any]:
+    """Evaluate retrieval precision, recall, MRR, section hit rate, and abstention gate."""
+    conv = ConversationService(max_turns=6)
+    question_lookup = {item["id"]: item for item in dataset}
+
+    per_question: List[Dict[str, Any]] = []
+    answerable_precisions: List[float] = []
+    answerable_recalls: List[float] = []
+    answerable_mrrs: List[float] = []
+    answerable_section_hits: List[float] = []
+    latencies: List[float] = []
+
+    in_scope_allowed = 0
+    in_scope_total = 0
+    out_of_scope_rejected = 0
+    out_of_scope_total = 0
+
+    for item in dataset:
+        qid = item["id"]
+        raw_question = item["question"]
+        follow_up_of = item.get("follow_up_of")
+        query_to_run = raw_question
+
+        if follow_up_of and follow_up_of in question_lookup:
+            session_id = f"eval_{follow_up_of}"
+            conv.clear_session(session_id)
+            conv.ensure_session(session_id)
+            prior = question_lookup[follow_up_of]
+            conv.add_exchange(session_id, prior["question"], prior["expected_answer"])
+            query_to_run = conv.rewrite_query(session_id, raw_question)
+
+        res = retriever.retrieve(query=query_to_run, top_k=top_k)
+        latencies.append(res.retrieval_latency_ms)
+
+        retrieved_docs = [str(c.metadata.get("source_filename", "")) for c in res.chunks]
+        retrieved_items = [
+            {
+                "document": str(c.metadata.get("source_filename", "")),
+                "section": str(c.metadata.get("section_title", "")),
+                "page": int(c.metadata.get("page_number", 1)),
+                "relevance_score": c.relevance_score,
+                "semantic_score": c.semantic_score,
+                "lexical_score": c.lexical_score,
+                "text": c.text,
+            }
+            for c in res.chunks
+        ]
+
+        expected_abstention = bool(item.get("expected_abstention", False))
+        expected_sources = item.get("expected_sources", [])
+        expected_sections = item.get("expected_sections", [])
+
+        row: Dict[str, Any] = {
+            "id": qid,
+            "category": item.get("category"),
+            "question": raw_question,
+            "rewritten_query": query_to_run if query_to_run != raw_question else None,
+            "expected_abstention": expected_abstention,
+            "sufficient_context_predicted": res.sufficient_context,
+            "top_semantic_score": res.top_semantic_score,
+            "top_relevance_score": res.top_relevance_score,
+            "retrieval_latency_ms": res.retrieval_latency_ms,
+            "retrieved_sources": [
+                {
+                    "document": it["document"],
+                    "section": it["section"],
+                    "page": it["page"],
+                    "relevance_score": it["relevance_score"],
+                    "semantic_score": it["semantic_score"],
+                }
+                for it in retrieved_items
+            ],
+        }
+
+        if expected_abstention:
+            out_of_scope_total += 1
+            if not res.sufficient_context:
+                out_of_scope_rejected += 1
+            row["abstention_gate_correct"] = not res.sufficient_context
+        else:
+            in_scope_total += 1
+            if res.sufficient_context:
+                in_scope_allowed += 1
+            p_k = precision_at_k(retrieved_docs, expected_sources, top_k)
+            r_k = recall_at_k(retrieved_docs, expected_sources, top_k)
+            rr = reciprocal_rank(retrieved_docs, expected_sources, top_k)
+            sec_hit = section_hit_at_k(retrieved_items, expected_sources, expected_sections, top_k)
+
+            answerable_precisions.append(p_k)
+            answerable_recalls.append(r_k)
+            answerable_mrrs.append(rr)
+            answerable_section_hits.append(sec_hit)
+
+            row["precision_at_k"] = round(p_k, 4)
+            row["recall_at_k"] = round(r_k, 4)
+            row["reciprocal_rank"] = round(rr, 4)
+            row["section_hit"] = round(sec_hit, 4)
+            row["abstention_gate_correct"] = res.sufficient_context
+
+        per_question.append(row)
+
+    total_questions = len(dataset)
+    gate_correct = in_scope_allowed + out_of_scope_rejected
+
+    return {
+        "top_k": top_k,
+        "hybrid_search": retriever.enable_hybrid_search,
+        "deduplication": retriever.enable_deduplication,
+        "min_relevance_score": retriever.min_relevance_score,
+        "evaluation_question_count": total_questions,
+        "answerable_count": in_scope_total,
+        "unanswerable_count": out_of_scope_total,
+        "precision_at_k": round(sum(answerable_precisions) / max(len(answerable_precisions), 1), 4),
+        "recall_at_k": round(sum(answerable_recalls) / max(len(answerable_recalls), 1), 4),
+        "mrr": round(sum(answerable_mrrs) / max(len(answerable_mrrs), 1), 4),
+        "section_hit_rate": round(sum(answerable_section_hits) / max(len(answerable_section_hits), 1), 4),
+        "in_scope_gate_pass_rate": round(in_scope_allowed / max(in_scope_total, 1), 4),
+        "out_of_scope_gate_rejection_rate": round(out_of_scope_rejected / max(out_of_scope_total, 1), 4),
+        "abstention_gate_accuracy": round(gate_correct / max(total_questions, 1), 4),
+        "avg_retrieval_latency_ms": round(sum(latencies) / max(len(latencies), 1), 2),
+        "p95_retrieval_latency_ms": round(percentile(latencies, 95), 2),
+        "per_question": per_question,
+    }
+
+
+def evaluate_end_to_end_llm(
+    dataset: List[Dict[str, Any]],
+    settings: Settings,
+    retriever: KnowledgeRetriever,
+    llm_provider: BaseLLMProvider,
+    top_k: int,
+) -> Dict[str, Any]:
+    """Run full RAG answer generation and automated answer/citation verification."""
+    conv = ConversationService(max_turns=settings.max_conversation_turns)
+    pipeline = RAGPipeline(
+        settings=settings,
+        retriever=retriever,
+        llm_provider=llm_provider,
+        conversation_service=conv,
+    )
+
+    per_question: List[Dict[str, Any]] = []
+    numeric_scores: List[float] = []
+    condition_scores: List[float] = []
+    citation_hits: List[float] = []
+    abstention_correct = 0
+    total_latencies: List[float] = []
+
+    for item in dataset:
+        qid = item["id"]
+        follow_up_of = item.get("follow_up_of")
+        session_id = f"e2e_{follow_up_of or qid}"
+
+        response = pipeline.answer_question(
+            question=item["question"],
+            conversation_id=session_id,
+            top_k=top_k,
+        )
+        total_ms = response.diagnostics.total_latency_ms if response.diagnostics else 0.0
+        total_latencies.append(total_ms)
+
+        expected_abstention = bool(item.get("expected_abstention", False))
+        abstained = not response.grounded
+
+        if expected_abstention:
+            is_correct_abstain = abstained and len(response.sources) == 0
+            if is_correct_abstain:
+                abstention_correct += 1
+            per_question.append(
+                {
+                    "id": qid,
+                    "expected_abstention": True,
+                    "abstained": abstained,
+                    "sources_count": len(response.sources),
+                    "correct": is_correct_abstain,
+                    "answer": response.answer,
+                    "total_latency_ms": total_ms,
+                }
+            )
+            continue
+
+        if not abstained:
+            abstention_correct += 1
+        num_cov = keyword_coverage(response.answer, item.get("expected_numbers", []))
+        cond_cov = keyword_coverage(response.answer, item.get("expected_conditions", []))
+        cited_docs = {src.document for src in response.sources}
+        expected_docs = set(item.get("expected_sources", []))
+        cit_acc = 1.0 if (cited_docs & expected_docs) else 0.0
+
+        numeric_scores.append(num_cov)
+        condition_scores.append(cond_cov)
+        citation_hits.append(cit_acc)
+
+        per_question.append(
+            {
+                "id": qid,
+                "expected_abstention": False,
+                "grounded": response.grounded,
+                "numeric_preservation": round(num_cov, 4),
+                "condition_preservation": round(cond_cov, 4),
+                "citation_match": cit_acc,
+                "cited_documents": sorted(cited_docs),
+                "answer": response.answer,
+                "total_latency_ms": total_ms,
+            }
+        )
+
+    return {
+        "assessment_mode": "automated_heuristic_checks",
+        "llm_provider": llm_provider.provider_name,
+        "llm_model": llm_provider.model_name,
+        "numeric_preservation_rate": round(sum(numeric_scores) / max(len(numeric_scores), 1), 4),
+        "condition_preservation_rate": round(sum(condition_scores) / max(len(condition_scores), 1), 4),
+        "citation_accuracy": round(sum(citation_hits) / max(len(citation_hits), 1), 4),
+        "abstention_and_grounding_accuracy": round(abstention_correct / max(len(dataset), 1), 4),
+        "avg_total_latency_ms": round(sum(total_latencies) / max(len(total_latencies), 1), 2),
+        "per_question": per_question,
+    }
+
+
+def compare_retrieval_configurations(
+    dataset: List[Dict[str, Any]],
+    vector_store: ChromaVectorStore,
+    embedding_service: Any,
+    min_relevance_score: float,
+) -> List[Dict[str, Any]]:
+    """Benchmark retrieval configurations across dense-only, dedup, hybrid, and top_k."""
+    configs = [
+        {"name": "dense_only_top4_no_dedup", "top_k": 4, "hybrid": False, "dedup": False},
+        {"name": "dense_dedup_top4", "top_k": 4, "hybrid": False, "dedup": True},
+        {"name": "hybrid_dedup_top4_default", "top_k": 4, "hybrid": True, "dedup": True},
+        {"name": "hybrid_dedup_top6", "top_k": 6, "hybrid": True, "dedup": True},
+    ]
+    results = []
+    for cfg in configs:
+        ret = KnowledgeRetriever(
+            vector_store=vector_store,
+            embedding_service=embedding_service,
+            top_k=cfg["top_k"],
+            fetch_k=24,
+            min_relevance_score=min_relevance_score,
+            enable_hybrid_search=cfg["hybrid"],
+            enable_deduplication=cfg["dedup"],
+        )
+        summary = evaluate_retrieval_only(dataset, ret, top_k=cfg["top_k"])
+        results.append(
+            {
+                "config_name": cfg["name"],
+                "top_k": cfg["top_k"],
+                "hybrid_search": cfg["hybrid"],
+                "deduplication": cfg["dedup"],
+                "precision_at_k": summary["precision_at_k"],
+                "recall_at_k": summary["recall_at_k"],
+                "mrr": summary["mrr"],
+                "section_hit_rate": summary["section_hit_rate"],
+                "abstention_gate_accuracy": summary["abstention_gate_accuracy"],
+                "avg_retrieval_latency_ms": summary["avg_retrieval_latency_ms"],
+            }
+        )
+    return results
+
+
+def run_evaluation(
+    settings: Optional[Settings] = None,
+    retriever: Optional[KnowledgeRetriever] = None,
+    llm_provider: Optional[BaseLLMProvider] = None,
+    run_llm_eval: bool = False,
+    compare_configs: bool = True,
+    top_k_override: Optional[int] = None,
+    save_report: bool = True,
+) -> Dict[str, Any]:
+    """Run complete reproducible RAG evaluation and optionally save report JSON."""
+    cfg = settings or get_settings()
+    dataset = load_eval_dataset()
+    embedding_service = get_embedding_service(cfg.embedding_model_name)
+    vector_store = ChromaVectorStore(
+        persist_dir=cfg.vector_store_dir,
+        collection_name=cfg.chroma_collection_name,
+    )
+    active_retriever = retriever or KnowledgeRetriever(
+        vector_store=vector_store,
+        embedding_service=embedding_service,
+        top_k=top_k_override or cfg.top_k,
+        fetch_k=cfg.retrieval_fetch_k,
+        min_relevance_score=cfg.min_relevance_score,
+        enable_hybrid_search=cfg.enable_hybrid_search,
+        enable_deduplication=cfg.enable_deduplication,
+    )
+    effective_k = top_k_override or cfg.top_k
+
+    start_time = time.perf_counter()
+    retrieval_metrics = evaluate_retrieval_only(dataset, active_retriever, top_k=effective_k)
+
+    config_comparison = (
+        compare_retrieval_configurations(
+            dataset=dataset,
+            vector_store=vector_store,
+            embedding_service=embedding_service,
+            min_relevance_score=cfg.min_relevance_score,
+        )
+        if compare_configs
+        else []
+    )
+
+    provider = llm_provider or create_llm_provider(cfg)
+    if run_llm_eval and provider.is_configured():
+        answer_eval = evaluate_end_to_end_llm(
+            dataset=dataset,
+            settings=cfg,
+            retriever=active_retriever,
+            llm_provider=provider,
+            top_k=effective_k,
+        )
+        answer_status = "completed"
+    elif run_llm_eval and not provider.is_configured():
+        answer_eval = {
+            "status": "skipped_missing_api_key",
+            "reason": "GEMINI_API_KEY is not configured; automated LLM answer metrics were not fabricated.",
+        }
+        answer_status = "skipped_missing_api_key"
+    else:
+        answer_eval = {
+            "status": "skipped_retrieval_only",
+            "reason": "Run with --with-llm and GEMINI_API_KEY configured to execute live Gemini answer evaluation.",
+        }
+        answer_status = "skipped_retrieval_only"
+
+    report = {
+        "generated_at_utc": datetime.now(timezone.utc).isoformat(),
+        "dataset_path": str(DEFAULT_DATASET_PATH.name),
+        "operational_metrics": {
+            "indexed_chunks": vector_store.count(),
+            "indexed_documents": len(vector_store.get_manifest_documents()),
+            "evaluation_question_count": len(dataset),
+            "avg_retrieval_latency_ms": retrieval_metrics["avg_retrieval_latency_ms"],
+            "p95_retrieval_latency_ms": retrieval_metrics["p95_retrieval_latency_ms"],
+            "evaluation_runtime_seconds": round(time.perf_counter() - start_time, 2),
+        },
+        "retrieval_evaluation": {
+            k: v for k, v in retrieval_metrics.items() if k != "per_question"
+        },
+        "answer_evaluation_status": answer_status,
+        "answer_evaluation": answer_eval,
+        "configuration_comparison": config_comparison,
+        "per_question_retrieval": retrieval_metrics["per_question"],
+        "limitations": [
+            "Automated retrieval metrics verify source document and section coverage objectively against verified PDFs.",
+            "If GEMINI_API_KEY is absent, end-to-end LLM answer metrics are explicitly marked skipped rather than mocked or fabricated.",
+            "Unanswerable queries mentioning overlapping banking terms (e.g., 'home loan' vs 'Personal Loans') rely on both retrieval relevance thresholding and strict LLM product-isolation rules.",
+        ],
+    }
+
+    if save_report:
+        DEFAULT_REPORT_PATH.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+
+    return report
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Run FinBase RAG evaluation suite.")
+    parser.add_argument("--with-llm", action="store_true", help="Include live Gemini answer evaluation.")
+    parser.add_argument("--no-compare", action="store_true", help="Skip configuration comparison.")
+    parser.add_argument("--top-k", type=int, default=None, help="Override top_k.")
+    args = parser.parse_args()
+
+    report = run_evaluation(
+        run_llm_eval=args.with_llm,
+        compare_configs=not args.no_compare,
+        top_k_override=args.top_k,
+        save_report=True,
+    )
+    summary = {
+        "operational_metrics": report["operational_metrics"],
+        "retrieval_evaluation": report["retrieval_evaluation"],
+        "answer_evaluation_status": report["answer_evaluation_status"],
+        "configuration_comparison": report["configuration_comparison"],
+    }
+    print(json.dumps(summary, indent=2))
+
+
+if __name__ == "__main__":
+    main()

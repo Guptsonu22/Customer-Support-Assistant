@@ -1,0 +1,87 @@
+"""Integration tests for embedding generation, ChromaDB persistence, and hybrid retrieval."""
+
+from pathlib import Path
+
+from app.config import get_settings
+from app.services.chunking import chunk_document
+from app.services.document_loader import load_pdf_document
+from app.services.embeddings import get_embedding_service
+from app.services.retriever import KnowledgeRetriever
+from app.services.vector_store import ChromaVectorStore
+
+
+def test_chroma_persistence_across_restart_and_duplicate_prevention(tmp_path: Path):
+    settings = get_settings()
+    emb = get_embedding_service(settings.embedding_model_name)
+    doc = load_pdf_document(settings.data_dir / "sample_1.pdf")
+    chunks = chunk_document(doc, chunk_size=700, chunk_overlap=100)
+    vectors = emb.embed_documents([c.text for c in chunks])
+
+    store_1 = ChromaVectorStore(persist_dir=tmp_path / "chroma", collection_name="test_kb")
+    count_first = store_1.upsert_document_chunks(
+        doc_metadata=doc.metadata,
+        chunks=chunks,
+        embeddings=vectors,
+        chunk_size=700,
+        chunk_overlap=100,
+    )
+    assert count_first == len(chunks)
+    assert store_1.is_document_current("sample_1.pdf", str(doc.metadata["document_hash"]), 700, 100)
+
+    # Simulate application restart with a fresh ChromaVectorStore instance pointing to same path
+    store_2 = ChromaVectorStore(persist_dir=tmp_path / "chroma", collection_name="test_kb")
+    assert store_2.count() == len(chunks)
+
+    # Re-upserting same document must not create duplicate chunks
+    store_2.upsert_document_chunks(
+        doc_metadata=doc.metadata,
+        chunks=chunks,
+        embeddings=vectors,
+        chunk_size=700,
+        chunk_overlap=100,
+    )
+    assert store_2.count() == len(chunks)
+
+
+def test_live_retriever_retrieves_all_six_categories_and_rejects_unsupported():
+    settings = get_settings()
+    emb = get_embedding_service(settings.embedding_model_name)
+    store = ChromaVectorStore(
+        persist_dir=settings.vector_store_dir,
+        collection_name=settings.chroma_collection_name,
+    )
+    assert store.count() > 0
+
+    retriever = KnowledgeRetriever(
+        vector_store=store,
+        embedding_service=emb,
+        top_k=settings.top_k,
+        fetch_k=settings.retrieval_fetch_k,
+        min_relevance_score=settings.min_relevance_score,
+        enable_hybrid_search=True,
+        enable_deduplication=True,
+    )
+
+    sample_queries = [
+        ("What is the minimum fixed deposit amount?", "sample_1.pdf"),
+        ("How long does failed UPI auto-reversal take?", "sample_2.pdf"),
+        ("What is the cashback on the Neo credit card?", "sample_3.pdf"),
+        ("Does FinBase provide a zero-balance savings account?", "sample_4.pdf"),
+        ("What are personal loan foreclosure charges?", "sample_5.pdf"),
+        ("Which documents are accepted for KYC?", "sample_6.pdf"),
+    ]
+
+    for question, expected_doc in sample_queries:
+        res = retriever.retrieve(question)
+        assert res.sufficient_context is True, f"Expected sufficient context for: {question}"
+        assert res.chunks, f"No chunks returned for: {question}"
+        assert res.chunks[0].metadata["source_filename"] == expected_doc
+
+    # Unsupported queries must fail relevance gate safely
+    for oos in [
+        "Does FinBase offer a 30-year home loan?",
+        "What is FinBase's health insurance policy premium?",
+        "Does FinBase provide car loans for electric vehicles?",
+    ]:
+        res = retriever.retrieve(oos)
+        assert res.sufficient_context is False, f"Expected abstention for: {oos}"

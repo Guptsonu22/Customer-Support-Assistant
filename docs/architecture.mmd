@@ -1,0 +1,27 @@
+flowchart TB
+    subgraph Offline["1. Offline Document Ingestion Pipeline"]
+        PDFs["6 FinBase Source PDFs<br/>(sample_1..sample_6.pdf)"] --> Loader["PyMuPDF Document Loader<br/>(Span Font Inspection + Page Tracking)"]
+        Loader --> Tables["Table Extractor<br/>(PyMuPDF + pdfplumber Fallback + Cross-Page Headers)"]
+        Loader --> Prep["Preprocessing<br/>(ZapfDingbats Rupee Repair, TOC Strip, SHA-256 Hash)"]
+        Tables --> Chunk["Section-Aware Chunker<br/>(700 chars / 100 overlap, Atomic FAQs & Tables)"]
+        Prep --> Chunk
+        Chunk --> Embed["Sentence Transformers<br/>(all-MiniLM-L6-v2, L2 Normalized)"]
+        Embed --> Chroma[("ChromaDB Vector Store<br/>(Cosine HNSW + Hash Manifest)")]
+    end
+
+    subgraph Online["2. Real-Time Query & Grounded RAG Pipeline"]
+        UI["React + Vite + Tailwind UI<br/>(FinBase Customer Support Desk)"] -->|POST /api/chat| API["FastAPI Backend<br/>(Pydantic Validation + CORS + Error Handlers)"]
+        API --> Memory["Conversation Memory<br/>(Bounded History + Follow-Up Query Rewriting)"]
+        Memory --> Retriever["Hybrid Retriever<br/>(Dense Cosine + Pre-Tokenized Lexical + Dedup)"]
+        Chroma --> Retriever
+        Retriever --> Gate{"Relevance & Product<br/>Coverage Gate"}
+        Gate -->|Insufficient Context| Fallback["Safe Abstention Response<br/>(grounded: false, sources: empty)"]
+        Gate -->|Sufficient Context| Context["Grounded Context Builder<br/>(Source + Page + Policy Code Tags)"]
+        Context --> LLM["Configurable LLM Service<br/>(Google Gemini SDK, temp=0.1, strict rules)"]
+        LLM --> CiteCheck{"LLM Abstained?"}
+        CiteCheck -->|Yes| Fallback
+        CiteCheck -->|No| Citations["Backend Citation Mapper<br/>(Exact PDF, Page, Section, Policy Ref, Excerpt)"]
+        Citations --> Response["Structured JSON Response"]
+        Fallback --> Response
+        Response --> UI
+    end

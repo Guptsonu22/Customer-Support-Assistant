@@ -1,0 +1,21 @@
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.32.0,<1.0.0
+pydantic>=2.10.0,<3.0.0
+pydantic-settings>=2.6.0,<3.0.0
+python-dotenv>=1.0.1,<2.0.0
+
+# Document ingestion & table processing
+pymupdf>=1.25.0,<2.0.0
+pdfplumber>=0.11.4,<1.0.0
+langchain-text-splitters>=0.3.0,<2.0.0
+
+# Embeddings & vector database
+sentence-transformers>=3.3.0
+chromadb>=0.5.20
+
+# Official Google Gemini SDK
+google-genai>=1.0.0
+
+# Testing & HTTP client
+httpx>=0.27.2,<1.0.0
+pytest>=8.3.0,<10.0.0

@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: finbase-rag-api
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt && python scripts/ingest.py
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-2.5-flash
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: ADMIN_INGEST_TOKEN
+        generateValue: true
+      - key: EMBEDDING_MODEL_NAME
+        value: all-MiniLM-L6-v2
+      - key: AUTO_INGEST_ON_STARTUP
+        value: "true"
+      - key: VECTOR_STORE_DIR
+        value: ./vector_store
+      - key: DATA_DIR
+        value: ./data
+      - key: CHUNK_SIZE
+        value: "700"
+      - key: CHUNK_OVERLAP
+        value: "100"
+      - key: TOP_K
+        value: "4"
+      - key: MIN_RELEVANCE_SCORE
+        value: "0.52"

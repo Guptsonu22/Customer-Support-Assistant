@@ -1,0 +1,1410 @@
+{
+  "generated_at_utc": "2026-12-25T06:36:03.164717+00:00",
+  "dataset_path": "test_questions.json",
+  "operational_metrics": {
+    "indexed_chunks": 970,
+    "indexed_documents": 6,
+    "evaluation_question_count": 29,
+    "avg_retrieval_latency_ms": 51.28,
+    "p95_retrieval_latency_ms": 75.18,
+    "evaluation_runtime_seconds": 5.63
+  },
+  "retrieval_evaluation": {
+    "top_k": 4,
+    "hybrid_search": true,
+    "deduplication": true,
+    "min_relevance_score": 0.52,
+    "evaluation_question_count": 29,
+    "answerable_count": 25,
+    "unanswerable_count": 4,
+    "precision_at_k": 0.88,
+    "recall_at_k": 1.0,
+    "mrr": 1.0,
+    "section_hit_rate": 1.0,
+    "in_scope_gate_pass_rate": 1.0,
+    "out_of_scope_gate_rejection_rate": 1.0,
+    "abstention_gate_accuracy": 1.0,
+    "avg_retrieval_latency_ms": 51.28,
+    "p95_retrieval_latency_ms": 75.18
+  },
+  "answer_evaluation_status": "skipped_retrieval_only",
+  "answer_evaluation": {
+    "status": "skipped_retrieval_only",
+    "reason": "Run with --with-llm and GEMINI_API_KEY configured to execute live Gemini answer evaluation."
+  },
+  "configuration_comparison": [
+    {
+      "config_name": "dense_only_top4_no_dedup",
+      "top_k": 4,
+      "hybrid_search": false,
+      "deduplication": false,
+      "precision_at_k": 0.97,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "section_hit_rate": 0.96,
+      "abstention_gate_accuracy": 0.931,
+      "avg_retrieval_latency_ms": 25.53
+    },
+    {
+      "config_name": "dense_dedup_top4",
+      "top_k": 4,
+      "hybrid_search": false,
+      "deduplication": true,
+      "precision_at_k": 0.88,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "section_hit_rate": 0.96,
+      "abstention_gate_accuracy": 0.9655,
+      "avg_retrieval_latency_ms": 25.58
+    },
+    {
+      "config_name": "hybrid_dedup_top4_default",
+      "top_k": 4,
+      "hybrid_search": true,
+      "deduplication": true,
+      "precision_at_k": 0.88,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "section_hit_rate": 1.0,
+      "abstention_gate_accuracy": 1.0,
+      "avg_retrieval_latency_ms": 48.39
+    },
+    {
+      "config_name": "hybrid_dedup_top6",
+      "top_k": 6,
+      "hybrid_search": true,
+      "deduplication": true,
+      "precision_at_k": 0.8253,
+      "recall_at_k": 1.0,
+      "mrr": 1.0,
+      "section_hit_rate": 1.0,
+      "abstention_gate_accuracy": 1.0,
+      "avg_retrieval_latency_ms": 42.03
+    }
+  ],
+  "per_question_retrieval": [
+    {
+      "id": "eval_01",
+      "category": "direct_factual",
+      "question": "What is the minimum fixed deposit amount?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6689,
+      "top_relevance_score": 0.7268,
+      "retrieval_latency_ms": 309.2,
+      "retrieved_sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 23,
+          "relevance_score": 0.7268,
+          "semantic_score": 0.6689
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.714,
+          "semantic_score": 0.6525
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 2: Premature Liquidation and Penalties",
+          "page": 2,
+          "relevance_score": 0.6607,
+          "semantic_score": 0.5842
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 13,
+          "relevance_score": 0.5357,
+          "semantic_score": 0.5458
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_02",
+      "category": "direct_factual",
+      "question": "How long does failed UPI auto-reversal take?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.5958,
+      "top_relevance_score": 0.667,
+      "retrieval_latency_ms": 33.97,
+      "retrieved_sources": [
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 2: Failed Transactions and Auto-Reversal Turnaround Time (TAT)",
+          "page": 2,
+          "relevance_score": 0.667,
+          "semantic_score": 0.5721
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 2: Failed Transactions and Auto-Reversal Turnaround Time (TAT)",
+          "page": 2,
+          "relevance_score": 0.6062,
+          "semantic_score": 0.5958
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 23: Payments & UPI FAQ Directory (Items 1 - 100)",
+          "page": 22,
+          "relevance_score": 0.5177,
+          "semantic_score": 0.4824
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 23: Payments & UPI FAQ Directory (Items 1 - 100)",
+          "page": 11,
+          "relevance_score": 0.4772,
+          "semantic_score": 0.4809
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_03",
+      "category": "direct_factual",
+      "question": "What is the cashback on the Neo credit card?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6545,
+      "top_relevance_score": 0.7705,
+      "retrieval_latency_ms": 31.06,
+      "retrieved_sources": [
+        {
+          "document": "sample_3.pdf",
+          "section": "1.1 FinBase Neo Credit Card (Lifetime Free)",
+          "page": 1,
+          "relevance_score": 0.7705,
+          "semantic_score": 0.6545
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
+          "page": 23,
+          "relevance_score": 0.656,
+          "semantic_score": 0.5782
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
+          "page": 12,
+          "relevance_score": 0.6446,
+          "semantic_score": 0.5636
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
+          "page": 20,
+          "relevance_score": 0.5988,
+          "semantic_score": 0.5048
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_04",
+      "category": "direct_factual",
+      "question": "Does FinBase provide a zero-balance savings account?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.7586,
+      "top_relevance_score": 0.8039,
+      "retrieval_latency_ms": 29.14,
+      "retrieved_sources": [
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 1: Account Features and Minimum Balance Terms",
+          "page": 1,
+          "relevance_score": 0.8039,
+          "semantic_score": 0.7586
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
+          "page": 20,
+          "relevance_score": 0.7274,
+          "semantic_score": 0.6606
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.4747,
+          "semantic_score": 0.6086
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "1.1 FinBase Neo Credit Card (Lifetime Free)",
+          "page": 1,
+          "relevance_score": 0.4519,
+          "semantic_score": 0.5794
+        }
+      ],
+      "precision_at_k": 0.5,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_05",
+      "category": "conditional",
+      "question": "What are personal loan foreclosure charges?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6708,
+      "top_relevance_score": 0.7282,
+      "retrieval_latency_ms": 31.66,
+      "retrieved_sources": [
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 16,
+          "relevance_score": 0.7282,
+          "semantic_score": 0.6708
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 6.2: Foreclosure Charges & Rules",
+          "page": 3,
+          "relevance_score": 0.7247,
+          "semantic_score": 0.6663
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 18,
+          "relevance_score": 0.7238,
+          "semantic_score": 0.6651
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 21: Master Schedule of Personal Loan Fees and Charges",
+          "page": 9,
+          "relevance_score": 0.6724,
+          "semantic_score": 0.5992
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_06",
+      "category": "direct_factual",
+      "question": "Which documents are accepted for KYC?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6193,
+      "top_relevance_score": 0.7379,
+      "retrieval_latency_ms": 25.99,
+      "retrieved_sources": [
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 15,
+          "relevance_score": 0.7379,
+          "semantic_score": 0.6127
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 2: Officially Valid Documents (OVD) Accepted",
+          "page": 2,
+          "relevance_score": 0.7018,
+          "semantic_score": 0.5665
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 13,
+          "relevance_score": 0.6698,
+          "semantic_score": 0.6193
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 8,
+          "relevance_score": 0.5246,
+          "semantic_score": 0.5786
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_07",
+      "category": "numerical",
+      "question": "What are the TDS thresholds and non-PAN TDS rate on fixed deposit interest?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6638,
+      "top_relevance_score": 0.6509,
+      "retrieval_latency_ms": 37.81,
+      "retrieved_sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 3: Tax Deducted at Source (TDS) & Form 15G / 15H",
+          "page": 2,
+          "relevance_score": 0.6509,
+          "semantic_score": 0.6638
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 23,
+          "relevance_score": 0.6462,
+          "semantic_score": 0.5916
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
+          "page": 16,
+          "relevance_score": 0.5268,
+          "semantic_score": 0.564
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
+          "page": 12,
+          "relevance_score": 0.5141,
+          "semantic_score": 0.5477
+        }
+      ],
+      "precision_at_k": 0.5,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_08",
+      "category": "conditional",
+      "question": "What penalty applies if I break my Fixed Deposit prematurely within 7 days versus after 7 days?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6246,
+      "top_relevance_score": 0.6812,
+      "retrieval_latency_ms": 39.59,
+      "retrieved_sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 2: Premature Liquidation and Penalties",
+          "page": 2,
+          "relevance_score": 0.6812,
+          "semantic_score": 0.6246
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 20,
+          "relevance_score": 0.6019,
+          "semantic_score": 0.6024
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 2: Failed Transactions and Auto-Reversal Turnaround Time (TAT)",
+          "page": 2,
+          "relevance_score": 0.4077,
+          "semantic_score": 0.4663
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 5: Electronic Fraud & Zero Liability Policy",
+          "page": 2,
+          "relevance_score": 0.3704,
+          "semantic_score": 0.3903
+        }
+      ],
+      "precision_at_k": 0.5,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_09",
+      "category": "numerical",
+      "question": "What is the minimum monthly Mutual Fund SIP and minimum 24K digital gold purchase?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6888,
+      "top_relevance_score": 0.6451,
+      "retrieval_latency_ms": 41.81,
+      "retrieved_sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 19,
+          "relevance_score": 0.6451,
+          "semantic_score": 0.6625
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 14,
+          "relevance_score": 0.629,
+          "semantic_score": 0.6888
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 4: FinBase Wealth — Mutual Funds & SIP",
+          "page": 2,
+          "relevance_score": 0.5836,
+          "semantic_score": 0.6307
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 5: FinBase Wealth — 24K Digital Gold and Silver",
+          "page": 2,
+          "relevance_score": 0.5807,
+          "semantic_score": 0.58
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_10",
+      "category": "direct_factual",
+      "question": "Does FinBase offer cryptocurrency trading or agricultural farmland loans?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6889,
+      "top_relevance_score": 0.7974,
+      "retrieval_latency_ms": 35.24,
+      "retrieved_sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 22: Explicit Product Exclusions & Unsupported Services Policy",
+          "page": 8,
+          "relevance_score": 0.7974,
+          "semantic_score": 0.6889
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 12,
+          "relevance_score": 0.6274,
+          "semantic_score": 0.6633
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 19,
+          "relevance_score": 0.5702,
+          "semantic_score": 0.59
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 3: Loan Quantums, Slabs, and Tenure Options",
+          "page": 2,
+          "relevance_score": 0.3951,
+          "semantic_score": 0.4595
+        }
+      ],
+      "precision_at_k": 0.75,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_11",
+      "category": "conditional",
+      "question": "What is the UPI payment limit during the first 24 hours after resetting a UPI PIN?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.7732,
+      "top_relevance_score": 0.8631,
+      "retrieval_latency_ms": 41.04,
+      "retrieved_sources": [
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 23: Payments & UPI FAQ Directory (Items 1 - 100)",
+          "page": 22,
+          "relevance_score": 0.8631,
+          "semantic_score": 0.7732
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 1: UPI Limits and 24-Hour Security Cooling Period",
+          "page": 1,
+          "relevance_score": 0.7281,
+          "semantic_score": 0.6533
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 23: Payments & UPI FAQ Directory (Items 1 - 100)",
+          "page": 12,
+          "relevance_score": 0.6005,
+          "semantic_score": 0.6208
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 23: Payments & UPI FAQ Directory (Items 1 - 100)",
+          "page": 22,
+          "relevance_score": 0.5705,
+          "semantic_score": 0.625
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_12",
+      "category": "numerical",
+      "question": "What does UPI response code U69 mean and what is the IMPS technical reversal SLA?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.5689,
+      "top_relevance_score": 0.5721,
+      "retrieval_latency_ms": 40.17,
+      "retrieved_sources": [
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 23: Payments & UPI FAQ Directory (Items 1 - 100)",
+          "page": 23,
+          "relevance_score": 0.5721,
+          "semantic_score": 0.5689
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 21: Master Auto-Reversal SLA and Compensation Matrix",
+          "page": 8,
+          "relevance_score": 0.495,
+          "semantic_score": 0.5171
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 13: Payment Gateway Mechanics & Settlement Standards 13",
+          "page": 6,
+          "relevance_score": 0.4445,
+          "semantic_score": 0.4348
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 21: Master Auto-Reversal SLA and Compensation Matrix",
+          "page": 8,
+          "relevance_score": 0.4347,
+          "semantic_score": 0.4985
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_13",
+      "category": "comparison",
+      "question": "Compare the annual fee, waiver threshold, and foreign currency markup for FinBase Luxe and FinBase Metal credit cards.",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.782,
+      "top_relevance_score": 0.7966,
+      "retrieval_latency_ms": 44.64,
+      "retrieved_sources": [
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
+          "page": 9,
+          "relevance_score": 0.7966,
+          "semantic_score": 0.782
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
+          "page": 22,
+          "relevance_score": 0.774,
+          "semantic_score": 0.753
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
+          "page": 20,
+          "relevance_score": 0.6735,
+          "semantic_score": 0.7224
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 21: Master Schedule of Credit Card Fees and Penalties",
+          "page": 9,
+          "relevance_score": 0.3417,
+          "semantic_score": 0.25
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_14",
+      "category": "numerical",
+      "question": "How is the credit card Minimum Amount Due calculated and what is the finance charge on unpaid balances?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6885,
+      "top_relevance_score": 0.7151,
+      "retrieval_latency_ms": 42.4,
+      "retrieved_sources": [
+        {
+          "document": "sample_3.pdf",
+          "section": "3.2 Minimum Amount Due (MAD) Calculation",
+          "page": 2,
+          "relevance_score": 0.7151,
+          "semantic_score": 0.6399
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
+          "page": 17,
+          "relevance_score": 0.669,
+          "semantic_score": 0.6885
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
+          "page": 20,
+          "relevance_score": 0.6466,
+          "semantic_score": 0.6879
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 3: Billing Cycle, Grace Period, and Minimum Amount Due (MAD) — 3.1 Interest-Free Grace Period",
+          "page": 2,
+          "relevance_score": 0.5428,
+          "semantic_score": 0.5549
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_15",
+      "category": "numerical",
+      "question": "What are the tiered savings account interest rates for daily balances up to ₹10 lakh and above ₹10 lakh?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.7474,
+      "top_relevance_score": 0.786,
+      "retrieval_latency_ms": 42.35,
+      "retrieved_sources": [
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 2: Tiered Savings Account Interest Rate Slabs",
+          "page": 2,
+          "relevance_score": 0.786,
+          "semantic_score": 0.7474
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
+          "page": 16,
+          "relevance_score": 0.7575,
+          "semantic_score": 0.735
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
+          "page": 24,
+          "relevance_score": 0.6098,
+          "semantic_score": 0.6845
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 2: Tiered Savings Account Interest Rate Slabs",
+          "page": 2,
+          "relevance_score": 0.5667,
+          "semantic_score": 0.6292
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_16",
+      "category": "conditional",
+      "question": "How many free ATM cash withdrawals are allowed per month and what fee applies after the free limit?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6332,
+      "top_relevance_score": 0.6339,
+      "retrieval_latency_ms": 42.09,
+      "retrieved_sources": [
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 3: Electronic Fund Transfer Limits & Charges",
+          "page": 2,
+          "relevance_score": 0.6339,
+          "semantic_score": 0.6332
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 23: Digital Savings Account FAQ Directory (Items 1 - 100)",
+          "page": 18,
+          "relevance_score": 0.5909,
+          "semantic_score": 0.6037
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
+          "page": 18,
+          "relevance_score": 0.566,
+          "semantic_score": 0.6231
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "3.3 Finance Charges and Annual Percentage Rate (APR)",
+          "page": 2,
+          "relevance_score": 0.5201,
+          "semantic_score": 0.5899
+        }
+      ],
+      "precision_at_k": 0.5,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_17",
+      "category": "direct_factual",
+      "question": "What are the minimum salary, CIBIL score, and age eligibility rules for a salaried personal loan?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.7062,
+      "top_relevance_score": 0.6829,
+      "retrieval_latency_ms": 49.03,
+      "retrieved_sources": [
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 15,
+          "relevance_score": 0.6829,
+          "semantic_score": 0.7062
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 12,
+          "relevance_score": 0.6546,
+          "semantic_score": 0.67
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 2: Borrower Eligibility Criteria — 2.1 Age and Nationality",
+          "page": 1,
+          "relevance_score": 0.5986,
+          "semantic_score": 0.6264
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 12,
+          "relevance_score": 0.5332,
+          "semantic_score": 0.5989
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_18",
+      "category": "numerical",
+      "question": "What is the personal loan processing fee and EMI bounce charge?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6571,
+      "top_relevance_score": 0.7097,
+      "retrieval_latency_ms": 64.87,
+      "retrieved_sources": [
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 20,
+          "relevance_score": 0.7097,
+          "semantic_score": 0.6571
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 19,
+          "relevance_score": 0.6951,
+          "semantic_score": 0.6384
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 21: Master Schedule of Personal Loan Fees and Charges",
+          "page": 9,
+          "relevance_score": 0.5977,
+          "semantic_score": 0.6052
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "4.2 Upfront Processing Charges",
+          "page": 2,
+          "relevance_score": 0.5952,
+          "semantic_score": 0.6019
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_19",
+      "category": "conditional",
+      "question": "What is the customer fraud liability if reported within 3 calendar days versus between 4 to 7 calendar days?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6205,
+      "top_relevance_score": 0.6872,
+      "retrieval_latency_ms": 82.06,
+      "retrieved_sources": [
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 20,
+          "relevance_score": 0.6872,
+          "semantic_score": 0.6104
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 5: Electronic Fraud & Zero Liability Policy",
+          "page": 2,
+          "relevance_score": 0.6497,
+          "semantic_score": 0.531
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 5: Electronic Fraud & Zero Liability Policy",
+          "page": 2,
+          "relevance_score": 0.5817,
+          "semantic_score": 0.6205
+        },
+        {
+          "document": "sample_2.pdf",
+          "section": "Section 3: Merchant Disputes, Chargebacks, and Provisional Credit",
+          "page": 2,
+          "relevance_score": 0.4679,
+          "semantic_score": 0.4745
+        }
+      ],
+      "precision_at_k": 0.75,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_20",
+      "category": "direct_factual",
+      "question": "What are the Video KYC agent operating hours and required prerequisites?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6892,
+      "top_relevance_score": 0.7661,
+      "retrieval_latency_ms": 49.19,
+      "retrieved_sources": [
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 3: Video KYC Process, Timings, and Prerequisites",
+          "page": 2,
+          "relevance_score": 0.7661,
+          "semantic_score": 0.6892
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 23,
+          "relevance_score": 0.7147,
+          "semantic_score": 0.6635
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 13,
+          "relevance_score": 0.5416,
+          "semantic_score": 0.5331
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 22,
+          "relevance_score": 0.4727,
+          "semantic_score": 0.4852
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_21",
+      "category": "paraphrased",
+      "question": "How long of no transactions makes a FinBase account dormant, and how can I reactivate it?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.7736,
+      "top_relevance_score": 0.7292,
+      "retrieval_latency_ms": 46.66,
+      "retrieved_sources": [
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 4: Account Inactivity, Dormancy, and Reactivation",
+          "page": 2,
+          "relevance_score": 0.7292,
+          "semantic_score": 0.7736
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 20,
+          "relevance_score": 0.6292,
+          "semantic_score": 0.6455
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 21,
+          "relevance_score": 0.5308,
+          "semantic_score": 0.5597
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 6: Emergency Account & Card Blocking Protocols",
+          "page": 2,
+          "relevance_score": 0.5025,
+          "semantic_score": 0.5636
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_22",
+      "category": "multi_document",
+      "question": "What are the transaction limits on a Minimum KYC account and what unlocks personal loans and credit cards?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.7291,
+      "top_relevance_score": 0.8074,
+      "retrieval_latency_ms": 47.45,
+      "retrieved_sources": [
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 1: Customer Identification and KYC Tiers",
+          "page": 1,
+          "relevance_score": 0.8074,
+          "semantic_score": 0.7018
+        },
+        {
+          "document": "sample_6.pdf",
+          "section": "Section 23: KYC & Security FAQ Directory (Items 1 - 100)",
+          "page": 17,
+          "relevance_score": 0.6787,
+          "semantic_score": 0.7291
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 10: Operational Procedures, Underwriting Rules & Standards 10",
+          "page": 4,
+          "relevance_score": 0.4875,
+          "semantic_score": 0.5686
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 7: Operational Procedures, Underwriting Rules & Standards 7",
+          "page": 3,
+          "relevance_score": 0.4874,
+          "semantic_score": 0.5685
+        }
+      ],
+      "precision_at_k": 0.5,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_23",
+      "category": "multi_document",
+      "question": "How does a 1-year regular Fixed Deposit interest rate compare with the top FinBase Digital Savings Account interest slab?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.6718,
+      "top_relevance_score": 0.6113,
+      "retrieval_latency_ms": 50.05,
+      "retrieved_sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.6113,
+          "semantic_score": 0.6718
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 2: Tiered Savings Account Interest Rate Slabs",
+          "page": 1,
+          "relevance_score": 0.5868,
+          "semantic_score": 0.6403
+        },
+        {
+          "document": "sample_4.pdf",
+          "section": "Section 2: Tiered Savings Account Interest Rate Slabs",
+          "page": 2,
+          "relevance_score": 0.5608,
+          "semantic_score": 0.5847
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.4996,
+          "semantic_score": 0.5286
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_24a",
+      "category": "follow_up",
+      "question": "What is the interest rate on a one-year FD?",
+      "rewritten_query": null,
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.5898,
+      "top_relevance_score": 0.6597,
+      "retrieval_latency_ms": 40.05,
+      "retrieved_sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 2: Premature Liquidation and Penalties",
+          "page": 2,
+          "relevance_score": 0.6597,
+          "semantic_score": 0.5808
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 13,
+          "relevance_score": 0.6175,
+          "semantic_score": 0.5267
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.5934,
+          "semantic_score": 0.5898
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 17,
+          "relevance_score": 0.5675,
+          "semantic_score": 0.5567
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_24b",
+      "category": "follow_up",
+      "question": "What about senior citizens?",
+      "rewritten_query": "What is the interest rate on a one-year FD? — Follow-up: What about senior citizens?",
+      "expected_abstention": false,
+      "sufficient_context_predicted": true,
+      "top_semantic_score": 0.7599,
+      "top_relevance_score": 0.691,
+      "retrieval_latency_ms": 53.03,
+      "retrieved_sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 2,
+          "relevance_score": 0.691,
+          "semantic_score": 0.7599
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 16,
+          "relevance_score": 0.6385,
+          "semantic_score": 0.6423
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.5998,
+          "semantic_score": 0.643
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 1: Fixed Deposit Tenures, Interest Rates, and Senior Citizen Advantage",
+          "page": 1,
+          "relevance_score": 0.559,
+          "semantic_score": 0.5908
+        }
+      ],
+      "precision_at_k": 1.0,
+      "recall_at_k": 1.0,
+      "reciprocal_rank": 1.0,
+      "section_hit": 1.0,
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_25",
+      "category": "unanswerable",
+      "question": "Does FinBase offer a 30-year home loan?",
+      "rewritten_query": null,
+      "expected_abstention": true,
+      "sufficient_context_predicted": false,
+      "top_semantic_score": 0.652,
+      "top_relevance_score": 0.6042,
+      "retrieval_latency_ms": 31.68,
+      "retrieved_sources": [
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 19,
+          "relevance_score": 0.6042,
+          "semantic_score": 0.652
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 22: Explicit Product Exclusions & Unsupported Services Policy",
+          "page": 8,
+          "relevance_score": 0.5304,
+          "semantic_score": 0.5573
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 3: Loan Quantums, Slabs, and Tenure Options",
+          "page": 2,
+          "relevance_score": 0.4813,
+          "semantic_score": 0.4944
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 1: Executive Summary & Objective",
+          "page": 1,
+          "relevance_score": 0.443,
+          "semantic_score": 0.5067
+        }
+      ],
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_26",
+      "category": "unanswerable",
+      "question": "What is FinBase's health insurance policy premium and cashless hospital network coverage?",
+      "rewritten_query": null,
+      "expected_abstention": true,
+      "sufficient_context_predicted": false,
+      "top_semantic_score": 0.4734,
+      "top_relevance_score": 0.3967,
+      "retrieval_latency_ms": 38.79,
+      "retrieved_sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 22: Explicit Product Exclusions & Unsupported Services Policy",
+          "page": 8,
+          "relevance_score": 0.3967,
+          "semantic_score": 0.4734
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "1.1 FinBase Neo Credit Card (Lifetime Free)",
+          "page": 1,
+          "relevance_score": 0.3691,
+          "semantic_score": 0.4732
+        },
+        {
+          "document": "sample_3.pdf",
+          "section": "Section 23: Cardholder FAQ Directory (Items 1 - 100)",
+          "page": 23,
+          "relevance_score": 0.3546,
+          "semantic_score": 0.4546
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "FinBase Personal Loans Master Policy & Operational Manual",
+          "page": 1,
+          "relevance_score": 0.3524,
+          "semantic_score": 0.4166
+        }
+      ],
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_27",
+      "category": "unanswerable",
+      "question": "What is FinBase's current stock price on the National Stock Exchange?",
+      "rewritten_query": null,
+      "expected_abstention": true,
+      "sufficient_context_predicted": false,
+      "top_semantic_score": 0.5392,
+      "top_relevance_score": 0.4844,
+      "retrieval_latency_ms": 33.99,
+      "retrieved_sources": [
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 22: Explicit Product Exclusions & Unsupported Services Policy",
+          "page": 8,
+          "relevance_score": 0.4844,
+          "semantic_score": 0.5082
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 17,
+          "relevance_score": 0.4646,
+          "semantic_score": 0.5392
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 24,
+          "relevance_score": 0.4594,
+          "semantic_score": 0.5326
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "FinBase Fixed Deposits & Wealth Products Master Guidelines",
+          "page": 1,
+          "relevance_score": 0.3629,
+          "semantic_score": 0.4653
+        }
+      ],
+      "abstention_gate_correct": true
+    },
+    {
+      "id": "eval_28",
+      "category": "unanswerable",
+      "question": "Does FinBase provide car loans for electric vehicles?",
+      "rewritten_query": null,
+      "expected_abstention": true,
+      "sufficient_context_predicted": false,
+      "top_semantic_score": 0.5325,
+      "top_relevance_score": 0.5034,
+      "retrieval_latency_ms": 32.1,
+      "retrieved_sources": [
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 1: Executive Summary & Objective",
+          "page": 1,
+          "relevance_score": 0.5034,
+          "semantic_score": 0.5325
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 22: Explicit Product Exclusions & Unsupported Services Policy",
+          "page": 8,
+          "relevance_score": 0.5029,
+          "semantic_score": 0.5319
+        },
+        {
+          "document": "sample_1.pdf",
+          "section": "Section 23: Fixed Deposits & Wealth FAQ Directory (Items 1 - 100)",
+          "page": 19,
+          "relevance_score": 0.4587,
+          "semantic_score": 0.4752
+        },
+        {
+          "document": "sample_5.pdf",
+          "section": "Section 23: Comprehensive Personal Loans FAQ Directory (Items 1 - 100)",
+          "page": 21,
+          "relevance_score": 0.4537,
+          "semantic_score": 0.5253
+        }
+      ],
+      "abstention_gate_correct": true
+    }
+  ],
+  "limitations": [
+    "Automated retrieval metrics verify source document and section coverage objectively against verified PDFs.",
+    "If GEMINI_API_KEY is absent, end-to-end LLM answer metrics are explicitly marked skipped rather than mocked or fabricated.",
+    "Unanswerable queries mentioning overlapping banking terms (e.g., 'home loan' vs 'Personal Loans') rely on both retrieval relevance thresholding and strict LLM product-isolation rules."
+  ]
+}
