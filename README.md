@@ -152,7 +152,8 @@ Interactive OpenAPI documentation is automatically served at `http://localhost:8
 │   ├── vercel.json
 │   └── .env.example
 ├── tests/                   # Backend pytest suite (7 test modules)
-├── docs/                    # architecture.md, architecture.mmd, evaluation.md, demo-script.md
+├── docs/                    # PRD.md, TRD.md, APP_FLOW.md, UI_UX_BRIEF.md, BACKEND_SCHEMA.md,
+│                            # IMPLEMENTATION_PLAN.md, architecture.md, architecture.mmd, evaluation.md, demo-script.md
 ├── render.yaml
 ├── .gitignore
 └── README.md
