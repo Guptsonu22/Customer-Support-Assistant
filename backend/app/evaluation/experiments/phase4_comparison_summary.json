@@ -1,0 +1,531 @@
+{
+  "generated_at_utc": "2026-12-25T12:33:45.070554+00:00",
+  "model": "gemini-3.5-flash-lite",
+  "system_prompt_sha256_prefix": "631e94f63e597f4d",
+  "configs": [
+    {
+      "config_id": "A",
+      "name": "chunk500_top4",
+      "chunk_size": 500,
+      "chunk_overlap": 75,
+      "top_k": 4,
+      "total_chunks": 1268,
+      "trials_executed": 3,
+      "retrieval_only_metrics": {
+        "top_k": 4,
+        "hybrid_search": true,
+        "deduplication": true,
+        "min_relevance_score": 0.52,
+        "evaluation_question_count": 29,
+        "answerable_count": 25,
+        "unanswerable_count": 4,
+        "precision_at_k": 0.94,
+        "recall_at_k": 0.98,
+        "hit_rate_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 0.9878,
+        "context_precision": 0.9967,
+        "context_recall": 0.9533,
+        "section_hit_rate": 1.0,
+        "in_scope_gate_pass_rate": 1.0,
+        "out_of_scope_gate_rejection_rate": 1.0,
+        "abstention_gate_accuracy": 1.0,
+        "avg_chunks_returned": 4.0,
+        "avg_relevant_chunks": 3.76,
+        "avg_irrelevant_chunks": 0.24,
+        "irrelevant_context_rate": 0.06,
+        "avg_tail_slots_5_6_irrelevant": 0.0,
+        "avg_context_chars": 1976.7,
+        "avg_retrieval_latency_ms": 65.67,
+        "p95_retrieval_latency_ms": 90.35
+      },
+      "live_llm_aggregated": {
+        "answer_correctness": {
+          "mean": 0.8187,
+          "std": 0.0162,
+          "min": 0.8064,
+          "max": 0.8416
+        },
+        "groundedness": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "citation_accuracy": {
+          "mean": 0.9425,
+          "std": 0.0163,
+          "min": 0.931,
+          "max": 0.9655
+        },
+        "extraneous_citation_rate": {
+          "mean": 0.08,
+          "std": 0.0,
+          "min": 0.08,
+          "max": 0.08
+        },
+        "avg_extraneous_citations_per_query": {
+          "mean": 0.08,
+          "std": 0.0,
+          "min": 0.08,
+          "max": 0.08
+        },
+        "avg_citations_per_query": {
+          "mean": 2.5733,
+          "std": 0.0754,
+          "min": 2.52,
+          "max": 2.68
+        },
+        "completeness": {
+          "mean": 0.8805,
+          "std": 0.0038,
+          "min": 0.8752,
+          "max": 0.8832
+        },
+        "numeric_preservation_rate": {
+          "mean": 0.8542,
+          "std": 0.0063,
+          "min": 0.8453,
+          "max": 0.8587
+        },
+        "condition_preservation_rate": {
+          "mean": 0.92,
+          "std": 0.0,
+          "min": 0.92,
+          "max": 0.92
+        },
+        "abstention_accuracy": {
+          "mean": 0.9425,
+          "std": 0.0163,
+          "min": 0.931,
+          "max": 0.9655
+        },
+        "hallucination_or_unsupported_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "avg_total_latency_ms": {
+          "mean": 1750.23,
+          "std": 69.214,
+          "min": 1652.89,
+          "max": 1807.82
+        },
+        "p95_total_latency_ms": {
+          "mean": 4064.7367,
+          "std": 482.7843,
+          "min": 3382.0,
+          "max": 4411.01
+        }
+      },
+      "api_telemetry_totals": {
+        "api_attempts": 76,
+        "successful_requests": 75,
+        "failed_requests": 0,
+        "internal_retries": 1,
+        "outer_eval_retries": 0,
+        "total_retries": 1,
+        "rate_limit_429_errors": 0,
+        "service_503_errors": 1,
+        "timeout_errors": 0,
+        "other_errors": 0,
+        "api_failures_excluded_count": 0
+      },
+      "report_file": "config_A_chunk500_top4.json"
+    },
+    {
+      "config_id": "B",
+      "name": "chunk500_top6",
+      "chunk_size": 500,
+      "chunk_overlap": 75,
+      "top_k": 6,
+      "total_chunks": 1268,
+      "trials_executed": 3,
+      "retrieval_only_metrics": {
+        "top_k": 6,
+        "hybrid_search": true,
+        "deduplication": true,
+        "min_relevance_score": 0.52,
+        "evaluation_question_count": 29,
+        "answerable_count": 25,
+        "unanswerable_count": 4,
+        "precision_at_k": 0.8787,
+        "recall_at_k": 0.98,
+        "hit_rate_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 0.9865,
+        "context_precision": 0.9933,
+        "context_recall": 0.9667,
+        "section_hit_rate": 1.0,
+        "in_scope_gate_pass_rate": 1.0,
+        "out_of_scope_gate_rejection_rate": 1.0,
+        "abstention_gate_accuracy": 1.0,
+        "avg_chunks_returned": 5.84,
+        "avg_relevant_chunks": 5.12,
+        "avg_irrelevant_chunks": 0.72,
+        "irrelevant_context_rate": 0.1233,
+        "avg_tail_slots_5_6_irrelevant": 0.48,
+        "avg_context_chars": 2717.4,
+        "avg_retrieval_latency_ms": 166.96,
+        "p95_retrieval_latency_ms": 247.81
+      },
+      "live_llm_aggregated": {
+        "answer_correctness": {
+          "mean": 0.8533,
+          "std": 0.0022,
+          "min": 0.8502,
+          "max": 0.8552
+        },
+        "groundedness": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "citation_accuracy": {
+          "mean": 0.9655,
+          "std": 0.0,
+          "min": 0.9655,
+          "max": 0.9655
+        },
+        "extraneous_citation_rate": {
+          "mean": 0.08,
+          "std": 0.0,
+          "min": 0.08,
+          "max": 0.08
+        },
+        "avg_extraneous_citations_per_query": {
+          "mean": 0.12,
+          "std": 0.0,
+          "min": 0.12,
+          "max": 0.12
+        },
+        "avg_citations_per_query": {
+          "mean": 3.16,
+          "std": 0.0,
+          "min": 3.16,
+          "max": 3.16
+        },
+        "completeness": {
+          "mean": 0.9139,
+          "std": 0.0038,
+          "min": 0.9112,
+          "max": 0.9192
+        },
+        "numeric_preservation_rate": {
+          "mean": 0.9098,
+          "std": 0.0063,
+          "min": 0.9053,
+          "max": 0.9187
+        },
+        "condition_preservation_rate": {
+          "mean": 0.92,
+          "std": 0.0,
+          "min": 0.92,
+          "max": 0.92
+        },
+        "abstention_accuracy": {
+          "mean": 0.9655,
+          "std": 0.0,
+          "min": 0.9655,
+          "max": 0.9655
+        },
+        "hallucination_or_unsupported_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "avg_total_latency_ms": {
+          "mean": 2332.2833,
+          "std": 645.5118,
+          "min": 1619.91,
+          "max": 3182.86
+        },
+        "p95_total_latency_ms": {
+          "mean": 4733.3133,
+          "std": 1069.4685,
+          "min": 3500.56,
+          "max": 6108.56
+        }
+      },
+      "api_telemetry_totals": {
+        "api_attempts": 75,
+        "successful_requests": 75,
+        "failed_requests": 0,
+        "internal_retries": 0,
+        "outer_eval_retries": 0,
+        "total_retries": 0,
+        "rate_limit_429_errors": 0,
+        "service_503_errors": 0,
+        "timeout_errors": 0,
+        "other_errors": 0,
+        "api_failures_excluded_count": 0
+      },
+      "report_file": "config_B_chunk500_top6.json"
+    },
+    {
+      "config_id": "C",
+      "name": "chunk700_top4",
+      "chunk_size": 700,
+      "chunk_overlap": 100,
+      "top_k": 4,
+      "total_chunks": 1059,
+      "trials_executed": 3,
+      "retrieval_only_metrics": {
+        "top_k": 4,
+        "hybrid_search": true,
+        "deduplication": true,
+        "min_relevance_score": 0.52,
+        "evaluation_question_count": 29,
+        "answerable_count": 25,
+        "unanswerable_count": 4,
+        "precision_at_k": 0.91,
+        "recall_at_k": 1.0,
+        "hit_rate_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 0.9817,
+        "context_precision": 0.9967,
+        "context_recall": 0.9733,
+        "section_hit_rate": 1.0,
+        "in_scope_gate_pass_rate": 1.0,
+        "out_of_scope_gate_rejection_rate": 1.0,
+        "abstention_gate_accuracy": 1.0,
+        "avg_chunks_returned": 4.0,
+        "avg_relevant_chunks": 3.64,
+        "avg_irrelevant_chunks": 0.36,
+        "irrelevant_context_rate": 0.09,
+        "avg_tail_slots_5_6_irrelevant": 0.0,
+        "avg_context_chars": 2232.8,
+        "avg_retrieval_latency_ms": 75.75,
+        "p95_retrieval_latency_ms": 122.15
+      },
+      "live_llm_aggregated": {
+        "answer_correctness": {
+          "mean": 0.8499,
+          "std": 0.0052,
+          "min": 0.8425,
+          "max": 0.8542
+        },
+        "groundedness": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "citation_accuracy": {
+          "mean": 0.9655,
+          "std": 0.0,
+          "min": 0.9655,
+          "max": 0.9655
+        },
+        "extraneous_citation_rate": {
+          "mean": 0.04,
+          "std": 0.0,
+          "min": 0.04,
+          "max": 0.04
+        },
+        "avg_extraneous_citations_per_query": {
+          "mean": 0.04,
+          "std": 0.0,
+          "min": 0.04,
+          "max": 0.04
+        },
+        "avg_citations_per_query": {
+          "mean": 2.76,
+          "std": 0.0,
+          "min": 2.76,
+          "max": 2.76
+        },
+        "completeness": {
+          "mean": 0.9072,
+          "std": 0.0033,
+          "min": 0.9032,
+          "max": 0.9112
+        },
+        "numeric_preservation_rate": {
+          "mean": 0.8987,
+          "std": 0.0054,
+          "min": 0.892,
+          "max": 0.9053
+        },
+        "condition_preservation_rate": {
+          "mean": 0.92,
+          "std": 0.0,
+          "min": 0.92,
+          "max": 0.92
+        },
+        "abstention_accuracy": {
+          "mean": 0.9655,
+          "std": 0.0,
+          "min": 0.9655,
+          "max": 0.9655
+        },
+        "hallucination_or_unsupported_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "avg_total_latency_ms": {
+          "mean": 3235.1167,
+          "std": 70.471,
+          "min": 3137.92,
+          "max": 3302.79
+        },
+        "p95_total_latency_ms": {
+          "mean": 7401.15,
+          "std": 746.764,
+          "min": 6513.74,
+          "max": 8340.7
+        }
+      },
+      "api_telemetry_totals": {
+        "api_attempts": 76,
+        "successful_requests": 75,
+        "failed_requests": 0,
+        "internal_retries": 1,
+        "outer_eval_retries": 0,
+        "total_retries": 1,
+        "rate_limit_429_errors": 0,
+        "service_503_errors": 1,
+        "timeout_errors": 0,
+        "other_errors": 0,
+        "api_failures_excluded_count": 0
+      },
+      "report_file": "config_C_chunk700_top4.json"
+    },
+    {
+      "config_id": "D",
+      "name": "chunk700_top6",
+      "chunk_size": 700,
+      "chunk_overlap": 100,
+      "top_k": 6,
+      "total_chunks": 1059,
+      "trials_executed": 3,
+      "retrieval_only_metrics": {
+        "top_k": 6,
+        "hybrid_search": true,
+        "deduplication": true,
+        "min_relevance_score": 0.52,
+        "evaluation_question_count": 29,
+        "answerable_count": 25,
+        "unanswerable_count": 4,
+        "precision_at_k": 0.872,
+        "recall_at_k": 1.0,
+        "hit_rate_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 0.9773,
+        "context_precision": 0.9813,
+        "context_recall": 0.9867,
+        "section_hit_rate": 1.0,
+        "in_scope_gate_pass_rate": 1.0,
+        "out_of_scope_gate_rejection_rate": 1.0,
+        "abstention_gate_accuracy": 1.0,
+        "avg_chunks_returned": 5.68,
+        "avg_relevant_chunks": 4.92,
+        "avg_irrelevant_chunks": 0.76,
+        "irrelevant_context_rate": 0.1338,
+        "avg_tail_slots_5_6_irrelevant": 0.4,
+        "avg_context_chars": 3052.6,
+        "avg_retrieval_latency_ms": 76.32,
+        "p95_retrieval_latency_ms": 112.67
+      },
+      "live_llm_aggregated": {
+        "answer_correctness": {
+          "mean": 0.8532,
+          "std": 0.0031,
+          "min": 0.8509,
+          "max": 0.8576
+        },
+        "groundedness": {
+          "mean": 1.0,
+          "std": 0.0,
+          "min": 1.0,
+          "max": 1.0
+        },
+        "citation_accuracy": {
+          "mean": 0.977,
+          "std": 0.0163,
+          "min": 0.9655,
+          "max": 1.0
+        },
+        "extraneous_citation_rate": {
+          "mean": 0.04,
+          "std": 0.0,
+          "min": 0.04,
+          "max": 0.04
+        },
+        "avg_extraneous_citations_per_query": {
+          "mean": 0.04,
+          "std": 0.0,
+          "min": 0.04,
+          "max": 0.04
+        },
+        "avg_citations_per_query": {
+          "mean": 3.32,
+          "std": 0.0566,
+          "min": 3.28,
+          "max": 3.4
+        },
+        "completeness": {
+          "mean": 0.9125,
+          "std": 0.005,
+          "min": 0.9072,
+          "max": 0.9192
+        },
+        "numeric_preservation_rate": {
+          "mean": 0.9076,
+          "std": 0.0083,
+          "min": 0.8987,
+          "max": 0.9187
+        },
+        "condition_preservation_rate": {
+          "mean": 0.92,
+          "std": 0.0,
+          "min": 0.92,
+          "max": 0.92
+        },
+        "abstention_accuracy": {
+          "mean": 0.977,
+          "std": 0.0163,
+          "min": 0.9655,
+          "max": 1.0
+        },
+        "hallucination_or_unsupported_rate": {
+          "mean": 0.0,
+          "std": 0.0,
+          "min": 0.0,
+          "max": 0.0
+        },
+        "avg_total_latency_ms": {
+          "mean": 3013.72,
+          "std": 417.5293,
+          "min": 2630.12,
+          "max": 3594.28
+        },
+        "p95_total_latency_ms": {
+          "mean": 6349.3367,
+          "std": 404.0495,
+          "min": 5845.52,
+          "max": 6834.72
+        }
+      },
+      "api_telemetry_totals": {
+        "api_attempts": 78,
+        "successful_requests": 75,
+        "failed_requests": 1,
+        "internal_retries": 2,
+        "outer_eval_retries": 1,
+        "total_retries": 3,
+        "rate_limit_429_errors": 1,
+        "service_503_errors": 1,
+        "timeout_errors": 1,
+        "other_errors": 0,
+        "api_failures_excluded_count": 0
+      },
+      "report_file": "config_D_chunk700_top6.json"
+    }
+  ]
+}
