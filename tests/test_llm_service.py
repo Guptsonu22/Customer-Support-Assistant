@@ -62,7 +62,7 @@ def test_gemini_provider_initializes_sdk_client_and_handles_responses(monkeypatc
 
     provider = GeminiLLMProvider(
         api_key="dummy-key-value",
-        model_name="gemini-2.5-flash",
+        model_name="gemini-3.5-flash-lite",
         timeout_seconds=12.5,
         temperature=0.1,
         max_output_tokens=768,
@@ -72,7 +72,7 @@ def test_gemini_provider_initializes_sdk_client_and_handles_responses(monkeypatc
     assert out == "Minimum FD deposit is ₹1,000."
     assert captured["api_key"] == "dummy-key-value"
     assert captured["timeout_ms"] == 12500
-    assert captured["model"] == "gemini-2.5-flash"
+    assert captured["model"] == "gemini-3.5-flash-lite"
     assert captured["contents"] == "User prompt"
     assert captured["config"].system_instruction == "Strict system prompt"
     assert captured["config"].temperature == 0.1
@@ -92,6 +92,19 @@ def test_gemini_provider_handles_timeout_auth_and_empty_errors(monkeypatch):
     p_timeout = GeminiLLMProvider(api_key="dummy")
     with pytest.raises(LLMTimeoutError):
         p_timeout.generate_grounded_answer("sys", "usr")
+
+    class GatewayTimeoutModels:
+        def generate_content(self, **_):
+            raise genai_errors.APIError(504, {"error": {"message": "Deadline exceeded"}})
+
+    class GatewayTimeoutClient:
+        def __init__(self, **_):
+            self.models = GatewayTimeoutModels()
+
+    monkeypatch.setattr("app.services.llm_service.genai.Client", GatewayTimeoutClient)
+    p_504 = GeminiLLMProvider(api_key="dummy")
+    with pytest.raises(LLMTimeoutError):
+        p_504.generate_grounded_answer("sys", "usr")
 
     class AuthErrorModels:
         def generate_content(self, **_):

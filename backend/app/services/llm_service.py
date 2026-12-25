@@ -51,7 +51,7 @@ class GeminiLLMProvider(BaseLLMProvider):
     def __init__(
         self,
         api_key: str,
-        model_name: str = "gemini-2.5-flash",
+        model_name: str = "gemini-3.5-flash-lite",
         timeout_seconds: float = 30.0,
         temperature: float = 0.1,
         max_output_tokens: int = 1024,
@@ -99,7 +99,7 @@ class GeminiLLMProvider(BaseLLMProvider):
             logger.error("Gemini API returned error code %s", getattr(exc, "code", "unknown"))
             if getattr(exc, "code", None) in {401, 403}:
                 raise LLMConfigurationError("Gemini API authentication failed. Please verify GEMINI_API_KEY.") from exc
-            if getattr(exc, "code", None) == 408 or "timeout" in str(exc).lower():
+            if getattr(exc, "code", None) in {408, 504} or "timeout" in str(exc).lower() or "deadline" in str(exc).lower():
                 raise LLMTimeoutError("The AI assistant request timed out. Please retry.") from exc
             raise LLMProviderError("Unable to generate a response from the AI service right now.") from exc
         except Exception as exc:

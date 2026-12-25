@@ -38,7 +38,7 @@ Standard LLM chatbots cannot be trusted for financial customer support because p
 | **Document Processing** | PyMuPDF (`pymupdf`), `pdfplumber` (fallback), `langchain-text-splitters` | Page/span extraction, cross-page tables, section-aware chunking |
 | **Embeddings** | `sentence-transformers` (`all-MiniLM-L6-v2`) | Local 384-dim L2-normalized dense vectors (zero embedding API cost) |
 | **Vector Store** | ChromaDB (`PersistentClient`, cosine HNSW) | Persistent local vector index with SHA-256 manifest |
-| **LLM Integration** | Official `google-genai` SDK (`gemini-2.5-flash`, configurable) | Grounded response generation with configurable provider abstraction |
+| **LLM Integration** | Official `google-genai` SDK (`gemini-3.5-flash-lite`, configurable) | Grounded response generation with configurable provider abstraction |
 | **Frontend** | React 18, Vite 6, Tailwind CSS v4, Lucide React, Axios | FinTech SaaS UI with expandable citations & session management |
 | **Testing** | Pytest, FastAPI TestClient / HTTPX, Vitest, React Testing Library | Unit, integration, API, and UI verification |
 | **Deployment** | Render (`render.yaml`) & Vercel (`frontend/vercel.json`) | Production backend & frontend hosting configuration |
@@ -219,7 +219,7 @@ Open `http://localhost:5173` in your browser.
 | Variable | Default | Description |
 |---|---|---|
 | `GEMINI_API_KEY` | `""` | **Required for live answers.** Official Gemini API key |
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Configurable Gemini model ID |
+| `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Configurable Gemini model ID |
 | `LLM_PROVIDER` | `gemini` | Configurable LLM provider identifier |
 | `EMBEDDING_MODEL_NAME` | `all-MiniLM-L6-v2` | Local Sentence Transformers embedding model |
 | `CHUNK_SIZE` | `700` | Target character chunk size |

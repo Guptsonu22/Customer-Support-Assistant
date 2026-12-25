@@ -47,7 +47,7 @@ class Settings(BaseSettings):
     # LLM
     llm_provider: str = "gemini"
     gemini_api_key: str = ""
-    gemini_model: str = "gemini-2.5-flash"
+    gemini_model: str = "gemini-3.5-flash-lite"
     llm_timeout_seconds: float = 30.0
     llm_temperature: float = 0.1
     llm_max_output_tokens: int = 1024

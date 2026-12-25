@@ -39,7 +39,7 @@
 | **Section-Aware Chunker** | `langchain-text-splitters` (`1.2.0`) + custom AST/state parser (`chunking.py`) | Preserves structured tables row-by-row and FAQ Q&A pairs atomically while splitting long clauses (`chunk_size=700`, `chunk_overlap=100`). |
 | **Embedding Model** | `sentence-transformers` (`6.3.0`, `all-MiniLM-L6-v2`) | Local 384-dim L2-normalized embeddings; eliminates paid embedding API cost and runs inference in ~25–50 ms on CPU. |
 | **Vector Database** | `chromadb` (`1.5.9`, `PersistentClient`) | Zero-infrastructure persistent local SQLite + HNSW vector index configured with `hnsw:space="cosine"`. |
-| **LLM Provider** | Official `google-genai` SDK (`3.12.0`, `gemini-2.5-flash`) | Encapsulated behind `BaseLLMProvider` in `llm_service.py` so additional providers can be added without modifying RAG orchestration. |
+| **LLM Provider** | Official `google-genai` SDK (`3.12.0`, `gemini-3.5-flash-lite`) | Encapsulated behind `BaseLLMProvider` in `llm_service.py` so additional providers can be added without modifying RAG orchestration. |
 
 ---
 
