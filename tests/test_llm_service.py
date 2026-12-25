@@ -165,6 +165,12 @@ def test_gemini_provider_handles_429_retries_backoff_and_exhaustion(monkeypatch)
     assert flaky_models.calls == 2
     assert len(sleeps) == 1
     assert 2.5 <= sleeps[0] <= 5.0
+    t_retry = p_retry.get_telemetry()
+    assert t_retry["api_attempts"] == 2
+    assert t_retry["successful_requests"] == 1
+    assert t_retry["failed_requests"] == 0
+    assert t_retry["retry_attempts"] == 1
+    assert t_retry["rate_limit_429_errors"] == 1
 
     # Persistent quota exhaustion stops cleanly at max_retries + 1 calls without exposing credentials
     sleeps.clear()
@@ -192,6 +198,12 @@ def test_gemini_provider_handles_429_retries_backoff_and_exhaustion(monkeypatch)
     assert len(sleeps) == 2
     assert exc_info.value.retry_after_seconds == 4
     assert "super-secret-xyz" not in str(exc_info.value)
+    t_fail = p_fail.get_telemetry()
+    assert t_fail["api_attempts"] == 3
+    assert t_fail["successful_requests"] == 0
+    assert t_fail["failed_requests"] == 1
+    assert t_fail["retry_attempts"] == 2
+    assert t_fail["rate_limit_429_errors"] == 3
 
     # Transient 503 UNAVAILABLE errors also retry cleanly with backoff before succeeding or wrapping
     sleeps.clear()
@@ -215,3 +227,7 @@ def test_gemini_provider_handles_429_retries_backoff_and_exhaustion(monkeypatch)
     assert p_503.generate_grounded_answer("sys", "usr") == "Recovered after 503: 7.50% p.a."
     assert flaky_503.calls == 2
     assert len(sleeps) == 1
+    t_503 = p_503.get_telemetry()
+    assert t_503["service_503_errors"] == 1
+    assert t_503["retry_attempts"] == 1
+    assert t_503["successful_requests"] == 1

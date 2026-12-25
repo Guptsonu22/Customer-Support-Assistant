@@ -30,7 +30,14 @@ from app.evaluation.metrics import (
 )
 from app.services.conversation_service import ConversationService
 from app.services.embeddings import get_embedding_service
-from app.services.llm_service import BaseLLMProvider, LLMProviderError, LLMRateLimitError, create_llm_provider
+from app.services.llm_service import (
+    BaseLLMProvider,
+    LLMError,
+    LLMProviderError,
+    LLMRateLimitError,
+    LLMTimeoutError,
+    create_llm_provider,
+)
 from app.services.rag_pipeline import RAGPipeline
 from app.services.retriever import KnowledgeRetriever
 from app.services.vector_store import ChromaVectorStore
@@ -69,6 +76,11 @@ def evaluate_retrieval_only(
     in_scope_total = 0
     out_of_scope_rejected = 0
     out_of_scope_total = 0
+    total_returned_chunks = 0
+    total_relevant_chunks = 0
+    total_irrelevant_chunks = 0
+    total_tail_5_6_irrel = 0
+    total_context_chars = 0
 
     for item in dataset:
         qid = item["id"]
@@ -173,6 +185,17 @@ def evaluate_retrieval_only(
             answerable_cr.append(cr)
             answerable_section_hits.append(sec_hit)
 
+            returned_count = len(retrieved_docs[:top_k])
+            rel_count = sum(1 for d in retrieved_docs[:top_k] if d in expected_sources)
+            irrel_count = returned_count - rel_count
+            tail_irrel = sum(1 for d in retrieved_docs[4:top_k] if d not in expected_sources)
+            ctx_chars = sum(len(c.text) for c in res.chunks)
+            total_returned_chunks += returned_count
+            total_relevant_chunks += rel_count
+            total_irrelevant_chunks += irrel_count
+            total_tail_5_6_irrel += tail_irrel
+            total_context_chars += ctx_chars
+
             row["precision_at_k"] = round(p_k, 4)
             row["recall_at_k"] = round(r_k, 4)
             row["hit_rate_at_k"] = round(h_k, 4)
@@ -181,6 +204,10 @@ def evaluate_retrieval_only(
             row["context_precision"] = round(cp, 4)
             row["context_recall"] = round(cr, 4)
             row["section_hit"] = round(sec_hit, 4)
+            row["relevant_chunks_count"] = rel_count
+            row["irrelevant_chunks_count"] = irrel_count
+            row["tail_slots_5_6_irrelevant"] = tail_irrel
+            row["context_chars"] = ctx_chars
             row["abstention_gate_correct"] = res.sufficient_context
 
         per_question.append(row)
@@ -207,6 +234,12 @@ def evaluate_retrieval_only(
         "in_scope_gate_pass_rate": round(in_scope_allowed / max(in_scope_total, 1), 4),
         "out_of_scope_gate_rejection_rate": round(out_of_scope_rejected / max(out_of_scope_total, 1), 4),
         "abstention_gate_accuracy": round(gate_correct / max(total_questions, 1), 4),
+        "avg_chunks_returned": round(total_returned_chunks / max(in_scope_total, 1), 2),
+        "avg_relevant_chunks": round(total_relevant_chunks / max(in_scope_total, 1), 2),
+        "avg_irrelevant_chunks": round(total_irrelevant_chunks / max(in_scope_total, 1), 2),
+        "irrelevant_context_rate": round(total_irrelevant_chunks / max(total_returned_chunks, 1), 4),
+        "avg_tail_slots_5_6_irrelevant": round(total_tail_5_6_irrel / max(in_scope_total, 1), 2),
+        "avg_context_chars": round(total_context_chars / max(in_scope_total, 1), 1),
         "avg_retrieval_latency_ms": round(sum(latencies) / max(len(latencies), 1), 2),
         "p95_retrieval_latency_ms": round(percentile(latencies, 95), 2),
         "per_question": per_question,
@@ -221,7 +254,7 @@ def evaluate_end_to_end_llm(
     top_k: int,
     delay_seconds: float = 4.5,
 ) -> Dict[str, Any]:
-    """Run full RAG answer generation with rate-limit pacing and automated accuracy/groundedness checks."""
+    """Run full RAG answer generation with pacing, retry telemetry, and strict failure exclusion."""
     conv = ConversationService(max_turns=settings.max_conversation_turns)
     pipeline = RAGPipeline(
         settings=settings,
@@ -229,6 +262,7 @@ def evaluate_end_to_end_llm(
         llm_provider=llm_provider,
         conversation_service=conv,
     )
+    start_telemetry = llm_provider.get_telemetry()
 
     per_question: List[Dict[str, Any]] = []
     numeric_scores: List[float] = []
@@ -237,8 +271,19 @@ def evaluate_end_to_end_llm(
     correctness_scores: List[float] = []
     groundedness_scores: List[float] = []
     citation_hits: List[float] = []
+    extraneous_citation_flags: List[float] = []
+    extraneous_citation_counts: List[int] = []
+    total_citation_counts: List[int] = []
     hallucination_flags: List[float] = []
     abstention_correct = 0
+    evaluated_total_count = 0
+    evaluated_answerable_count = 0
+    gate_abstained_without_llm = 0
+    api_failed_requests = 0
+    failed_429_questions = 0
+    failed_503_or_provider_questions = 0
+    failed_timeout_questions = 0
+    outer_retry_attempts = 0
     total_latencies: List[float] = []
     llm_calls_made = 0
 
@@ -246,11 +291,14 @@ def evaluate_end_to_end_llm(
         qid = item["id"]
         follow_up_of = item.get("follow_up_of")
         session_id = f"e2e_{follow_up_of or qid}"
+        expected_abstention = bool(item.get("expected_abstention", False))
 
         if llm_calls_made > 0 and delay_seconds > 0:
             time.sleep(delay_seconds)
 
         response = None
+        failure_status: Optional[str] = None
+        failure_detail: Optional[str] = None
         for retry_idx in range(3):
             try:
                 response = pipeline.answer_question(
@@ -261,22 +309,59 @@ def evaluate_end_to_end_llm(
                 break
             except LLMRateLimitError as exc:
                 if retry_idx < 2:
+                    outer_retry_attempts += 1
                     wait_s = float(exc.retry_after_seconds or 35)
                     time.sleep(min(wait_s + 1.0, 45.0))
                 else:
-                    raise
-            except LLMProviderError:
+                    failure_status = "failed_429_quota"
+                    failure_detail = str(exc)
+            except LLMTimeoutError as exc:
                 if retry_idx < 2:
+                    outer_retry_attempts += 1
+                    time.sleep(10.0 * (retry_idx + 1))
+                else:
+                    failure_status = "failed_timeout"
+                    failure_detail = str(exc)
+            except (LLMProviderError, LLMError) as exc:
+                if retry_idx < 2:
+                    outer_retry_attempts += 1
                     time.sleep(15.0 * (retry_idx + 1))
                 else:
-                    raise
-        assert response is not None
-        if response.diagnostics and response.diagnostics.total_latency_ms > response.diagnostics.retrieval_latency_ms + 80:
+                    failure_status = "failed_503_or_provider"
+                    failure_detail = str(exc)
+
+        # Never treat 429, 503, or timeout failures as successful answer evaluations or abstentions
+        if response is None:
+            api_failed_requests += 1
+            if failure_status == "failed_429_quota":
+                failed_429_questions += 1
+            elif failure_status == "failed_timeout":
+                failed_timeout_questions += 1
+            else:
+                failed_503_or_provider_questions += 1
+            per_question.append(
+                {
+                    "id": qid,
+                    "expected_abstention": expected_abstention,
+                    "llm_status": failure_status or "failed_error",
+                    "excluded_from_success_metrics": True,
+                    "error": failure_detail,
+                }
+            )
+            continue
+
+        evaluated_total_count += 1
+        called_llm = bool(
+            response.diagnostics
+            and response.diagnostics.total_latency_ms > response.diagnostics.retrieval_latency_ms + 80
+        )
+        if called_llm:
             llm_calls_made += 1
+        elif not response.grounded:
+            gate_abstained_without_llm += 1
         total_ms = response.diagnostics.total_latency_ms if response.diagnostics else 0.0
         total_latencies.append(total_ms)
 
-        expected_abstention = bool(item.get("expected_abstention", False))
         abstained = not response.grounded
 
         if expected_abstention:
@@ -290,6 +375,8 @@ def evaluate_end_to_end_llm(
                 {
                     "id": qid,
                     "expected_abstention": True,
+                    "llm_status": "succeeded" if called_llm else "gate_abstained",
+                    "excluded_from_success_metrics": False,
                     "abstained": abstained,
                     "sources_count": len(response.sources),
                     "correct": is_correct_abstain,
@@ -299,6 +386,7 @@ def evaluate_end_to_end_llm(
             )
             continue
 
+        evaluated_answerable_count += 1
         if not abstained:
             abstention_correct += 1
 
@@ -326,6 +414,8 @@ def evaluate_end_to_end_llm(
         cited_docs = {src.document for src in response.sources}
         expected_docs = set(item.get("expected_sources", []))
         cit_acc = 1.0 if (cited_docs & expected_docs) else 0.0
+        extraneous_docs = sorted(cited_docs - expected_docs) if response.sources else []
+        has_extraneous_cit = 1.0 if extraneous_docs else 0.0
 
         numeric_scores.append(num_cov)
         condition_scores.append(cond_cov)
@@ -333,12 +423,17 @@ def evaluate_end_to_end_llm(
         correctness_scores.append(correctness)
         groundedness_scores.append(ground_info["grounded_ratio"])
         citation_hits.append(cit_acc)
+        extraneous_citation_flags.append(has_extraneous_cit)
+        extraneous_citation_counts.append(len(extraneous_docs))
+        total_citation_counts.append(len(response.sources))
         hallucination_flags.append(1.0 if has_unsupported else 0.0)
 
         per_question.append(
             {
                 "id": qid,
                 "expected_abstention": False,
+                "llm_status": "succeeded" if called_llm else "gate_abstained",
+                "excluded_from_success_metrics": False,
                 "grounded": response.grounded,
                 "answer_correctness": round(correctness, 4),
                 "semantic_answer_similarity": round(sem_sim, 4),
@@ -349,24 +444,64 @@ def evaluate_end_to_end_llm(
                 "condition_preservation": round(cond_cov, 4),
                 "citation_match": cit_acc,
                 "cited_documents": sorted(cited_docs),
+                "extraneous_cited_documents": extraneous_docs,
+                "citations_count": len(response.sources),
                 "answer": response.answer,
                 "total_latency_ms": total_ms,
             }
         )
 
+    end_telemetry = llm_provider.get_telemetry()
+    tel_delta = {
+        key: max(0, end_telemetry.get(key, 0) - start_telemetry.get(key, 0))
+        for key in (
+            "api_attempts",
+            "successful_requests",
+            "failed_requests",
+            "retry_attempts",
+            "rate_limit_429_errors",
+            "service_503_errors",
+            "timeout_errors",
+            "other_errors",
+        )
+    }
+    tel_delta["outer_eval_retries"] = outer_retry_attempts
+    tel_delta["total_retries"] = tel_delta["retry_attempts"] + outer_retry_attempts
+    tel_delta["api_failed_questions"] = api_failed_requests
+    tel_delta["failed_429_questions"] = failed_429_questions
+    tel_delta["failed_503_or_provider_questions"] = failed_503_or_provider_questions
+    tel_delta["failed_timeout_questions"] = failed_timeout_questions
+    tel_delta["evaluated_questions_succeeded"] = evaluated_total_count
+    tel_delta["gate_abstained_without_llm_calls"] = gate_abstained_without_llm
+    total_api_outcomes = tel_delta["successful_requests"] + tel_delta["failed_requests"]
+    tel_delta["request_success_rate"] = round(
+        tel_delta["successful_requests"] / max(total_api_outcomes, 1), 4
+    )
+
     return {
         "assessment_mode": "automated_similarity_and_rule_checks",
         "llm_provider": llm_provider.provider_name,
         "llm_model": llm_provider.model_name,
+        "total_dataset_questions": len(dataset),
+        "evaluated_questions_count": evaluated_total_count,
+        "evaluated_answerable_count": evaluated_answerable_count,
+        "api_failures_excluded_count": api_failed_requests,
         "answer_correctness": round(sum(correctness_scores) / max(len(correctness_scores), 1), 4),
         "groundedness": round(sum(groundedness_scores) / max(len(groundedness_scores), 1), 4),
         "citation_accuracy": round(sum(citation_hits) / max(len(citation_hits), 1), 4),
+        "extraneous_citation_rate": round(sum(extraneous_citation_flags) / max(len(extraneous_citation_flags), 1), 4),
+        "avg_extraneous_citations_per_query": round(
+            sum(extraneous_citation_counts) / max(len(extraneous_citation_counts), 1), 2
+        ),
+        "avg_citations_per_query": round(sum(total_citation_counts) / max(len(total_citation_counts), 1), 2),
         "completeness": round(sum(completeness_scores) / max(len(completeness_scores), 1), 4),
         "numeric_preservation_rate": round(sum(numeric_scores) / max(len(numeric_scores), 1), 4),
         "condition_preservation_rate": round(sum(condition_scores) / max(len(condition_scores), 1), 4),
-        "abstention_accuracy": round(abstention_correct / max(len(dataset), 1), 4),
+        "abstention_accuracy": round(abstention_correct / max(evaluated_total_count, 1), 4),
         "hallucination_or_unsupported_rate": round(sum(hallucination_flags) / max(len(hallucination_flags), 1), 4),
         "avg_total_latency_ms": round(sum(total_latencies) / max(len(total_latencies), 1), 2),
+        "p95_total_latency_ms": round(percentile(total_latencies, 95), 2),
+        "api_telemetry": tel_delta,
         "per_question": per_question,
     }
 

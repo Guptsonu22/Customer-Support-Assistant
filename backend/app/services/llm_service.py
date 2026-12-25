@@ -5,9 +5,10 @@ from __future__ import annotations
 import logging
 import random
 import re
+import threading
 import time
 from abc import ABC, abstractmethod
-from typing import Optional
+from typing import Dict, Optional
 
 from google import genai
 from google.genai import errors as genai_errors
@@ -61,6 +62,25 @@ class BaseLLMProvider(ABC):
     def generate_grounded_answer(self, system_prompt: str, user_prompt: str) -> str:
         """Generate a grounded customer support response given system rules and context prompt."""
 
+    def reset_telemetry(self) -> None:
+        """Reset upstream API call/retry/error telemetry counters."""
+        self._telemetry = {
+            "api_attempts": 0,
+            "successful_requests": 0,
+            "failed_requests": 0,
+            "retry_attempts": 0,
+            "rate_limit_429_errors": 0,
+            "service_503_errors": 0,
+            "timeout_errors": 0,
+            "other_errors": 0,
+        }
+
+    def get_telemetry(self) -> Dict[str, int]:
+        """Return a snapshot dictionary of upstream API telemetry counters."""
+        if not hasattr(self, "_telemetry"):
+            self.reset_telemetry()
+        return dict(self._telemetry)
+
 
 class GeminiLLMProvider(BaseLLMProvider):
     """Official google-genai SDK provider for Gemini models."""
@@ -86,6 +106,14 @@ class GeminiLLMProvider(BaseLLMProvider):
         self.retry_base_seconds = max(0.1, retry_base_seconds)
         self.retry_max_seconds = max(self.retry_base_seconds, retry_max_seconds)
         self._client: genai.Client | None = None
+        self._telemetry_lock = threading.Lock()
+        self.reset_telemetry()
+
+    def _inc_telemetry(self, key: str, delta: int = 1) -> None:
+        with self._telemetry_lock:
+            if not hasattr(self, "_telemetry"):
+                self.reset_telemetry()
+            self._telemetry[key] = self._telemetry.get(key, 0) + delta
 
     def is_configured(self) -> bool:
         return bool(self._api_key)
@@ -157,6 +185,7 @@ class GeminiLLMProvider(BaseLLMProvider):
         last_rate_limit_hint: Optional[int] = None
         for attempt in range(self.max_retries + 1):
             try:
+                self._inc_telemetry("api_attempts")
                 response = client.models.generate_content(
                     model=self.model_name,
                     contents=user_prompt,
@@ -164,9 +193,14 @@ class GeminiLLMProvider(BaseLLMProvider):
                 )
                 text = (getattr(response, "text", None) or "").strip()
                 if not text:
+                    self._inc_telemetry("other_errors")
+                    self._inc_telemetry("failed_requests")
                     raise LLMProviderError("The AI service returned an empty response.")
+                self._inc_telemetry("successful_requests")
                 return text
             except TimeoutError as exc:
+                self._inc_telemetry("timeout_errors")
+                self._inc_telemetry("failed_requests")
                 logger.error("Gemini API request timed out after %.1fs", self.timeout_seconds)
                 raise LLMTimeoutError(
                     "The AI assistant timed out while generating a response. Please retry."
@@ -174,14 +208,18 @@ class GeminiLLMProvider(BaseLLMProvider):
             except genai_errors.APIError as exc:
                 code = getattr(exc, "code", "unknown")
                 if code in {401, 403}:
+                    self._inc_telemetry("other_errors")
+                    self._inc_telemetry("failed_requests")
                     logger.error("Gemini API authentication failure (status %s)", code)
                     raise LLMConfigurationError(
                         "Gemini API authentication failed. Please verify server configuration."
                     ) from exc
                 if self._is_rate_limit_error(exc):
+                    self._inc_telemetry("rate_limit_429_errors")
                     hinted = self._extract_retry_after(exc)
                     last_rate_limit_hint = max(1, round(hinted)) if hinted else None
                     if attempt < self.max_retries:
+                        self._inc_telemetry("retry_attempts")
                         delay = self._compute_backoff_delay(attempt, hinted)
                         logger.warning(
                             "Gemini API rate-limited (429); retrying attempt %d/%d in %.2fs",
@@ -191,13 +229,16 @@ class GeminiLLMProvider(BaseLLMProvider):
                         )
                         time.sleep(delay)
                         continue
+                    self._inc_telemetry("failed_requests")
                     logger.error("Gemini API rate limit persisted after %d retries", self.max_retries)
                     raise LLMRateLimitError(
                         "The AI service is temporarily rate-limited. Please wait a moment and try again.",
                         retry_after_seconds=last_rate_limit_hint,
                     ) from exc
                 if self._is_transient_server_error(exc):
+                    self._inc_telemetry("service_503_errors")
                     if attempt < self.max_retries:
+                        self._inc_telemetry("retry_attempts")
                         delay = self._compute_backoff_delay(attempt, None)
                         logger.warning(
                             "Gemini API temporarily unavailable (%s); retrying attempt %d/%d in %.2fs",
@@ -208,11 +249,16 @@ class GeminiLLMProvider(BaseLLMProvider):
                         )
                         time.sleep(delay)
                         continue
+                    self._inc_telemetry("failed_requests")
                     logger.error("Gemini API remained unavailable (%s) after %d retries", code, self.max_retries)
                     raise LLMProviderError("Unable to generate a response from the AI service right now.") from exc
                 if code in {408, 504} or "timeout" in str(exc).lower() or "deadline" in str(exc).lower():
+                    self._inc_telemetry("timeout_errors")
+                    self._inc_telemetry("failed_requests")
                     logger.error("Gemini API timeout error (code %s)", code)
                     raise LLMTimeoutError("The AI assistant request timed out. Please retry.") from exc
+                self._inc_telemetry("other_errors")
+                self._inc_telemetry("failed_requests")
                 logger.error("Gemini API returned error code %s", code)
                 raise LLMProviderError("Unable to generate a response from the AI service right now.") from exc
             except LLMError:
@@ -220,12 +266,18 @@ class GeminiLLMProvider(BaseLLMProvider):
             except Exception as exc:
                 msg_lower = str(exc).lower()
                 if "timeout" in msg_lower or "timed out" in msg_lower:
+                    self._inc_telemetry("timeout_errors")
+                    self._inc_telemetry("failed_requests")
                     logger.error("Gemini transport timeout: %s", type(exc).__name__)
                     raise LLMTimeoutError(
                         "The AI assistant timed out while generating a response. Please retry."
                     ) from exc
+                self._inc_telemetry("other_errors")
+                self._inc_telemetry("failed_requests")
                 logger.error("Unexpected Gemini provider failure: %s", type(exc).__name__)
                 raise LLMProviderError("Unable to generate a response from the AI service right now.") from exc
+
+        self._inc_telemetry("failed_requests")
 
         raise LLMRateLimitError(
             "The AI service is temporarily rate-limited. Please wait a moment and try again.",
