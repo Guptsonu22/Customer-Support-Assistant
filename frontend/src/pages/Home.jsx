@@ -1,5 +1,5 @@
 import { CheckCircle2, Database, FileText, X } from 'lucide-react';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ChatInput from '../components/ChatInput';
 import ChatWindow from '../components/ChatWindow';
 import Header from '../components/Header';
@@ -7,6 +7,17 @@ import Sidebar from '../components/Sidebar';
 import { useChat } from '../hooks/useChat';
 
 function InspectorModal({ isOpen, onClose, documentsInfo, evaluationReport }) {
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const docs = documentsInfo?.documents || [];
@@ -19,6 +30,11 @@ function InspectorModal({ isOpen, onClose, documentsInfo, evaluationReport }) {
       role="dialog"
       aria-modal="true"
       aria-label="Knowledge Base and Evaluation Diagnostics"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) {
+          onClose();
+        }
+      }}
     >
       <div className="max-h-[85vh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
         <div className="flex items-center justify-between border-b border-slate-200 pb-4">
@@ -34,7 +50,7 @@ function InspectorModal({ isOpen, onClose, documentsInfo, evaluationReport }) {
             type="button"
             onClick={onClose}
             aria-label="Close diagnostics"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
           >
             <X className="h-5 w-5" />
           </button>

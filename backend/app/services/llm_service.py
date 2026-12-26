@@ -143,8 +143,9 @@ class GeminiLLMProvider(BaseLLMProvider):
         status_str = str(getattr(exc, "status", "") or "").upper()
         msg = str(exc).lower()
         return (
-            code in {502, 503}
+            code in {500, 502, 503}
             or "UNAVAILABLE" in status_str
+            or "INTERNAL" in status_str
             or "high demand" in msg
             or "overloaded" in msg
         )

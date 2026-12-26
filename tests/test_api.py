@@ -117,6 +117,10 @@ def test_chat_validation_and_error_handling():
         bad_res = client.post("/api/chat", json={"question": "   "})
         assert bad_res.status_code == 422
 
+        # Blank conversation_id on reset rejected by Pydantic
+        bad_reset = client.post("/api/chat/reset", json={"conversation_id": "   "})
+        assert bad_reset.status_code == 422
+
         # Missing API key returns structured 503 without exposing secrets
         _install_stub_llm(StubUnconfiguredLLM())
         unconf_res = client.post("/api/chat", json={"question": "What is the minimum fixed deposit amount?"})

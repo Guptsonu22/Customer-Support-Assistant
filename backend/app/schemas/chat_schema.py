@@ -45,6 +45,14 @@ class ConversationResetRequest(BaseModel):
 
     conversation_id: str = Field(..., min_length=1, max_length=128)
 
+    @field_validator("conversation_id")
+    @classmethod
+    def _strip_conversation_id(cls, value: str) -> str:
+        cleaned = value.strip()
+        if not cleaned:
+            raise ValueError("Conversation ID cannot be blank.")
+        return cleaned
+
 
 class IngestRequest(BaseModel):
     """Administrative ingestion request options."""

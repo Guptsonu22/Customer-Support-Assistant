@@ -46,12 +46,31 @@ _QUERY_ABBREV_EXPANSIONS: Tuple[Tuple[re.Pattern[str], str], ...] = (
     ),
     (re.compile(r"\blakhs?\b", re.IGNORECASE), "lakh 1,00,000"),
     (re.compile(r"\bbreak(?:ing)?\b(?=.*\b(?:fd|deposit|fixed)\b)", re.IGNORECASE), "break premature liquidation"),
+    (re.compile(r"\bpremature\s+withdrawal\b", re.IGNORECASE), "premature liquidation penalty"),
+    (
+        re.compile(
+            r"\b(?:cash\s+back|money\s+back|refund(?:ed)?|get\s+(?:my|the)?\s*(?:cash|money)\s+back)\b"
+            r"(?=.*\b(?:upi|payment|transfer|transaction|debit(?:ed)?|fail(?:ed|s|ure)?)\b)",
+            re.IGNORECASE,
+        ),
+        "reversal reversed auto-reversal turnaround time tat",
+    ),
 )
 
 # Explicit product-specifier pattern: e.g. "home loan", "car loans", "health insurance"
 # Used ONLY to verify whether the requested product phrase actually exists in retrieved chunks.
 _PRODUCT_SPECIFIER_RE = re.compile(
     r"\b([a-z]+)\s+(loans?|insurances?|mortgages?|policies?|stock\s+prices?|share\s+prices?)\b",
+    re.IGNORECASE,
+)
+_UNSUPPORTED_COMPOUND_PRODUCTS_RE = re.compile(
+    r"\b("
+    r"mortgage\s+services?|home\s+mortgages?|"
+    r"stock\s+trading(?:\s+platforms?)?|trading\s+platforms?|"
+    r"equity\s+trading|share\s+trading|forex\s+trading|"
+    r"demat\s+accounts?|stock\s+brokerages?|brokerage\s+accounts?|"
+    r"gold\s+loans?|education\s+loans?|business\s+loans?"
+    r")\b",
     re.IGNORECASE,
 )
 _GENERIC_MODIFIERS: Set[str] = {
@@ -158,8 +177,13 @@ def _compute_bm25_score(
 
 
 def _find_missing_product_phrase(query: str, chunks: List[RetrievedChunk]) -> Optional[str]:
-    """Check if an explicit product phrase (e.g. 'home loan') is absent from all retrieved chunks."""
+    """Check if an explicit product phrase (e.g. 'home loan', 'mortgage service') is absent from all retrieved chunks."""
     combined_context = "\n".join(c.text.lower() for c in chunks)
+    for cmp_match in _UNSUPPORTED_COMPOUND_PRODUCTS_RE.finditer(query):
+        compound = re.sub(r"\s+", " ", cmp_match.group(1).lower()).rstrip("s")
+        if compound not in combined_context:
+            return cmp_match.group(0)
+
     for match in _PRODUCT_SPECIFIER_RE.finditer(query):
         modifier = match.group(1).lower()
         noun = match.group(2).lower().rstrip("s")

@@ -231,3 +231,27 @@ def test_gemini_provider_handles_429_retries_backoff_and_exhaustion(monkeypatch)
     assert t_503["service_503_errors"] == 1
     assert t_503["retry_attempts"] == 1
     assert t_503["successful_requests"] == 1
+
+    # Transient 500 INTERNAL server error also retries with backoff cleanly
+    sleeps.clear()
+
+    class Flaky500Models:
+        def __init__(self) -> None:
+            self.calls = 0
+
+        def generate_content(self, **_):
+            self.calls += 1
+            if self.calls == 1:
+                raise genai_errors.APIError(
+                    500,
+                    {"error": {"message": "Internal server error.", "status": "INTERNAL"}},
+                )
+            return SimpleNamespace(text="Recovered after 500: ₹1,000.")
+
+    flaky_500 = Flaky500Models()
+    monkeypatch.setattr("app.services.llm_service.genai.Client", lambda **_: SimpleNamespace(models=flaky_500))
+    p_500 = GeminiLLMProvider(api_key="dummy-key", max_retries=2, retry_base_seconds=0.5, retry_max_seconds=4.0)
+    assert p_500.generate_grounded_answer("sys", "usr") == "Recovered after 500: ₹1,000."
+    assert flaky_500.calls == 2
+    assert len(sleeps) == 1
+    assert p_500.get_telemetry()["successful_requests"] == 1

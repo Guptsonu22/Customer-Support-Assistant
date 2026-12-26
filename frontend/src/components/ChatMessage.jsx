@@ -28,8 +28,8 @@ export default function ChatMessage({ message }) {
   if (isUser) {
     return (
       <div className="flex justify-end">
-        <div className="max-w-[85%] rounded-2xl rounded-br-sm bg-slate-900 px-4 py-3 text-sm leading-relaxed text-white shadow-sm sm:max-w-[75%]">
-          <p className="whitespace-pre-wrap">{message.content}</p>
+        <div className="min-w-0 max-w-[85%] rounded-2xl rounded-br-sm bg-slate-900 px-4 py-3 text-sm leading-relaxed text-white shadow-sm sm:max-w-[75%]">
+          <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">{message.content}</p>
         </div>
       </div>
     );
@@ -86,7 +86,7 @@ export default function ChatMessage({ message }) {
               return (
                 <div key={index} className="flex items-start gap-2 pl-1">
                   <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-600" />
-                  <span>{renderInlineFormatting(trimmed.slice(2))}</span>
+                  <span className="min-w-0 break-words [overflow-wrap:anywhere]">{renderInlineFormatting(trimmed.slice(2))}</span>
                 </div>
               );
             }
@@ -97,12 +97,12 @@ export default function ChatMessage({ message }) {
                   <span className="min-w-[1.25rem] shrink-0 font-semibold text-teal-700">
                     {numberedMatch[1]}.
                   </span>
-                  <span>{renderInlineFormatting(numberedMatch[2])}</span>
+                  <span className="min-w-0 break-words [overflow-wrap:anywhere]">{renderInlineFormatting(numberedMatch[2])}</span>
                 </div>
               );
             }
             return (
-              <p key={index} className="whitespace-pre-wrap">
+              <p key={index} className="whitespace-pre-wrap break-words [overflow-wrap:anywhere]">
                 {renderInlineFormatting(line)}
               </p>
             );

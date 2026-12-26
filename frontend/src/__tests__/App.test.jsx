@@ -151,4 +151,45 @@ describe('FinBase AI Customer Support Frontend', () => {
       expect(screen.getByText(/GEMINI_API_KEY is missing/i)).toBeInTheDocument();
     });
   });
+
+  it('prevents whitespace submission, wraps long unbroken tokens, and closes KB modal via Escape and backdrop', async () => {
+    api.sendChatMessage.mockResolvedValue({
+      answer: 'Safe grounded reply.',
+      grounded: true,
+      confidence: 'high',
+      conversation_id: 'session_wrap',
+      sources: [],
+    });
+
+    render(<App />);
+    const input = screen.getByLabelText('Ask a FinBase support question');
+    const sendBtn = screen.getByLabelText('Send message');
+    fireEvent.change(input, { target: { value: '   ' } });
+    expect(sendBtn).toBeDisabled();
+
+    // Long unbroken URL wraps inside bubble instead of overflowing viewport
+    const longToken = `https://example.com/${'a'.repeat(120)}`;
+    fireEvent.change(input, { target: { value: longToken } });
+    expect(sendBtn).not.toBeDisabled();
+    fireEvent.submit(input.closest('form'));
+
+    await waitFor(() => {
+      const bubbleText = screen.getByText(longToken);
+      expect(bubbleText.className).toContain('[overflow-wrap:anywhere]');
+    });
+
+    // Modal accessible name on narrow/desktop + closes on Escape and backdrop click
+    const kbBtn = screen.getByLabelText('Open Knowledge Base and Evaluation Diagnostics');
+    fireEvent.click(kbBtn);
+    const dialog = screen.getByRole('dialog');
+    expect(dialog).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    fireEvent.click(kbBtn);
+    const reopened = screen.getByRole('dialog');
+    fireEvent.click(reopened);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
 });

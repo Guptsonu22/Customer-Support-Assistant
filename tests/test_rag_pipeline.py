@@ -111,3 +111,34 @@ def test_rag_pipeline_supports_multi_turn_follow_up_rewriting():
     assert "one-year FD" in turn2.diagnostics.rewritten_query
     assert any(src.document == "sample_1.pdf" for src in turn2.sources)
     assert "8.00% p.a." in llm.calls[-1][1]
+
+    # Turn 3 chained follow-up must retain Turn 1 topical FD anchor rather than chaining Turn 2 alone
+    turn3 = pipeline.answer_question("What about premature withdrawal?", conversation_id="conv_test")
+    assert turn3.grounded is True
+    assert turn3.diagnostics is not None
+    assert turn3.diagnostics.rewritten_query is not None
+    assert "one-year FD" in turn3.diagnostics.rewritten_query
+    assert any(src.document == "sample_1.pdf" for src in turn3.sources)
+
+    # Turn 4 switches topic cleanly without inheriting prior FD anchor
+    turn4 = pipeline.answer_question("What is the daily UPI transfer limit?", conversation_id="conv_test")
+    assert turn4.grounded is True
+    assert turn4.diagnostics is not None
+    assert turn4.diagnostics.rewritten_query is None
+    assert any(src.document == "sample_2.pdf" for src in turn4.sources)
+
+
+def test_conversation_service_lru_bounds_sessions():
+    conv = ConversationService(max_turns=2, max_sessions=2)
+    conv.ensure_session("s1")
+    conv.add_exchange("s1", "q1", "a1")
+    conv.ensure_session("s2")
+    conv.add_exchange("s2", "q2", "a2")
+    # Touch s1 so s2 becomes least-recently-used before adding s3
+    assert len(conv.get_history("s1")) == 2
+    conv.ensure_session("s3")
+    conv.add_exchange("s3", "q3", "a3")
+
+    assert len(conv.get_history("s1")) == 2
+    assert conv.get_history("s2") == []
+    assert len(conv.get_history("s3")) == 2

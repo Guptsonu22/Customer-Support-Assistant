@@ -78,14 +78,25 @@ def test_live_retriever_retrieves_all_six_categories_and_rejects_unsupported():
         assert res.chunks, f"No chunks returned for: {question}"
         assert res.chunks[0].metadata["source_filename"] == expected_doc
 
-    # Unsupported queries must fail relevance gate safely
+    # Unsupported queries (including mortgage service & stock trading platform) must fail gate safely
     for oos in [
         "Does FinBase offer a 30-year home loan?",
         "What is FinBase's health insurance policy premium?",
         "Does FinBase provide car loans for electric vehicles?",
+        "Does FinBase provide a mortgage service?",
+        "What are the terms of FinBase's stock trading platform?",
     ]:
         res = retriever.retrieve(oos)
         assert res.sufficient_context is False, f"Expected abstention for: {oos}"
+
+    # Explicit exclusion clause Q&A (eval_10) and casual UPI refund paraphrase must remain grounded
+    excl = retriever.retrieve("Does FinBase offer cryptocurrency trading or agricultural farmland loans?")
+    assert excl.sufficient_context is True
+    assert excl.chunks[0].metadata["source_filename"] == "sample_1.pdf"
+
+    upi_para = retriever.retrieve("How fast do I get my cash back when a UPI transfer fails?")
+    assert upi_para.sufficient_context is True
+    assert upi_para.chunks[0].metadata["source_filename"] == "sample_2.pdf"
 
 
 def test_bm25_synonym_stolen_card_and_table_intro_context(tmp_path: Path):

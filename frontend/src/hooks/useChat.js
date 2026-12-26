@@ -39,7 +39,7 @@ function loadStoredSessions() {
 
 export function useChat() {
   const [sessions, setSessions] = useState(loadStoredSessions);
-  const [activeSessionId, setActiveSessionId] = useState(() => loadStoredSessions()[0].id);
+  const [activeSessionId, setActiveSessionId] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState('All Products');
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);

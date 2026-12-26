@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import re
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
@@ -21,6 +22,8 @@ from app.services.table_extractor import (
 )
 
 logger = logging.getLogger(__name__)
+
+_SUBSECTION_HEADING_RE = re.compile(r"^\d+\.\d+\s+\S+")
 
 REQUIRED_PDF_FILENAMES: Tuple[str, ...] = (
     "sample_1.pdf",
@@ -166,7 +169,7 @@ def load_pdf_document(pdf_path: Path) -> LoadedDocument:
                     line_str = str(payload)
                     stripped = line_str.strip()
                     if stripped.startswith("Section ") or (
-                        len(stripped) < 100 and stripped[:3] in {"1.1", "1.2", "1.3", "2.1", "2.2", "2.3", "3.1", "3.2", "3.3", "4.1", "4.2", "5.1", "5.2"}
+                        len(stripped) < 100 and bool(_SUBSECTION_HEADING_RE.match(stripped))
                     ):
                         last_section_heading = stripped
                     merged_parts.append(line_str)

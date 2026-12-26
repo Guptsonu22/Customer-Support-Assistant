@@ -11,6 +11,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import { useEffect } from 'react';
 
 const PRODUCT_CATEGORIES = [
   { label: 'All Products', icon: Layers, doc: 'All 6 PDFs' },
@@ -38,13 +39,24 @@ export default function Sidebar({
   const indexedDocs = documentsInfo?.total_documents ?? health?.indexed_documents ?? 0;
   const indexedChunks = documentsInfo?.total_chunks ?? health?.indexed_chunks ?? 0;
 
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   return (
     <>
       {isOpen && (
         <div
           className="fixed inset-0 z-30 bg-slate-900/40 backdrop-blur-[1px] lg:hidden"
           onClick={onClose}
-          aria-hidden="true"
+          role="presentation"
         />
       )}
 
@@ -74,7 +86,7 @@ export default function Sidebar({
             type="button"
             onClick={onClose}
             aria-label="Close sidebar"
-            className="rounded-lg p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600 lg:hidden"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 lg:hidden"
           >
             <X className="h-5 w-5" />
           </button>
