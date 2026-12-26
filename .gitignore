@@ -16,9 +16,11 @@ env/
 htmlcov/
 .ruff_cache/
 
-# Vector DB runtime files (rebuilt reproducibly via scripts/ingest.py)
+# Vector DB & cached HF model files (rebuilt reproducibly via scripts/ingest.py)
 backend/vector_store/*
 !backend/vector_store/.gitkeep
+backend/.hf_cache/
+.hf_cache/
 
 # Frontend
 frontend/node_modules/

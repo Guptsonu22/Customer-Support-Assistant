@@ -4,7 +4,7 @@ services:
     runtime: python
     rootDir: backend
     plan: free
-    buildCommand: pip install -r requirements.txt && python scripts/ingest.py
+    buildCommand: pip install --upgrade pip && pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements.txt && python scripts/ingest.py
     startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
@@ -34,6 +34,18 @@ services:
         generateValue: true
       - key: EMBEDDING_MODEL_NAME
         value: all-MiniLM-L6-v2
+      - key: HF_HOME
+        value: ./.hf_cache
+      - key: MALLOC_ARENA_MAX
+        value: "2"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: MKL_NUM_THREADS
+        value: "1"
+      - key: TOKENIZERS_PARALLELISM
+        value: "false"
+      - key: ANONYMIZED_TELEMETRY
+        value: "False"
       - key: AUTO_INGEST_ON_STARTUP
         value: "true"
       - key: VECTOR_STORE_DIR

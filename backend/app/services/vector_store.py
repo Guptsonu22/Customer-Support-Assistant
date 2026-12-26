@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 import chromadb
+from chromadb.config import Settings as ChromaSettings
 
 from app.services.chunking import DocumentChunk
 
@@ -33,7 +34,10 @@ class ChromaVectorStore:
         self.manifest_path = self.persist_dir / "ingestion_manifest.json"
 
         try:
-            self._client = chromadb.PersistentClient(path=str(self.persist_dir))
+            self._client = chromadb.PersistentClient(
+                path=str(self.persist_dir),
+                settings=ChromaSettings(anonymized_telemetry=False),
+            )
             self._collection = self._client.get_or_create_collection(
                 name=self.collection_name,
                 metadata={"hnsw:space": "cosine"},
