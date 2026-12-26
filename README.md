@@ -4,6 +4,15 @@
 
 FinBase AI is a Retrieval-Augmented Generation (RAG) customer support application built for FinTech policy Q&A. Every response is grounded strictly in six supplied official FinBase knowledge-base PDFs, backed by deterministic source citations, financial table preservation, conversation follow-up resolution, and strict abstention gates when information is missing or out of scope.
 
+### Live Deployed Application
+
+- **Frontend (Vercel):** https://finbase-ai-support-sigma.vercel.app
+- **Backend API (Render):** https://finbase-rag-api.onrender.com
+- **Health Check:** https://finbase-rag-api.onrender.com/health
+- **API Docs (Swagger UI):** https://finbase-rag-api.onrender.com/docs
+
+> **Render Free Tier Note:** On Render's Free tier (`512 MB` RAM), inactive instances spin down after ~15 minutes. After spin-down, the initial wake-up and first lazy-loaded embedding query take ~`50–60s`; subsequent warm queries respond in ~`0.2s–3.6s`.
+
 ---
 
 ## 1. Project Overview & Problem Statement
@@ -153,7 +162,7 @@ Interactive OpenAPI documentation is automatically served at `http://localhost:8
 │   ├── package.json
 │   ├── vercel.json
 │   └── .env.example
-├── tests/                   # Backend pytest suite (10 test modules, 36 tests)
+├── tests/                   # Backend pytest suite (39 tests)
 ├── pyproject.toml           # Pytest & Ruff lint configuration
 ├── docs/                    # PRD.md, TRD.md, APP_FLOW.md, UI_UX_BRIEF.md, BACKEND_SCHEMA.md,
 │                            # IMPLEMENTATION_PLAN.md, architecture.md, architecture.mmd, evaluation.md, demo-script.md
@@ -283,11 +292,11 @@ python backend/app/evaluation/run_phase4_experiment.py --base-trials 2 --max-tri
 ### Running Tests & Lint Checks
 
 ```bash
-# Backend lint + full test suite (verified: Ruff clean, 37 passed)
+# Backend lint + full test suite (verified: Ruff clean, 39 passed)
 ruff check backend tests --no-cache
-backend/.venv/Scripts/python.exe -m pytest tests -v
+backend/.venv/Scripts/python.exe -m pytest tests -q
 
-# Frontend test suite, production build & runtime audit (verified: 5 passed, 0 prod vulns)
+# Frontend test suite, production build & runtime audit (verified: 6 passed, 0 prod vulns)
 cd frontend && npm test -- --run && npm run build && npm audit --omit=dev
 ```
 
@@ -295,24 +304,29 @@ cd frontend && npm test -- --run && npm run build && npm audit --omit=dev
 
 ## 12. Deployment Guide (Render + Vercel)
 
+### Live Production Endpoints
+- **Vercel Frontend:** https://finbase-ai-support-sigma.vercel.app
+- **Render Backend API:** https://finbase-rag-api.onrender.com
+- **Render Health Endpoint:** https://finbase-rag-api.onrender.com/health (`6` PDFs, `1,059` indexed chunks)
+
 ### Backend on Render (`render.yaml`)
-1. Connect your GitHub repository to Render as a **Blueprint** or **Web Service** with `Root Directory = backend`.
+1. Connect your GitHub repository to Render as a **Blueprint** or **Web Service** with `Root Directory = backend` and `PYTHON_VERSION = 3.11.11`.
 2. Render runs:
-   - **Build Command**: `pip install -r requirements.txt && python scripts/ingest.py`
+   - **Build Command**: `pip install --upgrade pip && pip install torch --index-url https://download.pytorch.org/whl/cpu && pip install -r requirements.txt && python scripts/ingest.py`
    - **Start Command**: `uvicorn app.main:app --host 0.0.0.0 --port $PORT`
    - **Health Check Path**: `/health`
-3. Set secrets and origin configuration in the Render Dashboard (`TRUST_PROXY_HEADERS=true` and `ADMIN_INGEST_TOKEN` generation are pre-configured in `render.yaml`):
+3. Set secrets and origin configuration in the Render Dashboard (`TRUST_PROXY_HEADERS=true`, CPU thread/memory caps, and `ADMIN_INGEST_TOKEN` generation are pre-configured in `render.yaml`):
    - `GEMINI_API_KEY`: Your Gemini API key (`sync: false`, set manually)
-   - `CORS_ORIGINS`: Your Vercel frontend URL (`https://<your-vercel-domain>.vercel.app`, `sync: false`, set manually)
+   - `CORS_ORIGINS`: Exact Vercel frontend origin (`https://finbase-ai-support-sigma.vercel.app`, `sync: false`, set manually)
    - `ADMIN_INGEST_TOKEN`: Auto-generated via `generateValue: true` (or override manually to protect `POST /api/ingest` and `POST /api/evaluation/run`)
-4. **Vector Store Persistence Note**: Render's Free tier uses an ephemeral filesystem across restarts. This project handles that safely via `AUTO_INGEST_ON_STARTUP=true` in `app/main.py`, which automatically rebuilds ChromaDB from `backend/data/*.pdf` whenever the container boots with an empty store. On a paid Render plan, attach a Persistent Disk mounted at `/var/data/vector_store` and set `VECTOR_STORE_DIR=/var/data/vector_store`.
+4. **Memory & Cold-Start Behavior on Free Tier (`512 MB` RAM)**: `render.yaml` installs CPU-only PyTorch to keep the build slim (`~753 MiB`), caches HuggingFace files under `./.hf_cache`, and `embeddings.py` loads `all-MiniLM-L6-v2` lazily on first query so Uvicorn binds `$PORT` immediately. The first cold query after inactivity takes ~`50–60s`; subsequent warm queries execute in `<1s–3.6s`. If an ephemeral container boots with an empty vector directory, `AUTO_INGEST_ON_STARTUP=true` re-ingests `backend/data/*.pdf` automatically.
 
 ### Frontend on Vercel (`frontend/vercel.json`)
-1. Import the repository in Vercel with **Root Directory** set to `frontend`.
+1. Import or link the `frontend/` directory in Vercel (`finbase-ai-support`).
 2. Framework preset: **Vite** (`npm run build`, output `dist`).
-3. Add Environment Variable:
-   - `VITE_API_BASE_URL` = your live Render backend URL (`https://<your-service>.onrender.com`).
-4. Deploy and update `CORS_ORIGINS` on Render to include the live Vercel URL.
+3. Add Production Environment Variable:
+   - `VITE_API_BASE_URL` = `https://finbase-rag-api.onrender.com`
+4. Deploy with `vercel deploy --prod` and ensure Render `CORS_ORIGINS` includes `https://finbase-ai-support-sigma.vercel.app` (without trailing slash).
 
 ---
 
