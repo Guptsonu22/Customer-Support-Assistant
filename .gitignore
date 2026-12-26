@@ -26,6 +26,8 @@ backend/.hf_cache/
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
+.vercel/
+frontend/.vercel/
 
 # Logs & OS artifacts
 *.log
